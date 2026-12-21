@@ -1,0 +1,267 @@
+package web
+
+import "github.com/f5devcentral/f5-waf-policy-editor/internal/editor"
+
+// Document is the full HTML page.
+templ Document(st *State) {
+	<!DOCTYPE html>
+	<html lang="en">
+		<head>
+			<meta charset="utf-8"/>
+			<meta name="viewport" content="width=device-width, initial-scale=1"/>
+			<meta name="theme-color" content="#3f51b5"/>
+			<meta name="description" content="WAF Policy Editor"/>
+			<title>WAFFLER. WAF Policy Editor</title>
+			<link rel="icon" href="/favicon.ico"/>
+			<link rel="apple-touch-icon" href="/static/logo192.png"/>
+			<link rel="stylesheet" href="/static/app.css"/>
+			<script src="/static/vendor/htmx.min.js" defer></script>
+			<script src="/static/vendor/idiomorph-ext.min.js" defer></script>
+			<script src="/static/app.js" defer></script>
+		</head>
+		<body
+			hx-ext="morph"
+			hx-include="#app-state, #menu-filter"
+			hx-target="#app"
+			hx-swap="morph"
+			hx-sync="#app:queue all"
+		>
+			@App(st)
+		</body>
+	</html>
+}
+
+// App is the part of the page every /ui request re-renders.
+templ App(st *State) {
+	@app(newView(st))
+}
+
+templ app(vw *view) {
+	<div id="app" class="root" data-module={ vw.St.Module }>
+		<form id="app-state" hidden onsubmit="return false">
+			<textarea name="policy" id="state-policy">{ vw.St.Text }</textarea>
+			<textarea name="policy_valid" id="state-policy-valid">{ vw.St.ValidText() }</textarea>
+			<input type="hidden" name="page" id="state-page" value={ vw.St.Page }/>
+			<input type="hidden" name="show_default" id="state-show-default" value={ boolStr(vw.St.ShowDefaults) }/>
+			<input type="hidden" name="module" id="state-module" value={ vw.St.Module }/>
+			<input type="hidden" name="src_url" id="state-src-url" value={ vw.St.SrcURL }/>
+			<input type="hidden" name="dialog" id="state-dialog" value={ vw.St.Dialog }/>
+		</form>
+		<input type="hidden" id="errJsonParse" value={ boolStr(vw.St.ParseError) }/>
+		<input type="hidden" id="errJsonValidation" value={ errorsJSON(vw.St) }/>
+		@appbar(vw)
+		@sidebar(vw)
+		<main class="content">
+			switch vw.St.Module {
+				case ModuleTemplates:
+					@templatesModule()
+				case ModuleWizard:
+					<p class="wizard">Policy Wizard is under development</p>
+				default:
+					@editorModule(vw)
+			}
+		</main>
+		if vw.St.Snackbar != "" {
+			<div class="snackbar" role="alert" id="snackbar">
+				@iconError()
+				<span>{ vw.St.Snackbar }</span>
+				<button type="button" class="snackbar-close" data-close-snackbar aria-label="Close">
+					@iconClear()
+				</button>
+			</div>
+		}
+	</div>
+}
+
+templ appbar(vw *view) {
+	<header class="appbar">
+		<div class="appbar-titles">
+			<div class="appbar-category">{ vw.St.CurrentPage().Category }</div>
+			<div class="appbar-page">{ vw.St.CurrentPage().Label }</div>
+		</div>
+		<a class="icon-btn" href="https://github.com/464d41/aws-waf-solutuon-template" target="_blank" rel="noreferrer" title="Solution template">
+			<img src="/static/icons/link.svg" alt="Link"/>
+		</a>
+		<button type="button" class="icon-btn" data-download title="Download">
+			<img src="/static/icons/download.svg" alt="Download"/>
+		</button>
+		<button type="button" class="icon-btn" disabled title="Share">
+			<img src="/static/icons/share.svg" alt="Share"/>
+		</button>
+	</header>
+}
+
+templ sidebar(vw *view) {
+	<aside class="drawer">
+		<div class="module-select">
+			<select name="value" hx-post="/ui" hx-trigger="change" hx-vals={ actionVals("action", "module") } aria-label="Module">
+				<option value={ ModuleEditor } selected?={ vw.St.Module == ModuleEditor }>Policy Editor</option>
+				<option value={ ModuleWizard } selected?={ vw.St.Module == ModuleWizard }>Policy Wizard</option>
+				<option value={ ModuleTemplates } selected?={ vw.St.Module == ModuleTemplates }>Policy Templates</option>
+			</select>
+		</div>
+		if vw.St.Module == ModuleEditor {
+			<div class="sidebar-tools">
+				<div class="search-box">
+					@iconSearch()
+					<input
+						type="search"
+						id="menu-filter"
+						name="menu_filter"
+						placeholder="Search Menu"
+						autocomplete="off"
+						value={ vw.St.MenuFilter }
+						hx-post="/ui"
+						hx-trigger="input changed delay:150ms, search"
+						hx-vals={ actionVals("action", "filter") }
+					/>
+				</div>
+				<label class="switch-label">
+					<span class="switch">
+						<input
+							type="checkbox"
+							id="show-default-policy"
+							name="value"
+							value="true"
+							checked?={ vw.St.ShowDefaults }
+							hx-post="/ui"
+							hx-trigger="change"
+							hx-vals={ actionVals("action", "defaults") }
+						/>
+						<span class="switch-track"></span>
+					</span>
+					Apply policy template
+				</label>
+			</div>
+			<nav class="menu">
+				for _, g := range filteredMenu(vw.St.MenuFilter) {
+					<div class="menu-group">
+						<img src={ "/static/icons/" + g.Icon } alt=""/>
+						<span>{ g.Label }</span>
+					</div>
+					<ul class="menu-list">
+						for _, p := range g.Pages {
+							<li>
+								<button
+									type="button"
+									class={ "menu-item", templ.KV("selected", p.ID == vw.St.Page) }
+									hx-post="/ui"
+									hx-vals={ actionVals("action", "page", "value", p.ID) }
+								>{ p.Label }</button>
+							</li>
+						}
+					</ul>
+				}
+			</nav>
+		}
+		<a class="community" href="https://github.com/f5devcentral/f5-waf-policy-editor" target="_blank" rel="noreferrer">
+			@iconGitHub()
+			<span>Community Project</span>
+		</a>
+	</aside>
+}
+
+templ editorModule(vw *view) {
+	<div class="editor-container" id="editor-container">
+		<section class="pane-top" id="pane-top">
+			<div class={ "current-page", templ.KV("parse-error", vw.St.ParseError) }>
+				@pageContent(vw, vw.St.CurrentPage())
+				if vw.St.ParseError {
+					<div class="parse-error-overlay" title="The JSON below cannot be parsed"></div>
+				}
+			</div>
+		</section>
+		<div class="resizer" id="split-resizer" role="separator" aria-orientation="horizontal" title="Drag to resize"></div>
+		<section class="pane-bottom" id="pane-bottom">
+			<div class="page-toolbar sticky">
+				<h2>JSON</h2>
+				<div class="toolbar-actions">
+					<button type="button" class="btn" disabled>
+						<img src="/static/icons/share.svg" alt=""/>
+						Share
+					</button>
+					<a class="btn btn-outlined" href="https://github.com/f5devcentral/aws-waf-solution-template" target="_blank" rel="noreferrer">
+						<img src="/static/icons/deploy.svg" alt=""/>
+						Deploy
+					</a>
+					<button type="button" class="btn btn-contained" data-download>
+						<img src="/static/icons/download.svg" alt="" class="invert"/>
+						Download
+					</button>
+				</div>
+			</div>
+			<div class={ "code-editor", templ.KV("invalid", len(vw.St.Errors) > 0) }>
+				<pre class="code-hl" aria-hidden="true"><code id="json-hl"></code></pre>
+				<textarea
+					id="current-policy-json"
+					spellcheck="false"
+					autocomplete="off"
+					autocapitalize="off"
+					aria-label="Policy JSON"
+					hx-post="/ui"
+					hx-trigger="input changed delay:400ms"
+					hx-vals={ actionVals("action", "json") }
+				>{ vw.St.Text }</textarea>
+			</div>
+		</section>
+	</div>
+}
+
+templ pageContent(vw *view, p *editor.Page) {
+	if len(p.Parts) == 1 {
+		@part(vw, p.Parts[0])
+	} else {
+		for i, pt := range p.Parts {
+			<div id={ "combined-page-" + itoa(i) }>
+				@part(vw, pt)
+				if i < len(p.Parts)-1 {
+					<hr class="divider"/>
+				}
+			</div>
+		}
+	}
+}
+
+templ part(vw *view, pt editor.Part) {
+	if pt.Grid != nil {
+		@gridSection(vw, pt.Grid)
+	} else if pt.Settings != nil {
+		@settingsSection(vw, pt.Settings)
+	}
+}
+
+templ templatesModule() {
+	<div class="templates">
+		<table class="templates-table">
+			<tbody>
+				for _, t := range policyTemplates {
+					<tr>
+						<td><b>{ t.App }</b></td>
+						<td>{ t.Description }</td>
+						<td class="icon-cell">
+							if t.GitHub != "" {
+								<a class="icon-btn" href={ templ.SafeURL(t.GitHub) } target="_blank" rel="noreferrer" title="View on GitHub">
+									@iconGitHub()
+								</a>
+							}
+						</td>
+						<td class="icon-cell">
+							if t.Edit != "" {
+								<a class="icon-btn" href={ templ.SafeURL(t.Edit) } target="_blank" rel="noreferrer" title="Open in the editor">
+									@iconEdit()
+								</a>
+							}
+						</td>
+					</tr>
+				}
+			</tbody>
+		</table>
+	</div>
+}
+
+func boolStr(b bool) string {
+	if b {
+		return "true"
+	}
+	return "false"
+}

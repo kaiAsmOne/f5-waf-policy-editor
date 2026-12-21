@@ -1,0 +1,301 @@
+package web
+
+import "github.com/f5devcentral/f5-waf-policy-editor/internal/editor"
+
+templ pageToolbar(header string) {
+	<div class="page-toolbar sticky">
+		<h2>{ header }</h2>
+		<div class="toolbar-actions">
+			{ children... }
+		</div>
+	</div>
+}
+
+// settingsSection edits one policy object as a label/control grid.
+templ settingsSection(vw *view, s *editor.Settings) {
+	<div class="page-content">
+		@pageToolbar(s.Header)
+		<div class="page-body">
+			<div id={ s.GridName } class="field-grid">
+				for _, f := range s.Fields {
+					@fieldRow(f.Title, vw.settingsCtl(s, f))
+				}
+			</div>
+			@datalists(s.ID, s.Fields)
+		</div>
+	</div>
+}
+
+templ fieldRow(title string, c ctl) {
+	<div class="fg-row">
+		<div class="fg-label">{ title }</div>
+		<div class="fg-control">
+			@control(c)
+		</div>
+	</div>
+}
+
+// gridSection edits one policy list as a table.
+templ gridSection(vw *view, g *editor.Grid) {
+	<div
+		class="page-content"
+		if g.Pane {
+			id={ "pane-" + g.SettingsName }
+		}
+		data-grid-section={ g.ID }
+	>
+		@pageToolbar(g.Header) {
+			if g.Picker != nil {
+				@picker(g)
+			} else {
+				<button type="button" class="btn btn-contained" hx-post="/ui" hx-vals={ actionVals("action", "add", "grid", g.ID) }>
+					@iconAdd()
+					{ g.AddButton }
+				</button>
+			}
+		}
+		<div class="page-body">
+			if rows := vw.rows(g); len(rows) == 0 {
+				@noData(g)
+			} else {
+				@gridTable(vw, g, rows)
+			}
+		</div>
+		if row := vw.St.DialogFor(g); row >= 0 {
+			@advancedDrawer(vw, g, row)
+		}
+	</div>
+}
+
+templ picker(g *editor.Grid) {
+	<div class="picker" data-picker>
+		<button type="button" class="btn btn-contained" data-picker-toggle aria-haspopup="listbox">
+			{ g.AddButton }
+			@iconExpandMore()
+		</button>
+		<div class="picker-pop" hidden>
+			<input type="text" class="picker-filter" autocomplete="off" aria-label="Filter"/>
+			<ul class="picker-list" role="listbox">
+				for _, it := range g.PickerItems() {
+					<li>
+						<button
+							type="button"
+							class="picker-item"
+							role="option"
+							hx-post="/ui"
+							hx-vals={ actionVals("action", "add", "grid", g.ID, "pick", it.Index) }
+						>{ it.Text }</button>
+					</li>
+				}
+			</ul>
+		</div>
+	</div>
+}
+
+templ noData(g *editor.Grid) {
+	<div class="no-data">
+		<img src="/static/icons/no-data.svg" alt=""/>
+		<div class="no-data-text">
+			<div class="no-data-title">No Data</div>
+			<div>
+				To start,
+				if g.Picker != nil {
+					<a href="#" data-open-picker>{ g.AddInscription }</a>
+				} else {
+					<a href="#" hx-post="/ui" hx-vals={ noDataAdd(g) }>{ g.AddInscription }</a>
+				}
+			</div>
+		</div>
+	</div>
+}
+
+templ gridTable(vw *view, g *editor.Grid, rows []editor.Row) {
+	<div class="grid-block" data-grid={ g.ID }>
+		<div class="grid-toolbar">
+			<label class="select-all-label">
+				<input type="checkbox" class="select-all" aria-label="Select all"/>
+				Select all
+			</label>
+			<button type="button" class="tbtn" data-clear-selection disabled>
+				@iconClear()
+				Clear selection
+			</button>
+			<button
+				type="button"
+				class="tbtn tbtn-primary"
+				data-delete-selected
+				disabled
+				hx-post="/ui"
+				hx-vals={ actionVals("action", "remove", "grid", g.ID) }
+			>
+				<img src="/static/icons/delete-icon.svg" alt=""/>
+				<span class="delete-label">Delete 0 items</span>
+			</button>
+		</div>
+		<div class="table-wrap" id={ g.SettingsName + "-table" }>
+			<table class="grid-table">
+				<thead>
+					<tr>
+						<th class="cell-cb"></th>
+						for _, t := range g.Titles {
+							<th>{ t }</th>
+						}
+						if g.DnD {
+							<th class="cell-icon"></th>
+						}
+						<th class="cell-icon"></th>
+						<th class="cell-icon"></th>
+					</tr>
+				</thead>
+				<tbody data-dnd?={ g.DnD }>
+					for _, r := range rows {
+						<tr
+							id={ g.ID + "-" + rowKey(r) }
+							class={ templ.KV("default-row", r.IsDefault()) }
+							data-row={ itoa(r.Index) }
+							if g.DnD && !r.IsDefault() {
+								draggable="true"
+							}
+						>
+							<td class="cell-cb">
+								if r.IsDefault() {
+									<span class="chip">default</span>
+								} else {
+									<input type="checkbox" class="row-select" value={ itoa(r.Index) } aria-label="Select row"/>
+								}
+							</td>
+							for _, f := range g.Basic {
+								<td class={ templ.KV("cell-check", f.Kind == editor.Check) }>
+									@control(vw.gridCtl(g, r, f))
+								</td>
+							}
+							if g.DnD {
+								<td class="cell-icon drag-handle">
+									if !r.IsDefault() {
+										@iconDrag()
+									}
+								</td>
+							}
+							<td class="cell-icon">
+								if g.HasAdvanced() && !r.IsDefault() {
+									<button
+										type="button"
+										class="icon-btn small"
+										title="Edit"
+										hx-post="/ui"
+										hx-vals={ actionVals("action", "dialog", "grid", g.ID, "row", r.Index) }
+									>
+										<img src="/static/icons/edit-icon.svg" alt="Edit"/>
+									</button>
+								}
+							</td>
+							<td class="cell-icon">
+								if !r.IsDefault() {
+									<button
+										type="button"
+										class="icon-btn small"
+										title="Delete"
+										hx-post="/ui"
+										hx-vals={ actionVals("action", "remove", "grid", g.ID, "rows", itoa(r.Index)) }
+									>
+										<img src="/static/icons/delete-icon.svg" alt="Delete"/>
+									</button>
+								}
+							</td>
+						</tr>
+					}
+				</tbody>
+			</table>
+		</div>
+		<div class="grid-footer">
+			<span><b>{ itoa(len(rows)) }</b> items</span>
+			<span class="selected-count" hidden><b>0</b> selected</span>
+		</div>
+		@datalists(g.ID, append(append([]editor.Field{}, g.Basic...), g.Advanced...))
+	</div>
+}
+
+templ advancedDrawer(vw *view, g *editor.Grid, row int) {
+	<div class="drawer-overlay" hx-post="/ui" hx-vals={ actionVals("action", "dialog-close") }></div>
+	<aside class="side-drawer" role="dialog" aria-label={ "Edit " + g.SettingsName }>
+		<div class="side-drawer-title"><b>Edit { g.SettingsName }</b></div>
+		<div id="advanced-settings-grid" class="field-grid">
+			for _, f := range g.Advanced {
+				@fieldRow(f.Title, vw.gridCtl(g, editor.Row{Index: row, DefIndex: -1, Value: g.Items(vw.St.Doc)[row]}, f))
+			}
+		</div>
+		<div class="side-drawer-actions">
+			<button type="button" class="btn btn-contained" hx-post="/ui" hx-vals={ actionVals("action", "dialog-close") }>Close</button>
+		</div>
+	</aside>
+}
+
+templ datalists(section string, fields []editor.Field) {
+	for _, f := range uniqueDrops(fields) {
+		<datalist id={ datalistID(section, f) }>
+			for _, it := range f.Items {
+				<option value={ it }></option>
+			}
+		</datalist>
+	}
+}
+
+templ control(c ctl) {
+	switch c.Kind {
+		case editor.Label:
+			<span
+				class="label-ctl"
+				if c.ID != "" {
+					id={ c.ID }
+				}
+			>{ c.Value }</span>
+		case editor.Check:
+			<span class={ "check-wrap", templ.KV("has-error", c.Err != "") }>
+				if c.Err != "" {
+					@errAdornment(c.Err)
+				}
+				<input
+					type="checkbox"
+					id={ c.ID }
+					name="value"
+					value="true"
+					checked?={ c.Checked }
+					hx-post="/ui"
+					hx-trigger="change"
+					hx-vals={ c.Vals }
+				/>
+			</span>
+		default:
+			<div class={ "field", templ.KV("has-error", c.Err != "") }>
+				if c.Err != "" {
+					@errAdornment(c.Err)
+				}
+				if c.Static {
+					<input type="text" id={ c.ID } value={ c.Value } list={ c.ListID } readonly/>
+				} else {
+					<input
+						type={ inputType(c) }
+						id={ c.ID }
+						name="value"
+						value={ c.Value }
+						if c.Value == "" {
+							placeholder={ c.Hint }
+						}
+						if c.Kind == editor.Drop {
+							list={ c.ListID }
+						}
+						autocomplete="off"
+						hx-post="/ui"
+						hx-trigger="change"
+						hx-vals={ c.Vals }
+					/>
+				}
+			</div>
+	}
+}
+
+templ errAdornment(msg string) {
+	<span class="err-adorn" tabindex="0" data-tooltip={ msg } aria-label={ msg }>
+		@iconError()
+	</span>
+}
