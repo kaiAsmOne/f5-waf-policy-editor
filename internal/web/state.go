@@ -1,7 +1,6 @@
 package web
 
 import (
-	"strconv"
 	"strings"
 
 	"github.com/f5devcentral/f5-waf-policy-editor/internal/editor"
@@ -28,7 +27,7 @@ type State struct {
 	ShowDefaults bool
 	Module       string
 	SrcURL       string
-	Dialog       string // "<gridID>:<row>" of the open edit drawer
+	Dialog       string // policy path of the object in the edit drawer, "" if closed
 	MenuFilter   string
 	Snackbar     string
 }
@@ -110,15 +109,11 @@ func (s *State) ValidText() string {
 // CurrentPage returns the open page.
 func (s *State) CurrentPage() *editor.Page { return editor.PageByID(s.Page) }
 
-// DialogFor returns the row whose drawer is open in grid g, or -1.
-func (s *State) DialogFor(g *editor.Grid) int {
-	id, row, ok := strings.Cut(s.Dialog, ":")
-	if !ok || id != g.ID {
-		return -1
+// Drawer returns the open edit drawer, or nil.
+func (s *State) Drawer() *editor.Drawer {
+	d, ok := editor.DrawerFor(s.Doc, s.Dialog)
+	if !ok {
+		return nil
 	}
-	n, err := strconv.Atoi(row)
-	if err != nil || n < 0 || n >= len(g.Items(s.Doc)) {
-		return -1
-	}
-	return n
+	return d
 }

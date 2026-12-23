@@ -157,7 +157,7 @@
   },
   {
     "name": "VIOL_METHOD",
-    "title": "Illegal method\tAlarm",
+    "title": "Illegal method",
     "alarm": true,
     "block": false
   },
@@ -322,5 +322,209 @@
     "title": "Malformed XML data",
     "alarm": true,
     "block": true
+  },
+  {
+    "name": "VIOL_ASM_COOKIE_HIJACKING",
+    "title": "ASM Cookie Hijacking"
+  },
+  {
+    "name": "VIOL_BLOCKING_CONDITION",
+    "title": "Blocking Condition Detected"
+  },
+  {
+    "name": "VIOL_BROWSER",
+    "title": "Unsupported browser"
+  },
+  {
+    "name": "VIOL_BRUTE_FORCE",
+    "title": "Brute Force: Maximum login attempts are exceeded"
+  },
+  {
+    "name": "VIOL_CONVICTION",
+    "title": "Bad Actor Convicted"
+  },
+  {
+    "name": "VIOL_CROSS_ORIGIN_REQUEST",
+    "title": "Illegal cross-origin request"
+  },
+  {
+    "name": "VIOL_CSRF",
+    "title": "CSRF attack detected"
+  },
+  {
+    "name": "VIOL_CSRF_EXPIRED",
+    "title": "CSRF authentication expired"
+  },
+  {
+    "name": "VIOL_DATA_INTEGRITY",
+    "title": "DataSafe Data Integrity"
+  },
+  {
+    "name": "VIOL_DYNAMIC_SESSION",
+    "title": "Illegal session ID in URL"
+  },
+  {
+    "name": "VIOL_FLOW",
+    "title": "Illegal flow to URL"
+  },
+  {
+    "name": "VIOL_FLOW_DISALLOWED_INPUT",
+    "title": "Illegal query string or POST data"
+  },
+  {
+    "name": "VIOL_FLOW_ENTRY_POINT",
+    "title": "Illegal entry point"
+  },
+  {
+    "name": "VIOL_FLOW_MANDATORY_PARAMS",
+    "title": "Illegal number of mandatory parameters"
+  },
+  {
+    "name": "VIOL_GEOLOCATION",
+    "title": "Access from disallowed Geolocation"
+  },
+  {
+    "name": "VIOL_GRAPHQL_ERROR_RESPONSE",
+    "title": "GraphQL disallowed pattern in response"
+  },
+  {
+    "name": "VIOL_GRAPHQL_FORMAT",
+    "title": "GraphQL data does not comply with format settings"
+  },
+  {
+    "name": "VIOL_GRAPHQL_INTROSPECTION_QUERY",
+    "title": "GraphQL introspection query"
+  },
+  {
+    "name": "VIOL_GRAPHQL_MALFORMED",
+    "title": "Malformed GraphQL data"
+  },
+  {
+    "name": "VIOL_GWT_FORMAT",
+    "title": "GWT data does not comply with format settings"
+  },
+  {
+    "name": "VIOL_GWT_MALFORMED",
+    "title": "Malformed GWT data"
+  },
+  {
+    "name": "VIOL_HEADER_REPEATED",
+    "title": "Illegal repeated header"
+  },
+  {
+    "name": "VIOL_HOSTNAME",
+    "title": "Illegal host name"
+  },
+  {
+    "name": "VIOL_HOSTNAME_MISMATCH",
+    "title": "Host name mismatch"
+  },
+  {
+    "name": "VIOL_LEAKED_CREDENTIALS",
+    "title": "Leaked Credentials Detection"
+  },
+  {
+    "name": "VIOL_LOGIN_URL_BYPASSED",
+    "title": "Login URL bypassed"
+  },
+  {
+    "name": "VIOL_LOGIN_URL_EXPIRED",
+    "title": "Login URL expired"
+  },
+  {
+    "name": "VIOL_MALICIOUS_DEVICE",
+    "title": "Bad Actor Detected"
+  },
+  {
+    "name": "VIOL_MALICIOUS_IP",
+    "title": "Access from malicious IP address"
+  },
+  {
+    "name": "VIOL_MANDATORY_HEADER",
+    "title": "Mandatory HTTP header is missing"
+  },
+  {
+    "name": "VIOL_PARAMETER_DYNAMIC_VALUE",
+    "title": "Illegal dynamic parameter value"
+  },
+  {
+    "name": "VIOL_PLAINTEXT_FORMAT",
+    "title": "Plain text data does not comply with format settings"
+  },
+  {
+    "name": "VIOL_REDIRECT",
+    "title": "Illegal redirection attempt"
+  },
+  {
+    "name": "VIOL_SERVER_SIDE_HOST",
+    "title": "Server-side access to disallowed host"
+  },
+  {
+    "name": "VIOL_SESSION_AWARENESS",
+    "title": "Access from disallowed User/Session/IP/Device ID"
+  },
+  {
+    "name": "VIOL_THREAT_ANALYSIS",
+    "title": "Mitigation action determined by Threat Analysis Platform"
+  },
+  {
+    "name": "VIOL_VIRUS",
+    "title": "Virus detected"
+  },
+  {
+    "name": "VIOL_WEBSOCKET_BAD_REQUEST",
+    "title": "Bad WebSocket handshake request"
+  },
+  {
+    "name": "VIOL_WEBSOCKET_BINARY_MESSAGE_LENGTH",
+    "title": "Illegal WebSocket binary message length"
+  },
+  {
+    "name": "VIOL_WEBSOCKET_BINARY_MESSAGE_NOT_ALLOWED",
+    "title": "Binary content found in text only WebSocket"
+  },
+  {
+    "name": "VIOL_WEBSOCKET_EXTENSION",
+    "title": "Illegal WebSocket extension"
+  },
+  {
+    "name": "VIOL_WEBSOCKET_FRAMES_PER_MESSAGE_COUNT",
+    "title": "Illegal number of frames per message"
+  },
+  {
+    "name": "VIOL_WEBSOCKET_FRAME_LENGTH",
+    "title": "Illegal WebSocket frame length"
+  },
+  {
+    "name": "VIOL_WEBSOCKET_FRAME_MASKING",
+    "title": "Mask not found in client frame"
+  },
+  {
+    "name": "VIOL_WEBSOCKET_FRAMING_PROTOCOL",
+    "title": "Failure in WebSocket framing protocol"
+  },
+  {
+    "name": "VIOL_WEBSOCKET_TEXT_MESSAGE_NOT_ALLOWED",
+    "title": "Text content found in binary only WebSocket"
+  },
+  {
+    "name": "VIOL_WEBSOCKET_TEXT_NULL_VALUE",
+    "title": "Null character found in WebSocket text message"
+  },
+  {
+    "name": "VIOL_XML_SCHEMA",
+    "title": "XML data does not comply with schema or WSDL document"
+  },
+  {
+    "name": "VIOL_XML_SOAP_ATTACHMENT",
+    "title": "Illegal attachment in SOAP message"
+  },
+  {
+    "name": "VIOL_XML_SOAP_METHOD",
+    "title": "SOAP method not allowed"
+  },
+  {
+    "name": "VIOL_XML_WEB_SERVICES_SECURITY",
+    "title": "Web Services Security failure"
   }
 ]

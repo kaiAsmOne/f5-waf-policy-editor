@@ -11,7 +11,7 @@ import (
 func DefaultPolicy() *ojson.Object {
 	return obj("policy", obj(
 		"name", "policy_name",
-		"template", obj("name", "POLICY_TEMPLATE_NGINX_BASE"),
+		"template", obj("name", "POLICY_TEMPLATE_FUNDAMENTAL"),
 		"applicationLanguage", "utf-8",
 		"enforcementMode", "blocking",
 	))
@@ -31,12 +31,9 @@ func textNum(title, path string) Field {
 var (
 	generalSettings = &Settings{
 		ID: "general", Header: "Summary", GridName: "general-settings-grid", Path: "",
-		Fields: []Field{
-			{Title: "Policy Type", Kind: Drop, Items: policy.PolicyTypes, Static: "App Protect"},
-			text("Policy Name", "name"),
-			text("Application Language", "applicationLanguage"),
-			text("Enforcement Mode", "enforcementMode"),
-			text("Template", "template.name"),
+		Only: []string{
+			"name", "fullPath", "description", "type", "template.name", "enforcementMode",
+			"applicationLanguage", "caseInsensitive", "protocolIndependent", "enablePassiveMode", "softwareVersion",
 		},
 	}
 
@@ -62,8 +59,8 @@ var (
 	openAPI = &Grid{
 		ID: "open-api", Header: "Open API References URLs", SettingsName: "HTTP Protocols",
 		AddButton: "Add OpenAPI Link", AddInscription: "add Url", Path: "open-api-files",
-		Titles: []string{"Link"}, NoDefaults: true,
-		Basic: []Field{text("Link", "link")},
+		Titles: []string{"Link", "File Name", "External File ($ref)"}, NoDefaults: true, Minimal: true,
+		Basic: cols("open-api-files[]", "link", "filename", "$ref"),
 		New:   func(_ int, item any) any { return seedOr(item, func() any { return obj("link", "") }) },
 	}
 
@@ -71,13 +68,8 @@ var (
 		ID: "whitelist-ips", Header: "IP addresses", SettingsName: "Whitelist IPs",
 		AddButton: "Add IP", AddInscription: "add IP", Path: "whitelist-ips",
 		Titles: []string{"Block Requests", "Description", "IP Address", "IP Mask"},
-		Basic: []Field{
-			drop("Block Requests", "blockRequests", policy.BlockRequestsOptions),
-			text("Description", "description"),
-			text("IP Address", "ipAddress"),
-			text("IP Mask", "ipMask"),
-		},
-		Key: wholeJSON,
+		Basic:  cols("whitelist-ips[]", "blockRequests", "description", "ipAddress", "ipMask"),
+		Key:    wholeJSON,
 		New: func(_ int, item any) any {
 			return seedOr(item, func() any {
 				return obj("blockRequests", "policy-default", "description", "", "ipAddress", "", "ipMask", "")
@@ -85,28 +77,14 @@ var (
 		},
 	}
 
-	cookieSettings = &Settings{
-		ID: "cookie-settings", Header: "Cookies Settings", GridName: "cookie-settings-grid", Path: "cookie-settings",
-		Fields: []Field{textNum("Maximum Cookie Header Length", "maximumCookieHeaderLength")},
-		Hints:  map[string]string{"maximumCookieHeaderLength": "any"},
-	}
+	cookieSettings = objectSection("cookie-settings", "Cookies Settings", "cookie-settings")
 
 	cookies = &Grid{
 		ID: "cookies", Header: "Cookies", SettingsName: "Cookies",
 		AddButton: "Add Cookie", AddInscription: "add Cookie", Path: "cookies", DnD: true,
-		Titles: []string{"Name", "Type"},
-		Basic:  []Field{text("Name", "name"), drop("Type", "type", policy.NameTypes)},
-		Advanced: []Field{
-			text("Name", "name"),
-			check("Accessible Only Through The Http Protocol", "accessibleOnlyThroughTheHttpProtocol"),
-			check("Attack Signatures Check", "attackSignaturesCheck"),
-			drop("Decode Value As Base64", "decodeValueAsBase64", policy.DecodeBase64Options),
-			drop("Enforcement Type", "enforcementType", policy.EnforcementTypes),
-			drop("Insert Same Site Attribute", "insertSameSiteAttribute", policy.SameSiteOptions),
-			check("Secured Over Https Connection", "securedOverHttpsConnection"),
-			drop("Type", "type", policy.NameTypes),
-		},
-		Key: keyField("name"),
+		Titles: []string{"Name", "Type", "Enforcement Type"},
+		Basic:  cols("cookies[]", "name", "type", "enforcementType"),
+		Key:    keyField("name"),
 		New: func(order int, item any) any {
 			if item != nil {
 				return withOrder(item, order)
@@ -114,7 +92,7 @@ var (
 			return obj("name", "",
 				"accessibleOnlyThroughTheHttpProtocol", true,
 				"attackSignaturesCheck", true,
-				"decodeValueAsBase64", "enabled",
+				"isBase64", false,
 				"enforcementType", "allow",
 				"insertSameSiteAttribute", "none",
 				"securedOverHttpsConnection", true,
@@ -126,9 +104,10 @@ var (
 	violations = &Grid{
 		ID: "violations", Header: "Violations", SettingsName: "Violations",
 		AddButton: "Add Violation", AddInscription: "add Violation", Path: "blocking-settings.violations",
-		Titles: []string{"Violation", "Alarm", "Block"},
+		Titles: []string{"Violation", "Learn", "Alarm", "Block"},
 		Basic: []Field{
 			{Title: "", Path: "name", Kind: Label, LabelText: func(v any) string { return policy.ViolationTitle(ojson.Display(v)) }},
+			check("Learn", "learn"),
 			check("Alarm", "alarm"),
 			check("Block", "block"),
 		},
@@ -142,17 +121,13 @@ var (
 	evasions = &Grid{
 		ID: "evasions", Header: "Evasions", SettingsName: "Evasions",
 		AddButton: "Add Evasion", AddInscription: "add Evasions", Path: "blocking-settings.evasions",
-		Titles: []string{"Description", "Enabled", "Max Decoding Passes"},
-		Basic: []Field{
-			label("Description", "description"),
-			check("Enabled", "enabled"),
-			num("Max Decoding Passes", "maxDecodingPasses"),
-		},
-		Key: keyField("description"),
+		Titles: []string{"Description", "Enabled", "Learn", "Max Decoding Passes"},
+		Basic:  append([]Field{label("Description", "description")}, cols("blocking-settings.evasions[]", "enabled", "learn", "maxDecodingPasses")...),
+		Key:    keyField("description"),
 		New: func(_ int, item any) any {
 			return seedOr(item, func() any { return obj("description", "", "enabled", true, "maxDecodingPasses", 2) })
 		},
-		Picker: pickerFromStrings(policy.Evasions, func(s string) any {
+		Picker: pickerFromStrings(policy.EnumAt("blocking-settings.evasions[].description"), func(s string) any {
 			return obj("description", s, "enabled", true, "maxDecodingPasses", 2)
 		}),
 	}
@@ -161,20 +136,15 @@ var (
 		ID: "http-protocols", Header: "HTTP Compliance", SettingsName: "HTTP Protocols",
 		AddButton: "Add Http Protocol Compliance", AddInscription: "add Protocol Compliance",
 		Path:   "blocking-settings.http-protocols",
-		Titles: []string{"Description", "Enabled", "Max Headers", "Max Params"},
-		Basic: []Field{
-			label("Description", "description"),
-			check("Enabled", "enabled"),
-			num("Max Headers", "maxHeaders"),
-			num("Max Params", "maxParams"),
-		},
-		Key: keyField("description"),
+		Titles: []string{"Description", "Enabled", "Learn", "Max Headers", "Max Params", "Max Cookies"},
+		Basic:  append([]Field{label("Description", "description")}, cols("blocking-settings.http-protocols[]", "enabled", "learn", "maxHeaders", "maxParams", "maxCookies")...),
+		Key:    keyField("description"),
 		New: func(_ int, item any) any {
 			return seedOr(item, func() any {
 				return obj("maxParams", 1, "maxHeaders", 1, "enabled", true, "description", "")
 			})
 		},
-		Picker: pickerFromStrings(policy.HTTPProtocols, func(s string) any {
+		Picker: pickerFromStrings(policy.EnumAt("blocking-settings.http-protocols[].description"), func(s string) any {
 			return obj("maxParams", 1, "maxHeaders", 1, "enabled", true, "description", s)
 		}),
 	}
@@ -182,8 +152,8 @@ var (
 	methods = &Grid{
 		ID: "methods", Header: "Methods", SettingsName: "Methods",
 		AddButton: "Add Method", AddInscription: "add Method", Path: "methods",
-		Titles: []string{"Method Name"},
-		Basic:  []Field{text("Name", "name")},
+		Titles: []string{"Method Name", "Act As Method"},
+		Basic:  cols("methods[]", "name", "actAsMethod"),
 		Key:    keyField("name"),
 		New:    func(_ int, item any) any { return seedOr(item, func() any { return obj("name", "") }) },
 	}
@@ -191,29 +161,10 @@ var (
 	urls = &Grid{
 		ID: "urls", Header: "URLs", SettingsName: "URLs",
 		AddButton: "Add URL", AddInscription: "add URL", Path: "urls", DnD: true,
-		Titles: []string{"Protocol", "Method", "Path"},
-		Basic: []Field{
-			drop("Protocol", "protocol", policy.URLProtocols),
-			text("Method", "method"),
-			text("Path", "name"),
-		},
-		Advanced: []Field{
-			drop("Protocol", "protocol", policy.URLProtocols),
-			drop("Method", "method", policy.URLMethods),
-			text("Path", "name"),
-			drop("Type", "type", policy.NameTypes),
-			check("Check Signatures", "attackSignaturesCheck"),
-			check("Check Metachars", "metacharsOnUrlCheck"),
-			check("Can change domain cookie", "canChangeDomainCookie"),
-			check("Clickjacking Protection", "clickjackingProtection"),
-			check("Is Allowed", "isAllowed"),
-			check("Mandatory Body", "mandatoryBody"),
-			check("Disallow File Upload Of Executables", "disallowFileUploadOfExecutables"),
-			drop("Allow Rendering in frames", "allowRenderingInFrames", policy.AllowRenderingInFrames),
-			text("Allow Rendering in frames only from", "allowRenderingInFramesOnlyFrom"),
-			text("Operation Id", "operationId"),
-		},
-		Key: keyField("name"),
+		Titles: []string{"Protocol", "Method", "Path", "Type"},
+		Basic:  cols("urls[]", "protocol", "method", "name", "type"),
+		Key:    identityKey("name", "protocol=http", "method=*"),
+		Keep:   []string{"protocol", "method"},
 		New: func(order int, item any) any {
 			if item != nil {
 				return withOrder(item, order)
@@ -225,87 +176,54 @@ var (
 
 	parameters = &Grid{
 		ID: "parameters", Header: "Parameters", SettingsName: "Parameters",
-		AddButton: "Add Parameter", AddInscription: "add Parameter", Path: "parameters",
-		Titles: []string{"Name", "Type"},
-		Basic:  []Field{text("Name", "name"), drop("Type", "type", policy.NameTypes)},
-		Advanced: []Field{
-			text("Name", "name"),
-			drop("Type", "type", policy.NameTypes),
-			drop("Level", "level", policy.ParameterLevels),
-			drop("Location", "parameterLocation", policy.ParameterLocations),
-			drop("Value type", "valueType", policy.ParameterValueTypes),
-			check("Allow Empty Value", "allowEmptyValue"),
-			check("Check Max Value Length", "checkMaxValueLength"),
-			check("Allow Repeated", "allowRepeatedParameterName"),
-			check("Sensitive", "sensitiveParameter"),
-			check("Check Attack Signatures", "attackSignaturesCheck"),
-			check("Check Metachars", "checkMetachars"),
-			check("Check Metachars on Value", "metacharsOnParameterValueCheck"),
-		},
-		Key: keyField("name"),
-		New: func(_ int, item any) any {
-			return seedOr(item, func() any {
-				return obj("name", "", "type", "wildcard", "level", "global", "parameterLocation", "any",
-					"valueType", "auto-detect", "allowEmptyValue", true, "checkMaxValueLength", false,
-					"allowRepeatedParameterName", true, "sensitiveParameter", false,
-					"attackSignaturesCheck", true, "checkMetachars", true, "metacharsOnParameterValueCheck", true)
-			})
+		AddButton: "Add Parameter", AddInscription: "add Parameter", Path: "parameters", DnD: true,
+		Titles: []string{"Name", "Type", "Level", "Value Type"},
+		Basic:  cols("parameters[]", "name", "type", "level", "valueType"),
+		Key:    identityKey("name", "level=global", "url.name"),
+		Keep:   []string{"level", "url"},
+		New: func(order int, item any) any {
+			if item != nil {
+				return withOrder(item, order)
+			}
+			return obj("name", "", "type", "wildcard", "level", "global", "parameterLocation", "any",
+				"valueType", "auto-detect", "allowEmptyValue", true, "checkMaxValueLength", false,
+				"allowRepeatedParameterName", true, "sensitiveParameter", false,
+				"attackSignaturesCheck", true, "checkMetachars", true, "metacharsOnParameterValueCheck", true, "wildcardOrder", order)
 		},
 	}
 
 	fileTypes = &Grid{
 		ID: "filetypes", Header: "File Types", SettingsName: "Filetypes",
 		AddButton: "Add Filetype", AddInscription: "add Filetype", Path: "filetypes", DnD: true,
-		Titles: []string{"Name", "Type"},
-		Basic:  []Field{text("Filetype Name", "name"), drop("Type", "type", policy.NameTypes)},
-		Advanced: []Field{
-			text("Filetype Name", "name"),
-			drop("Type", "type", policy.NameTypes),
-			check("Allowed", "allowed"),
-			check("Check URL Length", "checkUrlLength"),
-			num("URL Length", "urlLength"),
-			check("Check QS Length", "checkQueryStringLength"),
-			num("QS Length", "queryStringLength"),
-			check("Check POST Data Length", "checkPostDataLength"),
-			num("POST Data Length", "postDataLength"),
-			check("Check Request Length", "checkRequestLength"),
-			num("Request Length", "requestLength"),
-			check("Check Response", "responseCheck"),
-		},
-		Key: keyField("name"),
+		Titles: []string{"Name", "Type", "Allowed"},
+		Basic:  cols("filetypes[]", "name", "type", "allowed"),
+		Key:    keyField("name"),
 		New: func(order int, item any) any {
-			return seedOr(item, func() any {
-				return obj("name", "", "type", "explicit", "allowed", true,
-					"checkUrlLength", true, "urlLength", 2048,
-					"checkQueryStringLength", true, "queryStringLength", 2048,
-					"checkPostDataLength", false, "postDataLength", 4096,
-					"checkRequestLength", false, "requestLength", 8192,
-					"responseCheck", false, "wildcardOrder", order)
-			})
+			if item != nil {
+				return withOrder(item, order)
+			}
+			return obj("name", "", "type", "explicit", "allowed", true,
+				"checkUrlLength", true, "urlLength", 2048,
+				"checkQueryStringLength", true, "queryStringLength", 2048,
+				"checkPostDataLength", false, "postDataLength", 4096,
+				"checkRequestLength", false, "requestLength", 8192,
+				"responseCheck", false, "wildcardOrder", order)
 		},
 	}
 
 	headers = &Grid{
 		ID: "headers", Header: "Headers", SettingsName: "Headers",
-		AddButton: "Add Header", AddInscription: "add Header", Path: "headers",
-		Titles: []string{"Name", "Type"},
-		Basic:  []Field{text("Header Name", "name"), drop("Type", "type", policy.NameTypes)},
-		Advanced: []Field{
-			text("Header Name", "name"),
-			drop("Type", "type", policy.NameTypes),
-			check("Mandatory", "mandatory"),
-			check("Check Signatures", "checkSignatures"),
-			check("Normalize HTML", "htmlNormalization"),
-			drop("Decode Value As Base64", "decodeValueAsBase64", policy.DecodeBase64Options),
-			check("Allow Repeated", "allowRepeatedOccurrences"),
-		},
-		Key: keyField("name"),
-		New: func(_ int, item any) any {
-			return seedOr(item, func() any {
-				return obj("name", "", "type", "explicit", "decodeValueAsBase64", "enabled",
-					"htmlNormalization", true, "mandatory", true, "allowRepeatedOccurrences", false,
-					"checkSignatures", true)
-			})
+		AddButton: "Add Header", AddInscription: "add Header", Path: "headers", DnD: true,
+		Titles: []string{"Name", "Type", "Mandatory"},
+		Basic:  cols("headers[]", "name", "type", "mandatory"),
+		Key:    keyField("name"),
+		New: func(order int, item any) any {
+			if item != nil {
+				return withOrder(item, order)
+			}
+			return obj("name", "", "type", "explicit", "base64Decoding", false,
+				"htmlNormalization", true, "mandatory", true, "allowRepeatedOccurrences", false,
+				"checkSignatures", true, "wildcardOrder", order)
 		},
 	}
 
@@ -321,24 +239,23 @@ var (
 	signatureSets = &Grid{
 		ID: "signature-sets", Header: "Signature Sets", SettingsName: "Signature Sets",
 		AddButton: "Add Signature Set", AddInscription: "add Signature Set", Path: "signature-sets",
-		Titles: []string{"Name", "Alarm", "Block"},
-		Basic:  []Field{label("Name", "name"), check("Alarm", "alarm"), check("Block", "block")},
+		Titles: []string{"Name", "Learn", "Alarm", "Block"},
+		Basic:  cols("signature-sets[]", "name", "learn", "alarm", "block"),
 		Key:    keyField("name"),
 		New: func(_ int, item any) any {
 			return seedOr(item, func() any { return obj("alarm", true, "block", true, "name", "") })
 		},
-		Picker: pickerFromStrings(policy.SignatureSets(), func(s string) any {
-			return obj("name", s, "alarm", true, "block", true)
-		}),
+		Picker: signatureSetPicker(),
 	}
 
 	signatures = &Grid{
 		ID: "signatures", Header: "Signatures", SettingsName: "Signatures",
 		AddButton: "Add Signature", AddInscription: "add Signature", Path: "signatures",
-		Titles: []string{"Name", "Enabled", "Signature Id", "Tag"}, NoDefaults: true,
-		Basic: []Field{text("Name", "name"), check("Enabled", "enabled"), num("Signature Id", "signatureId"), text("Tag", "tag")},
+		Titles: []string{"Signature ID", "Name", "Tag", "Enabled", "Staging"}, NoDefaults: true,
+		Basic:   cols("signatures[]", "signatureId", "name", "tag", "enabled", "performStaging"),
+		Minimal: true,
 		New: func(_ int, item any) any {
-			return seedOr(item, func() any { return obj("enabled", true, "name", "", "signatureId", 0, "tag", "") })
+			return seedOr(item, func() any { return obj("signatureId", 0) })
 		},
 	}
 
@@ -380,26 +297,15 @@ var (
 		[]Field{text("Name", "name"), drop("Action", "action", policy.ClassActions)},
 		func() any { return obj("action", "", "name", "") })
 
-	csrfProtection = &Settings{
-		ID: "csrf-protection", Header: "CSRF Protection Settings", GridName: "csrf-settings-grid", Path: "csrf-protection",
-		Fields: []Field{
-			check("CSRF Protection Enabled", "enabled"),
-			textNum("Expiration time in seconds", "expirationTimeInSeconds"),
-			check("SSL Only", "sslOnly"),
-		},
-		Hints: map[string]string{"expirationTimeInSeconds": "disabled"},
-	}
+	csrfProtection = objectSection("csrf-protection", "CSRF Protection Settings", "csrf-protection")
 
 	csrfURLs = &Grid{
 		ID: "csrf-urls", Header: "CSRF URLs", SettingsName: "CSRF URLs",
 		AddButton: "Add CSRF URL", AddInscription: "add CSRF URL", Path: "csrf-urls", DnD: true,
 		Titles: []string{"Enforcement Action", "Method", "Url"},
-		Basic: []Field{
-			drop("Enforcement Action", "enforcementAction", policy.CsrfEnforcementActions),
-			drop("Method", "method", policy.CsrfMethods),
-			text("Url", "url"),
-		},
-		Key: func(item any) string { return keyField("url")(item) + "::" + keyField("method")(item) },
+		Basic:  cols("csrf-urls[]", "enforcementAction", "method", "url"),
+		Key:    identityKey("url", "method=any"),
+		Keep:   []string{"method"},
 		New: func(order int, item any) any {
 			if item != nil {
 				return withOrder(item, order)
@@ -408,17 +314,7 @@ var (
 		},
 	}
 
-	dataGuardSettings = &Settings{
-		ID: "data-guard", Header: "Settings", GridName: "settings-grid", Path: "data-guard",
-		Fields: []Field{
-			check("Credit Card Numbers", "creditCardNumbers"),
-			check("Enabled", "enabled"),
-			drop("Enforcement Mode", "enforcementMode", policy.DataGuardModes),
-			check("Mask Data", "maskData"),
-			check("SSN", "usSocialSecurityNumbers"),
-		},
-		Hints: map[string]string{"enforcementMode": "enforce-urls-in-list"},
-	}
+	dataGuardSettings = objectSection("data-guard", "Settings", "data-guard", "enforcementUrls")
 
 	dataGuardURLs = &Grid{
 		ID: "data-guard-urls", Header: "Enforcement URLs", SettingsName: "Data Guard",
@@ -449,6 +345,16 @@ func violationPicker() *Picker {
 	}}
 }
 
+func signatureSetPicker() *Picker {
+	items := append([]string{"(Custom signature set)"}, policy.SignatureSets()...)
+	return &Picker{Items: items, Build: func(i int) any {
+		if i == 0 {
+			return obj("name", "")
+		}
+		return obj("name", items[i])
+	}}
+}
+
 func responseCodePicker() *Picker {
 	all := policy.ResponseCodes()
 	items := make([]string, len(all))
@@ -456,46 +362,6 @@ func responseCodePicker() *Picker {
 		items[i] = fmt.Sprintf("%d - %s", c.Code, c.Description)
 	}
 	return &Picker{Items: items, Build: func(i int) any { return ojson.Int(all[i].Code) }}
-}
-
-func grid(g *Grid) Part         { return Part{Grid: g} }
-func settings(s *Settings) Part { return Part{Settings: s} }
-
-// Menu is the sidebar, in display order.
-var Menu = []Group{
-	{Label: "General Settings", Icon: "general-settings.svg", Pages: []*Page{
-		{ID: "summary", Label: "Summary", Parts: []Part{settings(generalSettings)}},
-		{ID: "hostnames", Label: "Hostnames", Parts: []Part{grid(hostnames)}},
-		{ID: "xff", Label: "XFF", Parts: []Part{grid(xffHeaders)}},
-		{ID: "open-api", Label: "Open API References", Parts: []Part{grid(openAPI)}},
-		{ID: "whitelist-ips", Label: "Deny/Allow List", Parts: []Part{grid(whitelistIPs)}},
-		{ID: "cookie-settings", Label: "Enforcer Cookie Settings", Parts: []Part{settings(cookieSettings), grid(cookies)}},
-	}},
-	{Label: "Block Settings", Icon: "block-settings.svg", Pages: []*Page{
-		{ID: "violations", Label: "Violations", Parts: []Part{grid(violations)}},
-		{ID: "evasions", Label: "Evasions", Parts: []Part{grid(evasions)}},
-		{ID: "http-protocols", Label: "HTTP Compliance", Parts: []Part{grid(httpProtocols)}},
-	}},
-	{Label: "Request/Response", Icon: "request-response.svg", Pages: []*Page{
-		{ID: "methods", Label: "Methods", Parts: []Part{grid(methods)}},
-		{ID: "urls", Label: "URLs", Parts: []Part{grid(urls)}},
-		{ID: "parameters", Label: "Parameters", Parts: []Part{grid(parameters)}},
-		{ID: "filetypes", Label: "File Types", Parts: []Part{grid(fileTypes)}},
-		{ID: "headers", Label: "Headers", Parts: []Part{grid(headers)}},
-		{ID: "response-codes", Label: "Response Codes", Parts: []Part{grid(responseCodes)}},
-	}},
-	{Label: "Signature Based", Icon: "signature-based.svg", Pages: []*Page{
-		{ID: "signature-sets", Label: "Sets", Parts: []Part{grid(signatureSets)}},
-		{ID: "signatures", Label: "Signatures", Parts: []Part{grid(signatures)}},
-		{ID: "server-technologies", Label: "Server Technologies", Parts: []Part{grid(serverTechnologies)}},
-	}},
-	{Label: "Advanced Features", Icon: "advanced-settings.svg", Pages: []*Page{
-		{ID: "bot-defense", Label: "Bot Defense", Parts: []Part{
-			settings(botDefenseSettings), grid(botBrowsers), grid(botAnomalies), grid(botClasses), grid(botSignatures),
-		}},
-		{ID: "csrf", Label: "CSRF", Parts: []Part{settings(csrfProtection), grid(csrfURLs)}},
-		{ID: "data-guard", Label: "Data Guard", Parts: []Part{settings(dataGuardSettings), grid(dataGuardURLs)}},
-	}},
 }
 
 var (

@@ -15,6 +15,7 @@ import (
 	"github.com/labstack/echo/v5/middleware"
 
 	"github.com/f5devcentral/f5-waf-policy-editor/internal/editor"
+	"github.com/f5devcentral/f5-waf-policy-editor/internal/ojson"
 )
 
 //go:embed static
@@ -87,6 +88,8 @@ func ui(c *echo.Context) error {
 	if err := apply(st, form); err != nil {
 		if errors.Is(err, editor.ErrBadAction) {
 			slog.Warn("rejected action", "action", form.Get("action"), "err", err)
+		} else if errors.Is(err, editor.ErrExternal) {
+			st.Snackbar = err.Error()
 		} else {
 			return err
 		}
@@ -103,11 +106,19 @@ func atoi(s string, def int) int {
 }
 
 func apply(st *State, v Values) error {
+	open, _ := editor.Value(st.Doc, st.Dialog)
 	edit := func(doc any, err error) error {
 		if err != nil {
 			return err
 		}
 		st.SetDoc(doc)
+		// Clearing an item's last property removes it from its list. Close
+		// the drawer then: its path now belongs to the next item.
+		if o, ok := open.(*ojson.Object); ok {
+			if now, _ := editor.Value(doc, st.Dialog); now != any(o) {
+				st.Dialog = ""
+			}
+		}
 		return nil
 	}
 
@@ -125,7 +136,7 @@ func apply(st *State, v Values) error {
 			st.Module = ModuleEditor
 		}
 	case "dialog":
-		st.Dialog = v.Get("grid") + ":" + v.Get("row")
+		st.Dialog = v.Get("path")
 	case "dialog-close":
 		st.Dialog = ""
 	case "load":
@@ -140,6 +151,16 @@ func apply(st *State, v Values) error {
 			return edit(editor.SetField(st.Doc, id, v.Get("field"), v.Get("value")))
 		}
 		return edit(editor.SetRowField(st.Doc, v.Get("grid"), atoi(v.Get("row"), -1), atoi(v.Get("def"), -1), v.Get("field"), v.Get("value")))
+	case "set-value":
+		return edit(editor.SetValue(st.Doc, v.Get("path"), v.Get("value")))
+	case "add-item":
+		return edit(editor.AddItem(st.Doc, v.Get("path")))
+	case "remove-item":
+		return edit(editor.RemoveItem(st.Doc, v.Get("path")))
+	case "set-ref":
+		return edit(editor.SetExternal(st.Doc, v.Get("section"), v.Get("value")))
+	case "remove-ref":
+		return edit(editor.RemoveExternal(st.Doc, v.Get("section")))
 	case "add":
 		return edit(editor.AddRow(st.Doc, v.Get("grid"), atoi(v.Get("pick"), -1)))
 	case "remove":
@@ -149,9 +170,7 @@ func apply(st *State, v Values) error {
 				rows = append(rows, n)
 			}
 		}
-		if st.DialogFor(mustGrid(v.Get("grid"))) >= 0 {
-			st.Dialog = ""
-		}
+		st.Dialog = ""
 		return edit(editor.RemoveRows(st.Doc, v.Get("grid"), rows))
 	case "move":
 		return edit(editor.MoveRow(st.Doc, v.Get("grid"), atoi(v.Get("from"), -1), atoi(v.Get("to"), -1)))
@@ -159,11 +178,4 @@ func apply(st *State, v Values) error {
 		return editor.ErrBadAction
 	}
 	return nil
-}
-
-func mustGrid(id string) *editor.Grid {
-	if g, ok := editor.GridByID(id); ok {
-		return g
-	}
-	return &editor.Grid{}
 }

@@ -4,37 +4,46 @@ package editor
 
 import (
 	"sort"
+	"strings"
 
 	"github.com/f5devcentral/f5-waf-policy-editor/internal/ojson"
+	"github.com/f5devcentral/f5-waf-policy-editor/internal/policy"
 )
 
 // Kind is the type of form control used for a field.
 type Kind int
 
 const (
-	Label Kind = iota
-	Text
-	Number
-	Check
-	Drop
+	Label  Kind = iota
+	Text        // single-line text
+	Number      // integer
+	Check       // check box: true or false
+	Drop        // free text with suggestions
+	Bool        // not set, true or false
+	Select      // one of a fixed list of values
+	Area        // multi-line text
+	JSON        // free-form object, edited as JSON text
 )
 
-// Field is one editable property of a list row or a settings object.
+// Field is one editable property of a list row or an object.
 type Field struct {
 	Title string
-	// Path relative to the row (or settings object). "" means the row value
-	// itself, for lists of strings or numbers.
+	// Path relative to the row or object. "" means the row value itself, for
+	// lists of strings or numbers.
 	Path  string
 	Kind  Kind
-	Items []string // Drop: suggestions (free text is allowed too)
+	Items []string // Drop: suggestions; Select: the allowed values
+	Help  string   // documentation from the schema
+	Hint  string   // placeholder
 	// MakeNumber stores numeric text input as a JSON number.
 	MakeNumber bool
+	// Exact, with MakeNumber, only converts input that is a number as a whole
+	// and keeps anything else as text ("any", or a mistake to be reported).
+	Exact bool
 	// DefaultAsLabel renders template ("default") rows read-only.
 	DefaultAsLabel bool
 	// LabelText overrides how a Label displays its value.
 	LabelText func(v any) string
-	// Static marks a control that shows a fixed value and edits nothing.
-	Static string
 }
 
 // ID is the HTML id the original UI gave the control (its value path).
@@ -56,23 +65,29 @@ type Grid struct {
 	AddInscription string // "No data" call to action
 	Path           string // policy-relative list path
 	Titles         []string
-	Basic          []Field
-	Advanced       []Field // shown in the edit drawer
+	Basic          []Field // table columns; the drawer shows every property
 	DnD            bool    // rows can be reordered (wildcardOrder)
 	// Key identifies an item when hiding template rows that already exist.
 	// nil compares whole values.
 	Key        func(item any) string
-	NoDefaults bool // never show template rows
+	Keep       []string // properties besides the required ones that Key uses
+	NoDefaults bool     // never show template rows
 	// New returns a new item for position order, seeded by item (may be nil).
 	New    func(order int, item any) any
 	Picker *Picker
 	// Pane gives the section the "pane-<SettingsName>" id of the original
 	// generic grid page (bot defense mitigations).
 	Pane bool
+	// Minimal marks grids whose New already returns the smallest useful item.
+	// Other new items are reduced to the properties the schema requires.
+	Minimal bool
 }
 
-// HasAdvanced reports whether rows have an edit drawer.
-func (g *Grid) HasAdvanced() bool { return len(g.Advanced) > 0 }
+// HasDrawer reports whether rows have properties beyond the table columns.
+func (g *Grid) HasDrawer() bool {
+	n, ok := policy.SchemaNode(g.Path + "[]")
+	return ok && n.Type() == "object" && len(n.Props()) > len(g.Basic)
+}
 
 // PickerItems are the picker entries sorted for display, with their indexes.
 func (g *Grid) PickerItems() []PickerItem {
@@ -99,8 +114,12 @@ type Settings struct {
 	Header   string
 	GridName string // HTML id of the field grid
 	Path     string // policy-relative object path; "" is the policy itself
-	Fields   []Field
-	Hints    map[string]string // placeholders (the default values)
+	// Fields are only set for objects the schema does not describe
+	// (bot-defense). Otherwise the form is built from the schema.
+	Fields []Field
+	Only   []string          // show just these properties, in this order
+	Skip   []string          // properties that other sections edit
+	Hints  map[string]string // placeholders (the default values)
 }
 
 // Part is one section of a page.
@@ -158,11 +177,35 @@ func seedOr(item any, def func() any) any {
 func keyField(name string) func(any) string {
 	return func(item any) string {
 		o, _ := item.(*ojson.Object)
-		v, ok := o.Get(name)
+		if o == nil {
+			return "\x00missing"
+		}
+		v, ok := ojson.Get(o, name)
 		if !ok {
 			return "\x00missing"
 		}
 		return ojson.Display(v)
+	}
+}
+
+// identityKey identifies items by several properties, each given as "name" or
+// "name=value assumed when it is missing".
+func identityKey(props ...string) func(any) string {
+	return func(item any) string {
+		key := ""
+		for _, p := range props {
+			name, def, _ := strings.Cut(p, "=")
+			o, _ := item.(*ojson.Object)
+			v, ok := any(nil), false
+			if o != nil {
+				v, ok = ojson.Get(o, name)
+			}
+			if ok {
+				def = ojson.Display(v)
+			}
+			key += def + "\x00"
+		}
+		return key
 	}
 }
 

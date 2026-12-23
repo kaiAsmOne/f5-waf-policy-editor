@@ -1,6 +1,9 @@
 # F5 WAF Policy Editor
 
-A web UI for editing F5 / NGINX App Protect WAF policies ([waffler.dev](https://waffler.dev/)).
+A web UI for editing F5 BIG-IP Advanced WAF / ASM declarative policies
+([waffler.dev](https://waffler.dev/)). It covers every property of the **BIG-IP
+Declarative WAF v17.1** schema. Bot Defense, the one page for NGINX App Protect only, is
+marked as such in the menu.
 
 The editor is a single Go binary built with [Echo](https://echo.labstack.com/),
 [templ](https://templ.guide/) and [htmx](https://htmx.org/). Pages are rendered on the
@@ -49,9 +52,27 @@ host must allow cross-origin requests. Raw GitHub URLs do. Old links of the form
 - **Key order is preserved.** `internal/ojson` is an order-preserving JSON model. A
   policy you load comes back out with its keys in the same order, formatted like
   `JSON.stringify(policy, null, 2)`.
-- **Pages are declarative.** `internal/editor/pages.go` describes every menu page: the
-  policy path it edits, its columns, its drawer fields, defaults and pickers. Generic
-  code renders the pages and applies the edits.
+- **Forms come from the schema.** Controls, allowed values, limits, help texts and nested
+  lists are derived from `internal/policy/data/policy-schema.json`. The menu and the table
+  columns are chosen in `internal/editor/sections.go` and `pages.go`.
+- **Unset is not false.** A property missing from the policy keeps the value of its policy
+  template. Forms show it as "(not set)", tables as a dash in the check box.
+- **A policy only holds the differences from its template.** The BIG-IP copies the template
+  and applies the JSON on top when it imports the policy. Unset fields show the inherited
+  value, and "Show template defaults" lists the inherited rows. The templates on offer are
+  the files in `internal/policy/data/templates/`, exported from a BIG-IP v17.1.3.
+- **External references are respected.** A section loaded from a file (`"urls": {"$ref": …}`
+  or `"urlReference": {"link": …}`) is shown as a reference and never overwritten by an edit.
+
+### Differences from F5's schema file
+
+`internal/policy/schema.go` and `custom-updates.policy-schema.json` adjust the published schema:
+
+- `oneOf` is read as `anyOf`; taken literally, it rejects valid `$ref` references.
+- The `id` it requires on JSON/XML/IDL validation files is not enforced. No such property
+  is declared, and F5's own examples leave it out.
+- `headers[].autoDetectBinaryValue` is added; BIG-IP v17.1.3 exports it.
+- `modifications`, the list next to `policy`, is added from F5's documentation.
 
 ```
 cmd/server/            entrypoint
@@ -62,14 +83,19 @@ internal/editor/       page specs, grid rows/template rows, edit operations
 internal/web/          Echo handlers, templ views, static assets (embedded)
 ```
 
-### Adding a page
+### Updating to a newer schema
 
-1. Add a `Grid` (an editable list) or a `Settings` (a single object) in
-   `internal/editor/pages.go`.
-2. Add it to `Menu`.
-
-Field kinds are `Text`, `Number`, `Check`, `Drop` (free text with suggestions) and
-`Label`.
+1. Replace `internal/policy/data/policy-schema.json` with F5's schema.
+2. Run `make test`. `TestEverySchemaPropertyIsEditable` lists each new property that no page
+   can reach. New properties of existing sections appear in the forms by themselves.
+3. For a new section, add a `page(...)` with `listSection` (a list) or `objectSection` (a
+   single object) to `Menu` in `internal/editor/sections.go`.
+4. Update the lists F5 documents outside the schema: `violations.json`,
+   `server-technologies.json` and `signature-sets.json`.
+5. Export an unmodified policy per template from the new version into
+   `internal/policy/data/templates/<TEMPLATE_NAME>.json`. Set `template.name` to the
+   template (exports say `POLICY_TEMPLATE_BLANK`) and drop `name`, `fullPath`,
+   `softwareVersion` and `description`.
 
 ## Development
 

@@ -116,21 +116,30 @@ templ sidebar(vw *view) {
 						hx-vals={ actionVals("action", "filter") }
 					/>
 				</div>
-				<label class="switch-label">
+				{{ _, known := editor.Template(vw.St.Doc) }}
+				<label
+					class={ "switch-label", templ.KV("disabled", !known) }
+					if known {
+						title="Lists the rows the policy inherits from its template. They are not written to the JSON."
+					} else {
+						title="The editor does not have the contents of this template. The BIG-IP applies it when the policy is imported."
+					}
+				>
 					<span class="switch">
 						<input
 							type="checkbox"
 							id="show-default-policy"
 							name="value"
 							value="true"
-							checked?={ vw.St.ShowDefaults }
+							checked?={ vw.St.ShowDefaults && known }
+							disabled?={ !known }
 							hx-post="/ui"
 							hx-trigger="change"
 							hx-vals={ actionVals("action", "defaults") }
 						/>
 						<span class="switch-track"></span>
 					</span>
-					Apply policy template
+					Show template defaults
 				</label>
 			</div>
 			<nav class="menu">
@@ -166,6 +175,9 @@ templ editorModule(vw *view) {
 		<section class="pane-top" id="pane-top">
 			<div class={ "current-page", templ.KV("parse-error", vw.St.ParseError) }>
 				@pageContent(vw, vw.St.CurrentPage())
+				if d := vw.St.Drawer(); d != nil {
+					@drawer(vw, d)
+				}
 				if vw.St.ParseError {
 					<div class="parse-error-overlay" title="The JSON below cannot be parsed"></div>
 				}

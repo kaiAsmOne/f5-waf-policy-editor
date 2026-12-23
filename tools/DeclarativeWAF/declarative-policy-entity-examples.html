@@ -1,0 +1,1870 @@
+<!DOCTYPE html>
+<html lang="en-us">
+
+<head>
+
+  
+
+  <meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+
+    
+    
+    
+    
+        
+    
+    <title>Declarative Policy Entity Examples | BIG-IP Documentation</title>
+
+
+
+
+    <meta name="description" content="Usage information and technical documentation for BIG-IP and other related F5 products">
+
+
+
+
+
+
+
+<link rel="canonical" href="https://techdocs.f5.com/en-us/bigip-16-0-0/big-ip-declarative-security-policy/declarative-policy-entity-examples.html">
+
+
+
+
+
+
+
+
+
+
+
+    
+
+    
+    
+    
+
+    
+        <meta property="article:publisher" content="https://www.facebook.com/f5incorporated/" />
+    
+
+    
+    
+
+    <meta property="og:image" content="/images/F5-logo-F5-rgb.svg" />
+
+    
+    
+        <meta property="og:type" content="article" />
+        
+            <meta property="article:modified_time" content="2026-07-07T14:33:46-0400">
+        
+        
+            <meta property="article:section" content="BIG-IP Declarative Security Policies" />
+        
+    
+
+    <meta property="og:url" content="https://techdocs.f5.com/en-us/bigip-16-0-0/big-ip-declarative-security-policy/declarative-policy-entity-examples.html" />
+    <meta property="og:image:width" content="500" />
+    <meta property="og:image:height" content="500" />
+
+    
+
+    
+        <meta name="twitter:card" content="summary" />
+        <meta name="twitter:site" content="@f5" />
+    
+
+
+
+<meta http-equiv="last-modified" content="07/07/2026" />
+
+
+
+
+
+<meta http-equiv="Content-Security-Policy" content="
+    script-src 'self' 'unsafe-inline'
+    https://consent.trustarc.com/
+     
+    https://*.f5.com/
+    https://*.amplitude.com
+    https://*.netlify.app https://gist.github.com
+    https://tag.demandbase.com/pscSDsz4.min.js
+    https://munchkin.brightfunnel.com/js/build/bf-munchkin.min.js
+    https://www.googletagmanager.com/
+    https://www.google-analytics.com/
+    https://www.google-analytics.com/analytics.js
+    https://www.google-analytics.com/plugins/ua/linkid.js
+    https://cdn.bizible.com/scripts/bizible.js
+    https://cdn.bizible.com/xdc.js
+    https://f5networksglobalprod.122.2o7.net/
+    https://f5networksnginxdocs.122.2o7.net/
+    
+    
+    ;
+    worker-src 'self' blob:">
+
+
+
+<meta property="environment" type="production" />
+<meta property="buildtype" type="webdocs" />
+<meta property="isServer" type="false" />
+
+
+<meta name="product" content="BIG-IP Documentation">
+<meta name="version" content="">
+<meta name="doc_type" content="Manual">
+
+  <meta name="product" content="BIG-IP ASM"/><meta content="16.0.1" name="BIG-IP ASM"/><meta content="16.0.0" name="BIG-IP ASM"/><meta name="archived" content="Archived Documents excluded"/>
+
+  <link rel="shortcut icon" type="image/x-icon" href="https://techdocs.f5.com/images/favicon.ico">
+
+
+  
+<link href="/hugo_assets/css/techdocs-style.min.09d6a32f8cfb5faa5f3a06b40e80ea7dc7b999ba3797b0d2fec95e1c29c78db33fe9cd40394517123cd92d2267cb520c4e6799efa2dff32947426b6727371de4.css" integrity="sha512-CdajL4z7X6pfOga0DoDqfce5mbo3l7DS/sleHCnHjbM/6c1AOUUXEjzZLSJny1IMTmeZ76Lf8ylHQmtnJzcd5A==" rel="stylesheet" type="text/css">
+
+
+<link href="/hugo_assets/css/overrides.min.e3f1e61125b0798f00f458d2d416d06571c808b7e0fdc3ab8d5927f0215511988e6f2eedea3d600524f2bbd9d994d9599a79181a218f0fbd4cb806ff74861cff.css" integrity="sha512-4/HmESWweY8A9FjS1BbQZXHICLfg/cOrjVkn8CFVEZiOby7t6j1gBSTyu9nZlNlZmnkYGiGPD71MuAb/dIYc/w==" rel="stylesheet" type="text/css">
+
+
+  
+
+  
+
+  
+
+  <script async="async" src="https://consent.trustarc.com/notice?domain=f5.com&c=teconsent&js=nj&noticeType=bb&text=true&gtm=1" crossorigin=""></script>
+
+  
+
+<script src="https://mktg.tags.f5.com/basic/prod/utag.sync.js"></script> 
+
+
+
+  
+
+  
+
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+    })(window,document,'script','dataLayer','GTM-K5HG9JT');</script>
+
+  </head>
+
+  <body id="body">
+    
+     
+<script type="text/javascript"> 
+    (function(a,b,c,d) { 
+        a='//mktg.tags.f5.com/basic/prod/utag.js'; 
+        b=document;c='script';d=b.createElement(c);d.src=a; 
+        d.type='text/java'+c;d.async=true; 
+        a=b.getElementsByTagName(c)[0];a.parentNode.insertBefore(d,a)})(); 
+</script> 
+    
+    <input type="checkbox" id="search-standalone-header-panel" class="search-standalone-header-panel" hidden/>
+    <input type="checkbox" id="sidebar-panel" class="sidebar-panel" hidden/>
+    <div class="grid-container">
+        <aside class="sidebar" data-testid="sidebar" id="sidebar">
+            
+        </aside>
+
+        <header class="header" data-testid="header" id="header">
+            
+
+<div class="u01-header">
+    <div class="corp-header my-f5-theme">
+        <div class="container corp-menu my-f5-theme">
+            <ul>
+                <li>
+                    <a href="https://f5.com/" target="_blank" class="internalLink" rel="noreferrer">
+                        F5.com
+                    </a>
+                </li>
+                <li>
+                    <a href="https://devcentral.f5.com/" target="_blank" class="internalLink" rel="noreferrer">
+                        DEVCENTRAL
+                    </a>
+                </li>
+                <li>
+                    <a href="https://support.f5.com/csp/home" target="_blank" class="internalLink" rel="noreferrer">
+                        Support
+                    </a>
+                </li>
+                <li>
+                    <a href="https://partnercentral.f5.com/" target="_blank" class="internalLink" rel="noreferrer">
+                        Partners
+                    </a>
+                </li>
+                <li>
+                    <a href="https://f5.com/myf5" target="_blank" class="internalLink" rel="noreferrer">
+                        MYF5
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="nav-header my-f5-theme">
+        <div class="container mobile--relative">
+            <a href="https://my.f5.com/manage/s/" target="_blank" class="" rel="noreferrer">
+                <img src="http://cdn.f5.com/websites/support/resources/images/F5_logo.svg" alt="F5 Logo"
+                    class="logo-image" data-aura-rendered-by="372:0">
+                <span class="logo-name" data-aura-rendered-by="373:0">MyF5</span>
+            </a>
+            <div class="nav-menu my-f5-theme">
+                <ul>
+                    <li>
+                        <a href="https://my.f5.com/manage/s/contactsupport" class="nav-link" rel="noreferrer">
+                            Case Management
+                        </a>
+                    </li>
+                </ul>
+                <ul>
+                    <li>
+                        <a class="nav-link">
+                            MY PRODUCTS &amp; PLANS
+                        </a>
+                        <div class="menu-panel hide-menu">
+                            <div class="col">
+                                <h4>
+                                    <a href="https://my.f5.com/manage/s/subscriptions" class="" rel="noreferrer">
+                                        Subscriptions
+                                    </a>
+                                </h4>
+                            </div>
+
+                            <div class="col">
+                                <h4>
+                                    <a href="https://my.f5.com/manage/s/products" class="" rel="noreferrer">
+                                        Product Usage
+                                    </a>
+                                </h4>
+                            </div>
+
+                            <div class="col">
+                                <h4>
+                                    <a href="https://my.f5.com/manage/s/trials" class="" rel="noreferrer">
+                                        Trials
+                                    </a>
+                                </h4>
+                            </div>
+
+                            <div class="col">
+                                <h4>
+                                    <a href="https://my.f5.com/manage/s/registration-keys" class="" rel="noreferrer">
+                                        Registration Keys
+                                    </a>
+                                </h4>
+                            </div>
+                        </div>
+                    </li>
+                </ul>
+
+                <ul>
+                    <li>
+                        <a class="nav-link">
+                            Resources
+                        </a>
+                        <div class="menu-panel hide-menu">
+                            <div class="col">
+                                <h4>
+                                    <a href="https://my.f5.com/manage/s/downloads" target="_blank" class=""
+                                        rel="noreferrer">
+                                        Downloads
+                                    </a>
+                                </h4>
+
+                                <ul>
+                                    <li class="item">
+                                        <a href="https://downloads.f5.com/esd/product.jsp?sw=BIG-IP&amp;pro=big-ip_v14.x"
+                                            class="" rel="noreferrer">
+                                            BIG-IP 14.x
+                                        </a>
+                                    </li>
+
+                                    <li class="item">
+                                        <a href="https://downloads.f5.com/esd/product.jsp?sw=BIG-IP&amp;pro=big-ip_v13.x"
+                                            class="" rel="noreferrer">
+                                            BIG-IP 13.x
+                                        </a>
+                                    </li>
+
+                                    <li class="item">
+                                        <a href="https://downloads.f5.com/esd/product.jsp?sw=BIG-IP&amp;pro=big-ip_v12.x"
+                                            class="" rel="noreferrer">
+                                            BIG-IP 12.x
+                                        </a>
+                                    </li>
+
+                                    <li class="item">
+                                        <a href="https://downloads.f5.com/esd/product.jsp?sw=BIG-IP&amp;pro=big-ip_v11.x"
+                                            class="" rel="noreferrer">
+                                            BIG-IP 11.x
+                                        </a>
+                                    </li>
+
+                                    <li class="item">
+                                        <a href="https://downloads.f5.com/esd/product.jsp?sw=BIG-IQ&amp;pro=big-iq_CM"
+                                            class="" rel="noreferrer">
+                                            BIG-IQ
+                                        </a>
+                                    </li>
+
+                                    <li class="see-all-item">
+                                        <a href="https://downloads.f5.com/esd/productlines.jsp" target="_blank"
+                                            title="See all Downloads" class="" rel="noreferrer">
+                                            See all
+                                        </a>
+                                    </li>
+                                </ul>
+                            </div>
+
+                            <div class="col">
+                                <div>
+                                    <a href="https://secure.f5.com/" target="_blank" class="" rel="noreferrer">
+                                        Licensing
+                                    </a>
+                                    <p class="">Activate F5 product registration key</p>
+
+                                    <a href="https://ihealth.f5.com/" target="_blank" class="" rel="noreferrer">
+                                        Ihealth
+                                    </a>
+                                    <p class="">Verify the proper operation of your BIG-IP system</p>
+                                </div>
+                            </div>
+
+                            <div class="col">
+                                <div>
+                                    <a href="https://education.f5.com/" target="_blank" class="" rel="noreferrer">
+                                        Education Services Portal
+                                    </a>
+                                    <p class="">Access courses and certifications to master F5 products</p>
+
+                                    <a href="https://devcentral.f5.com/" target="_blank" class="" rel="noreferrer">
+                                        Devcentral
+                                    </a>
+                                    <p class="">Join the community of 300,000+ technical peers</p>
+                                </div>
+                            </div>
+
+                            <div class="col">
+                                <div>
+                                    <a href="https://www.f5.com/services/certification" target="_blank" class="">
+                                        F5 Certification
+                                    </a>
+                                    <p class="">Advance your career with F5 Certification</p>
+
+                                    <a href="https://my.f5.com/manage/s/tech-documents" class="" rel="noreferrer">
+                                        Product Manuals
+                                    </a>
+                                    <p class="">Product Manuals and Release notes</p>
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+                </ul>
+
+            </div>
+            <div class="support-menu">
+                <a href="https://my.f5.com/manage/s/global-search/%40uri#sort=relevancy" alt="go to search page"
+                    target="_blank" class="" rel="noreferrer">
+                    <svg aria-label="Search" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20"
+                        class="coveo-search-button-svg">
+                        <title>Search</title>
+                        <g fill="currentColor">
+                            <path
+                                d="m8.368 16.736c-4.614 0-8.368-3.754-8.368-8.368s3.754-8.368 8.368-8.368 8.368 3.754 8.368 8.368-3.754 8.368-8.368 8.368m0-14.161c-3.195 0-5.793 2.599-5.793 5.793s2.599 5.793 5.793 5.793 5.793-2.599 5.793-5.793-2.599-5.793-5.793-5.793"
+                                class="coveo-magnifier-circle-svg"></path>
+                            <path
+                                d="m18.713 20c-.329 0-.659-.126-.91-.377l-4.552-4.551c-.503-.503-.503-1.318 0-1.82.503-.503 1.318-.503 1.82 0l4.552 4.551c.503.503.503 1.318 0 1.82-.252.251-.581.377-.91.377">
+                            </path>
+                        </g>
+                    </svg>
+                </a><a class="sign-in" href="https://account.f5.com/myf5" rel="noreferrer">Sign In</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+        </header>
+
+        
+<main class="content" data-testid="content">
+    
+    
+
+    
+        <div class="banner">
+  <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-info preview-icon"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+    
+      <span>
+       Documentation for F5 products will soon be moving to <a href="https://docs.f5.com" target="_blank" rel="noopener">docs.f5.com</a> — your new home for all F5 docs.
+      </span>
+    
+</div>
+    
+
+    <div class="breadcrumb-layout">
+        
+        
+        <nav aria-label="breadcrumb" class="breadcrumb" data-grid="wide">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item">
+            <a href="https://techdocs.f5.com/">MyF5 Home</a>
+        </li><li class="breadcrumb-item"><a href="/en-us/bigip-16-0-0.html">BIGIP 16.0.0</a></li>
+                <li class="breadcrumb-item"><a href="/en-us/bigip-16-0-0/big-ip-declarative-security-policy.html">BIG-IP Declarative Security Policies</a></li>
+                <li class="breadcrumb-item active">Declarative Policy Entity Examples</li></ol>
+</nav>
+
+        
+        
+    </div>
+
+    
+<div class="title-wrapper">
+    <div class="document-title">
+        <span>
+            <font size="4" class="red">
+                <b>Manual Chapter</b> :
+            </font>
+        </span>
+
+        <span>
+            <font size="4">
+                Declarative Policy Entity Examples
+            </font>
+        </span>
+    </div>
+
+    
+
+
+
+
+
+
+
+
+<div class="add-version add-version-new">
+    <div class="add-version versionMappings">
+        <div class="versionsDisplayBox">
+            <h2>Applies To:</h2>
+                <label id="expandList">
+                    <input type="checkbox" id="expandListCheckbox" />
+                    <span class="version-display">Versions</span>
+                </label>
+            <div id="hideBtn">
+                <ul>
+                
+                    
+                        
+                        
+                        <li>
+                            <h3>
+                                BIG-IP ASM
+                            </h3>
+                            <p class="version-list">
+                            
+                                
+                                
+                                    
+                                    
+                                        
+                                    
+                                
+                                    
+                                    
+                                        
+                                    
+                                
+                                16.0.1, 16.0.0
+                            
+                            </p>
+                            
+                        </li>
+                        
+                    
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+</div>
+
+<img src="/images/icons/icon-m.gif">
+
+
+    <div class="article-container">
+        
+
+<script src="/hugo_assets/js/toc-handler.js"></script>
+
+<script>window.BASE_URL = "https:\/\/techdocs.f5.com\/";</script>
+<div class="toc" id="toc-element">
+    
+    
+        <div class="toc-title" id="back-toc-container">
+            <a href="/en-us/bigip-16-0-0/big-ip-declarative-security-policy.html" title="BIG-IP Declarative Security Policies">
+                <img src="/images/icons/chevron-back.png" class="toc-action-item" alt="back-action" />
+            </a>
+            <a href="/en-us/bigip-16-0-0/big-ip-declarative-security-policy.html" class="toc-parent-article">BIG-IP Declarative Security Policies</a>
+        </div>
+        <nav id="TableOfContents">
+  <ul>
+    <li><a href="#examples-of-declarative-policy-entities">Examples of Declarative Policy Entities</a></li>
+  </ul>
+</nav>
+    
+</div>
+
+
+        <article data-cms-edit="content" class="manual-chapter">
+            
+            
+            
+            
+            <div class="article-dates">
+                
+                
+                    <p><strong>Updated Date</strong>: 07/07/2026</p>
+                
+            </div>
+            
+            
+                <h1 class="title">
+                    Declarative Policy Entity Examples
+                </h1>
+            
+            <div class="content__reading-time">
+                
+            </div>
+
+            <h2 
+id="examples-of-declarative-policy-entities">
+<div>
+<a class="headerlink" href="#examples-of-declarative-policy-entities" title="Examples of Declarative Policy Entities">
+    Examples of Declarative Policy Entities
+</a>
+</div>
+</h2><h3 
+id="policy-level-settings">
+<div>
+<a class="headerlink" href="#policy-level-settings" title="Policy level settings">
+    Policy level settings
+</a>
+</div>
+</h3><p>The basic policy level settings in a declarative policy, for example, application language, enforcement mode, and more.</p>
+<p>The following is an example for different policy level settings:</p>
+
+
+
+<div class="code-block"><div class="code-container chroma">
+        <button onclick="copyToClipBoard(this, &#34;id-18f042313c89589e&#34;)" class="code-copy-button multi-line" type="button">Copy</button>
+        <div class="code-content" id="id-18f042313c89589e">
+            <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">&#34;policy&#34; : {
+</span></span><span class="line"><span class="cl">    ...
+</span></span><span class="line"><span class="cl">    &#34;applicationLanguage&#34;: &#34;utf-8&#34;,
+</span></span><span class="line"><span class="cl">    &#34;enforcementMode&#34;: &#34;blocking&#34;,
+</span></span><span class="line"><span class="cl">    &#34;caseInsensitive&#34;: false,
+</span></span><span class="line"><span class="cl">    &#34;protocolIndependent&#34;: false,
+</span></span><span class="line"><span class="cl">    &#34;enablePassiveMode&#34;: false,
+</span></span><span class="line"><span class="cl">    ...
+</span></span><span class="line"><span class="cl">}</span></span></code></pre></div>
+        </div>
+    </div>
+</div><h3 
+id="general-entity">
+<div>
+<a class="headerlink" href="#general-entity" title="General entity">
+    General entity
+</a>
+</div>
+</h3><p>The general settings of the declarative policy, such as, allowed response code and others.</p>
+<p>The following is an example for <strong>general</strong> entity:</p>
+
+
+
+<div class="code-block"><div class="code-container chroma">
+        <button onclick="copyToClipBoard(this, &#34;id-18f042313c8c1d9e&#34;)" class="code-copy-button multi-line" type="button">Copy</button>
+        <div class="code-content" id="id-18f042313c8c1d9e">
+            <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">&#34;general&#34;: {
+</span></span><span class="line"><span class="cl">    &#34;enablePassiveMode&#34;: false,
+</span></span><span class="line"><span class="cl">    &#34;enforcementMode&#34;: &#34;blocking&#34;
+</span></span><span class="line"><span class="cl">}</span></span></code></pre></div>
+        </div>
+    </div>
+</div><h3 
+id="blocking-settings-entity">
+<div>
+<a class="headerlink" href="#blocking-settings-entity" title="Blocking settings entity">
+    Blocking settings entity
+</a>
+</div>
+</h3><p>The blocking settings include definitions of the violations and sub-violations. For more information on violations, refer <a href="/en-us/bigip-16-0-0/big-ip-declarative-security-policy/declarative-policy-additional-information.html">Violations</a>.</p>
+<p>The following is an example for <strong>blocking settings</strong> entity:</p>
+
+
+
+<div class="code-block"><div class="code-container chroma">
+        <button onclick="copyToClipBoard(this, &#34;id-18f042313c932c0e&#34;)" class="code-copy-button multi-line" type="button">Copy</button>
+        <div class="code-content" id="id-18f042313c932c0e">
+            <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">&#34;blocking-settings&#34;: {
+</span></span><span class="line"><span class="cl">    &#34;violations&#34;: [
+</span></span><span class="line"><span class="cl">        {
+</span></span><span class="line"><span class="cl">            &#34;name&#34;: &#34;VIOL_FILETYPE&#34;,
+</span></span><span class="line"><span class="cl">            &#34;alarm&#34;: true,
+</span></span><span class="line"><span class="cl">            &#34;block&#34;: false,
+</span></span><span class="line"><span class="cl">            &#34;learn&#34;: true
+</span></span><span class="line"><span class="cl">        },
+</span></span><span class="line"><span class="cl">        {
+</span></span><span class="line"><span class="cl">            &#34;name&#34;: &#34;VIOL_COOKIE_MALFORMED&#34;,
+</span></span><span class="line"><span class="cl">            &#34;alarm&#34;: false,
+</span></span><span class="line"><span class="cl">            &#34;block&#34;: false,
+</span></span><span class="line"><span class="cl">            &#34;learn&#34;: false
+</span></span><span class="line"><span class="cl">        }
+</span></span><span class="line"><span class="cl">    ],
+</span></span><span class="line"><span class="cl">    &#34;http-protocols&#34;: [
+</span></span><span class="line"><span class="cl">        {
+</span></span><span class="line"><span class="cl">            &#34;description&#34;: &#34;Body in GET or HEAD requests&#34;,
+</span></span><span class="line"><span class="cl">            &#34;enabled&#34;: false,
+</span></span><span class="line"><span class="cl">            &#34;learn&#34;: true,
+</span></span><span class="line"><span class="cl">            &#34;maxHeaders&#34;: 20,
+</span></span><span class="line"><span class="cl">            &#34;maxParams&#34;: 500
+</span></span><span class="line"><span class="cl">        }
+</span></span><span class="line"><span class="cl">    ],
+</span></span><span class="line"><span class="cl">    &#34;evasions&#34;: [
+</span></span><span class="line"><span class="cl">        {
+</span></span><span class="line"><span class="cl">            &#34;description&#34;: &#34;%u decoding&#34;,
+</span></span><span class="line"><span class="cl">            &#34;enabled&#34;: true,
+</span></span><span class="line"><span class="cl">            &#34;learn&#34;: false,
+</span></span><span class="line"><span class="cl">            &#34;maxDecodingPasses&#34;: 2
+</span></span><span class="line"><span class="cl">        }
+</span></span><span class="line"><span class="cl">    ]
+</span></span><span class="line"><span class="cl">}</span></span></code></pre></div>
+        </div>
+    </div>
+</div><h3 
+id="attack-signatures">
+<div>
+<a class="headerlink" href="#attack-signatures" title="Attack signatures">
+    Attack signatures
+</a>
+</div>
+</h3><p>The attack signatures can be difficult to configure as there are a number of configuration items and values in different places that are confusing. Enable the attack signature violation, then configure which signature sets are to be enforced. Note that there are different ways to configure these sets and that might be some overlap when doing so. You can also enable or disable signatures individually.</p>
+<p>In following example, attack signature violation is enabled and specified to enforce all signatures:</p>
+<p><strong>Note:</strong> Block settings must not be empty.</p>
+
+
+
+<div class="code-block"><div class="code-container chroma">
+        <button onclick="copyToClipBoard(this, &#34;id-18f042313c97178f&#34;)" class="code-copy-button multi-line" type="button">Copy</button>
+        <div class="code-content" id="id-18f042313c97178f">
+            <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">{
+</span></span><span class="line"><span class="cl">    &#34;policy&#34;: {
+</span></span><span class="line"><span class="cl">        &#34;name&#34;: &#34;attack_sigs&#34;,
+</span></span><span class="line"><span class="cl">        &#34;template&#34;: { &#34;name&#34;: &#34;POLICY_TEMPLATE_FUNDAMENTAL&#34; },
+</span></span><span class="line"><span class="cl">        &#34;applicationLanguage&#34;: &#34;utf-8&#34;,
+</span></span><span class="line"><span class="cl">        &#34;enforcementMode&#34;: &#34;blocking&#34;,
+</span></span><span class="line"><span class="cl">        &#34;signature-sets&#34;: [
+</span></span><span class="line"><span class="cl">            {
+</span></span><span class="line"><span class="cl">                &#34;name&#34;: &#34;All Signatures&#34;,
+</span></span><span class="line"><span class="cl">                &#34;block&#34;: true,
+</span></span><span class="line"><span class="cl">                &#34;alarm&#34;: true
+</span></span><span class="line"><span class="cl">            }
+</span></span><span class="line"><span class="cl">        ]
+</span></span><span class="line"><span class="cl">    }
+</span></span><span class="line"><span class="cl">}</span></span></code></pre></div>
+        </div>
+    </div>
+</div><p>In following example, attack signature violation is enabled and specified to enforce only high accuracy signatures:</p>
+
+
+
+<div class="code-block"><div class="code-container chroma">
+        <button onclick="copyToClipBoard(this, &#34;id-18f042313c9a511a&#34;)" class="code-copy-button multi-line" type="button">Copy</button>
+        <div class="code-content" id="id-18f042313c9a511a">
+            <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">{
+</span></span><span class="line"><span class="cl">    &#34;policy&#34;: {
+</span></span><span class="line"><span class="cl">        &#34;name&#34;: &#34;attack_sigs&#34;,
+</span></span><span class="line"><span class="cl">        &#34;template&#34;: { &#34;name&#34;: &#34;POLICY_TEMPLATE_FUNDAMENTAL&#34; },
+</span></span><span class="line"><span class="cl">        &#34;applicationLanguage&#34;: &#34;utf-8&#34;,
+</span></span><span class="line"><span class="cl">        &#34;enforcementMode&#34;: &#34;blocking&#34;,
+</span></span><span class="line"><span class="cl">        &#34;signature-sets&#34;: [
+</span></span><span class="line"><span class="cl">            {
+</span></span><span class="line"><span class="cl">                &#34;name&#34;: &#34;High Accuracy Signatures&#34;,
+</span></span><span class="line"><span class="cl">                &#34;block&#34;: true,
+</span></span><span class="line"><span class="cl">                &#34;alarm&#34;: true
+</span></span><span class="line"><span class="cl">            }
+</span></span><span class="line"><span class="cl">        ]
+</span></span><span class="line"><span class="cl">    }
+</span></span><span class="line"><span class="cl">}</span></span></code></pre></div>
+        </div>
+    </div>
+</div><p>In following example, the signature ID 200001834 is excluded:</p>
+
+
+
+<div class="code-block"><div class="code-container chroma">
+        <button onclick="copyToClipBoard(this, &#34;id-18f042313c9e752d&#34;)" class="code-copy-button multi-line" type="button">Copy</button>
+        <div class="code-content" id="id-18f042313c9e752d">
+            <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">{
+</span></span><span class="line"><span class="cl">    &#34;policy&#34;: {
+</span></span><span class="line"><span class="cl">        &#34;name&#34;: &#34;signature_exclude&#34;,
+</span></span><span class="line"><span class="cl">        &#34;template&#34;: { &#34;name&#34;: &#34;POLICY_TEMPLATE_FUNDAMENTAL&#34; },
+</span></span><span class="line"><span class="cl">        &#34;applicationLanguage&#34;: &#34;utf-8&#34;,
+</span></span><span class="line"><span class="cl">        &#34;enforcementMode&#34;: &#34;blocking&#34;,
+</span></span><span class="line"><span class="cl">        &#34;signature-sets&#34;: [
+</span></span><span class="line"><span class="cl">            {
+</span></span><span class="line"><span class="cl">                &#34;name&#34;: &#34;All Signatures&#34;,
+</span></span><span class="line"><span class="cl">                &#34;block&#34;: true,
+</span></span><span class="line"><span class="cl">                &#34;alarm&#34;: true,
+</span></span><span class="line"><span class="cl">                &#34;learn&#34;: false
+</span></span><span class="line"><span class="cl">            }
+</span></span><span class="line"><span class="cl">        ],
+</span></span><span class="line"><span class="cl">        &#34;signatures&#34;: [
+</span></span><span class="line"><span class="cl">            {
+</span></span><span class="line"><span class="cl">                &#34;signatureId&#34;: 200001834,
+</span></span><span class="line"><span class="cl">                &#34;enabled&#34;: false
+</span></span><span class="line"><span class="cl">            }
+</span></span><span class="line"><span class="cl">        ]
+</span></span><span class="line"><span class="cl">    }
+</span></span><span class="line"><span class="cl">}</span></span></code></pre></div>
+        </div>
+    </div>
+</div><p>In following example, policy is the same but a new section is added and the attack signatures to be modified are appended using the same signature ID 200001834:</p>
+
+
+
+<div class="code-block"><div class="code-container chroma">
+        <button onclick="copyToClipBoard(this, &#34;id-18f042313ca42209&#34;)" class="code-copy-button multi-line" type="button">Copy</button>
+        <div class="code-content" id="id-18f042313ca42209">
+            <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">{
+</span></span><span class="line"><span class="cl">    &#34;policy&#34;: {
+</span></span><span class="line"><span class="cl">        &#34;name&#34;: &#34;signature_modification_entitytype&#34;,
+</span></span><span class="line"><span class="cl">        &#34;template&#34;: { &#34;name&#34;: &#34;POLICY_TEMPLATE_FUNDAMENTAL&#34; },
+</span></span><span class="line"><span class="cl">        &#34;applicationLanguage&#34;: &#34;utf-8&#34;,
+</span></span><span class="line"><span class="cl">        &#34;enforcementMode&#34;: &#34;blocking&#34;,
+</span></span><span class="line"><span class="cl">        &#34;signature-sets&#34;: [
+</span></span><span class="line"><span class="cl">            {
+</span></span><span class="line"><span class="cl">                &#34;name&#34;: &#34;All Signatures&#34;,
+</span></span><span class="line"><span class="cl">                &#34;block&#34;: true,
+</span></span><span class="line"><span class="cl">                &#34;alarm&#34;: true,
+</span></span><span class="line"><span class="cl">                &#34;learn&#34;: false
+</span></span><span class="line"><span class="cl">            }
+</span></span><span class="line"><span class="cl">        ]
+</span></span><span class="line"><span class="cl">    },
+</span></span><span class="line"><span class="cl">    &#34;modifications&#34;: [
+</span></span><span class="line"><span class="cl">        {
+</span></span><span class="line"><span class="cl">            &#34;entityChanges&#34;: {
+</span></span><span class="line"><span class="cl">                &#34;enabled&#34;: false
+</span></span><span class="line"><span class="cl">            },
+</span></span><span class="line"><span class="cl">            &#34;entity&#34;: {
+</span></span><span class="line"><span class="cl">                &#34;signatureId&#34;: 200001834
+</span></span><span class="line"><span class="cl">            },
+</span></span><span class="line"><span class="cl">            &#34;entityType&#34;: &#34;signature&#34;,
+</span></span><span class="line"><span class="cl">            &#34;action&#34;: &#34;add-or-update&#34;
+</span></span><span class="line"><span class="cl">        }
+</span></span><span class="line"><span class="cl">    ]
+</span></span><span class="line"><span class="cl">}</span></span></code></pre></div>
+        </div>
+    </div>
+</div><p>The following is an example for multiple attack signatures, the signature IDs need to be added as separate entities under the modification list, each on its own, with only the signature ID updated:</p>
+
+
+
+<div class="code-block"><div class="code-container chroma">
+        <button onclick="copyToClipBoard(this, &#34;id-18f042313ca82901&#34;)" class="code-copy-button multi-line" type="button">Copy</button>
+        <div class="code-content" id="id-18f042313ca82901">
+            <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">&#34;modifications&#34;: [
+</span></span><span class="line"><span class="cl">    {
+</span></span><span class="line"><span class="cl">        &#34;entityChanges&#34;: {
+</span></span><span class="line"><span class="cl">            &#34;enabled&#34;: false
+</span></span><span class="line"><span class="cl">        },
+</span></span><span class="line"><span class="cl">        &#34;entity&#34;: {
+</span></span><span class="line"><span class="cl">            &#34;signatureId&#34;: 200001834
+</span></span><span class="line"><span class="cl">        },
+</span></span><span class="line"><span class="cl">        &#34;entityType&#34;: &#34;signature&#34;,
+</span></span><span class="line"><span class="cl">        &#34;action&#34;: &#34;add-or-update&#34;
+</span></span><span class="line"><span class="cl">    },
+</span></span><span class="line"><span class="cl">    {
+</span></span><span class="line"><span class="cl">        &#34;entityChanges&#34;: {
+</span></span><span class="line"><span class="cl">            &#34;enabled&#34;: false
+</span></span><span class="line"><span class="cl">        },
+</span></span><span class="line"><span class="cl">        &#34;entity&#34;: {
+</span></span><span class="line"><span class="cl">            &#34;signatureId&#34;: 200004461
+</span></span><span class="line"><span class="cl">        },
+</span></span><span class="line"><span class="cl">        &#34;entityType&#34;: &#34;signature&#34;,
+</span></span><span class="line"><span class="cl">        &#34;action&#34;: &#34;add-or-update&#34;
+</span></span><span class="line"><span class="cl">    }
+</span></span><span class="line"><span class="cl">]</span></span></code></pre></div>
+        </div>
+    </div>
+</div><h3 
+id="signatures-sets-entity">
+<div>
+<a class="headerlink" href="#signatures-sets-entity" title="Signatures sets entity">
+    Signatures sets entity
+</a>
+</div>
+</h3><p><strong>Note:</strong> User defined signature sets are only supported from BIG-IP version 16.x.</p>
+<p>The user defined signatures set can handle security policy enforcement unique to user networking environment, emergency situations, or analysis of specific activity on the network. A user can create a signatures set with user defined signatures and factory signatures for improved protection. The user defined signature set in a declarative policy are used to define signatures.</p>
+<p>The following is an example for user defined <strong>signature sets</strong> entity:</p>
+
+
+
+<div class="code-block"><div class="code-container chroma">
+        <button onclick="copyToClipBoard(this, &#34;id-18f042313cb249c8&#34;)" class="code-copy-button multi-line" type="button">Copy</button>
+        <div class="code-content" id="id-18f042313cb249c8">
+            <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">{
+</span></span><span class="line"><span class="cl">    &#34;policy&#34;: {
+</span></span><span class="line"><span class="cl">        &#34;name&#34;: &#34;user_defined_sets&#34;,
+</span></span><span class="line"><span class="cl">        &#34;template&#34;: {
+</span></span><span class="line"><span class="cl">            &#34;name&#34;: &#34;POLICY_TEMPLATE_FUNDAMENTAL&#34;
+</span></span><span class="line"><span class="cl">        },
+</span></span><span class="line"><span class="cl">        &#34;signature-sets&#34;: [
+</span></span><span class="line"><span class="cl">            {
+</span></span><span class="line"><span class="cl">                &#34;name&#34;: &#34;filter-based1&#34;,
+</span></span><span class="line"><span class="cl">                &#34;block&#34;: false,
+</span></span><span class="line"><span class="cl">                &#34;alarm&#34;: true,
+</span></span><span class="line"><span class="cl">                &#34;signatureSet&#34;: {
+</span></span><span class="line"><span class="cl">                    &#34;type&#34;: &#34;filter-based&#34;,
+</span></span><span class="line"><span class="cl">                    &#34;filter&#34;: {
+</span></span><span class="line"><span class="cl">                        &#34;attack_type&#34;: {
+</span></span><span class="line"><span class="cl">                            &#34;name&#34;: &#34;Insecure Deserialization&#34;
+</span></span><span class="line"><span class="cl">                        },
+</span></span><span class="line"><span class="cl">                        &#34;accuracy_filter&#34;: &#34;ge&#34;,
+</span></span><span class="line"><span class="cl">                        &#34;accuracy_value&#34;: &#34;medium&#34;
+</span></span><span class="line"><span class="cl">                    }
+</span></span><span class="line"><span class="cl">                }
+</span></span><span class="line"><span class="cl">            },
+</span></span><span class="line"><span class="cl">            {
+</span></span><span class="line"><span class="cl">                &#34;name&#34;: &#34;manual1&#34;,
+</span></span><span class="line"><span class="cl">                &#34;block&#34;: true,
+</span></span><span class="line"><span class="cl">                &#34;alarm&#34;: true,
+</span></span><span class="line"><span class="cl">                &#34;signatureSet&#34;: {
+</span></span><span class="line"><span class="cl">                    &#34;type&#34;: &#34;manual&#34;,
+</span></span><span class="line"><span class="cl">                    &#34;signatures&#34;: [
+</span></span><span class="line"><span class="cl">                        {
+</span></span><span class="line"><span class="cl">                            &#34;signatureId&#34;: 200004887
+</span></span><span class="line"><span class="cl">                        },
+</span></span><span class="line"><span class="cl">                        {
+</span></span><span class="line"><span class="cl">                            &#34;signatureId&#34;: 200004885
+</span></span><span class="line"><span class="cl">                        }
+</span></span><span class="line"><span class="cl">                    ]
+</span></span><span class="line"><span class="cl">                }
+</span></span><span class="line"><span class="cl">            },
+</span></span><span class="line"><span class="cl">            {
+</span></span><span class="line"><span class="cl">                &#34;name&#34;: &#34;polak_sigs&#34;,
+</span></span><span class="line"><span class="cl">                &#34;block&#34;: false,
+</span></span><span class="line"><span class="cl">                &#34;learn&#34;: false,
+</span></span><span class="line"><span class="cl">                &#34;signatureSet&#34;: {
+</span></span><span class="line"><span class="cl">                    &#34;filter&#34;: {
+</span></span><span class="line"><span class="cl">                        &#34;tagValue&#34;: &#34;polak&#34;,
+</span></span><span class="line"><span class="cl">                        &#34;tagFilter&#34;: &#34;eq&#34;
+</span></span><span class="line"><span class="cl">                    }
+</span></span><span class="line"><span class="cl">                }
+</span></span><span class="line"><span class="cl">            }
+</span></span><span class="line"><span class="cl">        ]
+</span></span><span class="line"><span class="cl">    }
+</span></span><span class="line"><span class="cl">}</span></span></code></pre></div>
+        </div>
+    </div>
+</div><h3 
+id="file-types-entity">
+<div>
+<a class="headerlink" href="#file-types-entity" title="File types entity">
+    File types entity
+</a>
+</div>
+</h3><p>The file types handle files like URL extensions: html, png, php, and other, allowed and disallowed.</p>
+<p>Allowed file types include size limits for the URL, whole request, and more.</p>
+<p>The following is an example for <strong>file types</strong> entity:</p>
+
+
+
+<div class="code-block"><div class="code-container chroma">
+        <button onclick="copyToClipBoard(this, &#34;id-18f042313cb6a36a&#34;)" class="code-copy-button multi-line" type="button">Copy</button>
+        <div class="code-content" id="id-18f042313cb6a36a">
+            <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">&#34;filetypes&#34;: [
+</span></span><span class="line"><span class="cl">    {
+</span></span><span class="line"><span class="cl">        &#34;name&#34;: &#34;ico&#34;,
+</span></span><span class="line"><span class="cl">        &#34;type&#34;: &#34;explicit&#34;,
+</span></span><span class="line"><span class="cl">        &#34;queryStringLength&#34;: 400,
+</span></span><span class="line"><span class="cl">        &#34;checkPostDataLength&#34;: true,
+</span></span><span class="line"><span class="cl">        &#34;responseCheck&#34;: false,
+</span></span><span class="line"><span class="cl">        &#34;checkRequestLength&#34;: true,
+</span></span><span class="line"><span class="cl">        &#34;checkUrlLength&#34;: true,
+</span></span><span class="line"><span class="cl">        &#34;postDataLength&#34;: 5000,
+</span></span><span class="line"><span class="cl">        &#34;allowed&#34;: true,
+</span></span><span class="line"><span class="cl">        &#34;performStaging&#34;: true,
+</span></span><span class="line"><span class="cl">        &#34;requestLength&#34;: 300,
+</span></span><span class="line"><span class="cl">        &#34;checkQueryStringLength&#34;: true,
+</span></span><span class="line"><span class="cl">        &#34;urlLength&#34;: 20
+</span></span><span class="line"><span class="cl">    },
+</span></span><span class="line"><span class="cl">    {
+</span></span><span class="line"><span class="cl">        &#34;name&#34;: &#34;aaa&#34;,
+</span></span><span class="line"><span class="cl">        &#34;allowed&#34;: false
+</span></span><span class="line"><span class="cl">    }
+</span></span><span class="line"><span class="cl">]</span></span></code></pre></div>
+        </div>
+    </div>
+</div><h3 
+id="urls-entity">
+<div>
+<a class="headerlink" href="#urls-entity" title="URLs entity">
+    URLs entity
+</a>
+</div>
+</h3><p>The <strong>URLs</strong> entity handles the HTTP requests by their URLs, allowed and disallowed.</p>
+<p>Allowed URLs include settings regarding the expected payload, signature checks, and more.</p>
+<p>The following is an example for <strong>URLs</strong> entity:</p>
+
+
+
+<div class="code-block"><div class="code-container chroma">
+        <button onclick="copyToClipBoard(this, &#34;id-18f042313cc428cf&#34;)" class="code-copy-button multi-line" type="button">Copy</button>
+        <div class="code-content" id="id-18f042313cc428cf">
+            <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">&#34;urls&#34;: [
+</span></span><span class="line"><span class="cl">    {
+</span></span><span class="line"><span class="cl">        &#34;protocol&#34;: &#34;http&#34;,
+</span></span><span class="line"><span class="cl">        &#34;name&#34;: &#34;/stuff/articles&#34;,
+</span></span><span class="line"><span class="cl">        &#34;method&#34;: &#34;*&#34;,
+</span></span><span class="line"><span class="cl">        &#34;type&#34;: &#34;wildcard&#34;,
+</span></span><span class="line"><span class="cl">        &#34;wildcardIncludesSlash&#34;: true,
+</span></span><span class="line"><span class="cl">        &#34;html5CrossOriginRequestsEnforcement&#34;: {
+</span></span><span class="line"><span class="cl">            &#34;enforcementMode&#34;: &#34;disabled&#34;
+</span></span><span class="line"><span class="cl">        },
+</span></span><span class="line"><span class="cl">        &#34;methodsOverrideOnUrlCheck&#34;: false,
+</span></span><span class="line"><span class="cl">        &#34;isAllowed&#34;: true,
+</span></span><span class="line"><span class="cl">        &#34;description&#34;: &#34;posssssi&#34;,
+</span></span><span class="line"><span class="cl">        &#34;attackSignaturesCheck&#34;: true,
+</span></span><span class="line"><span class="cl">        &#34;signatureOverrides&#34;: [
+</span></span><span class="line"><span class="cl">            {
+</span></span><span class="line"><span class="cl">                &#34;signatureId&#34;: 200101551,
+</span></span><span class="line"><span class="cl">                &#34;enabled&#34;: false
+</span></span><span class="line"><span class="cl">            }
+</span></span><span class="line"><span class="cl">        ],
+</span></span><span class="line"><span class="cl">        &#34;clickjackingProtection&#34;: false,
+</span></span><span class="line"><span class="cl">        &#34;performStaging&#34;: true,
+</span></span><span class="line"><span class="cl">        &#34;urlContentProfiles&#34;: [
+</span></span><span class="line"><span class="cl">            {
+</span></span><span class="line"><span class="cl">                &#34;headerValue&#34;: &#34;*&#34;,
+</span></span><span class="line"><span class="cl">                &#34;headerName&#34;: &#34;*&#34;,
+</span></span><span class="line"><span class="cl">                &#34;headerOrder&#34;: &#34;default&#34;,
+</span></span><span class="line"><span class="cl">                &#34;type&#34;: &#34;apply-value-and-content-signatures&#34;
+</span></span><span class="line"><span class="cl">            },
+</span></span><span class="line"><span class="cl">            {
+</span></span><span class="line"><span class="cl">                &#34;headerValue&#34;: &#34;*form*&#34;,
+</span></span><span class="line"><span class="cl">                &#34;headerName&#34;: &#34;Content-Type&#34;,
+</span></span><span class="line"><span class="cl">                &#34;headerOrder&#34;: &#34;1&#34;,
+</span></span><span class="line"><span class="cl">                &#34;type&#34;: &#34;form-data&#34;
+</span></span><span class="line"><span class="cl">            },
+</span></span><span class="line"><span class="cl">            {
+</span></span><span class="line"><span class="cl">                &#34;contentProfile&#34;: {
+</span></span><span class="line"><span class="cl">                    &#34;name&#34;: &#34;Default&#34;
+</span></span><span class="line"><span class="cl">                },
+</span></span><span class="line"><span class="cl">                &#34;headerValue&#34;: &#34;*json*&#34;,
+</span></span><span class="line"><span class="cl">                &#34;headerName&#34;: &#34;Content-Type&#34;,
+</span></span><span class="line"><span class="cl">                &#34;headerOrder&#34;: &#34;2&#34;,
+</span></span><span class="line"><span class="cl">                &#34;type&#34;: &#34;json&#34;
+</span></span><span class="line"><span class="cl">            },
+</span></span><span class="line"><span class="cl">            {
+</span></span><span class="line"><span class="cl">                &#34;contentProfile&#34;: {
+</span></span><span class="line"><span class="cl">                    &#34;name&#34;: &#34;Default&#34;
+</span></span><span class="line"><span class="cl">                },
+</span></span><span class="line"><span class="cl">                &#34;headerValue&#34;: &#34;*xml*&#34;,
+</span></span><span class="line"><span class="cl">                &#34;headerName&#34;: &#34;Content-Type&#34;,
+</span></span><span class="line"><span class="cl">                &#34;headerOrder&#34;: &#34;3&#34;,
+</span></span><span class="line"><span class="cl">                &#34;type&#34;: &#34;xml&#34;
+</span></span><span class="line"><span class="cl">            }
+</span></span><span class="line"><span class="cl">        ],
+</span></span><span class="line"><span class="cl">        &#34;wildcardOrder&#34;: 1
+</span></span><span class="line"><span class="cl">    },
+</span></span><span class="line"><span class="cl">    {
+</span></span><span class="line"><span class="cl">        &#34;name&#34;: &#34;/foo&#34;,
+</span></span><span class="line"><span class="cl">        &#34;protocol&#34;: &#34;http&#34;,
+</span></span><span class="line"><span class="cl">        &#34;signatureOverrides&#34;: [
+</span></span><span class="line"><span class="cl">            {
+</span></span><span class="line"><span class="cl">                &#34;signatureId&#34;: 200101553,
+</span></span><span class="line"><span class="cl">                &#34;enabled&#34;: false
+</span></span><span class="line"><span class="cl">            }
+</span></span><span class="line"><span class="cl">        ]
+</span></span><span class="line"><span class="cl">    },
+</span></span><span class="line"><span class="cl">    {
+</span></span><span class="line"><span class="cl">        &#34;protocol&#34;: &#34;http&#34;,
+</span></span><span class="line"><span class="cl">        &#34;name&#34;: &#34;/login.php&#34;,
+</span></span><span class="line"><span class="cl">        &#34;method&#34;: &#34;*&#34;,
+</span></span><span class="line"><span class="cl">        &#34;type&#34;: &#34;explicit&#34;
+</span></span><span class="line"><span class="cl">    }
+</span></span><span class="line"><span class="cl">]</span></span></code></pre></div>
+        </div>
+    </div>
+</div><h3 
+id="json-profiles-entity">
+<div>
+<a class="headerlink" href="#json-profiles-entity" title="JSON profiles entity">
+    JSON profiles entity
+</a>
+</div>
+</h3><p>Each profile determines how to validate JSON content within request payload or a specific parameter value to which this profile is associated. Validations include size limits, JSON schema, and more.</p>
+<p>The following is an example for <strong>JSON profiles</strong> entity:</p>
+
+
+
+<div class="code-block"><div class="code-container chroma">
+        <button onclick="copyToClipBoard(this, &#34;id-18f042313cc930c5&#34;)" class="code-copy-button multi-line" type="button">Copy</button>
+        <div class="code-content" id="id-18f042313cc930c5">
+            <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">&#34;json-profiles&#34;: [
+</span></span><span class="line"><span class="cl">    {
+</span></span><span class="line"><span class="cl">        &#34;name&#34;: &#34;profil_json1&#34;,
+</span></span><span class="line"><span class="cl">        &#34;isDefault&#34;: false,
+</span></span><span class="line"><span class="cl">        &#34;defenseAttributes&#34;: {
+</span></span><span class="line"><span class="cl">            &#34;maximumTotalLengthOfJSONData&#34;: 10000,
+</span></span><span class="line"><span class="cl">            &#34;maximumArrayLength&#34;: 1000,
+</span></span><span class="line"><span class="cl">            &#34;maximumStructureDepth&#34;: 10,
+</span></span><span class="line"><span class="cl">            &#34;maximumValueLength&#34;: 100,
+</span></span><span class="line"><span class="cl">            &#34;tolerateJSONParsingWarnings&#34;: false
+</span></span><span class="line"><span class="cl">        },
+</span></span><span class="line"><span class="cl">        &#34;handleJsonValuesAsParameters&#34;: true,
+</span></span><span class="line"><span class="cl">        &#34;validationFiles&#34;: []
+</span></span><span class="line"><span class="cl">    }
+</span></span><span class="line"><span class="cl">]</span></span></code></pre></div>
+        </div>
+    </div>
+</div><h3 
+id="xml-profiles-entity">
+<div>
+<a class="headerlink" href="#xml-profiles-entity" title="XML profiles entity">
+    XML profiles entity
+</a>
+</div>
+</h3><p>Each profile determines how to validate XML or SOAP content within request payload or a specific parameter value to which this profile is associated. Validations include size limits, XML or WSDL schema, and more.</p>
+<p>The following is an example for <strong>XML profile</strong> entity:</p>
+
+
+
+<div class="code-block"><div class="code-container chroma">
+        <button onclick="copyToClipBoard(this, &#34;id-18f042313ccde32b&#34;)" class="code-copy-button multi-line" type="button">Copy</button>
+        <div class="code-content" id="id-18f042313ccde32b">
+            <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">&#34;xml-profiles&#34;: [
+</span></span><span class="line"><span class="cl">    {
+</span></span><span class="line"><span class="cl">        &#34;name&#34;: &#34;profil-xml2&#34;,
+</span></span><span class="line"><span class="cl">        &#34;defenseAttributes&#34;: {
+</span></span><span class="line"><span class="cl">            &#34;maximumAttributesPerElement&#34;: 30,
+</span></span><span class="line"><span class="cl">            &#34;allowCDATA&#34;: true,
+</span></span><span class="line"><span class="cl">            &#34;tolerateLeadingWhiteSpace&#34;: true
+</span></span><span class="line"><span class="cl">        },
+</span></span><span class="line"><span class="cl">        &#34;validationFiles&#34;: [
+</span></span><span class="line"><span class="cl">            {
+</span></span><span class="line"><span class="cl">                &#34;xmlValidationFile&#34;: {
+</span></span><span class="line"><span class="cl">                    &#34;fileName&#34;: &#34;validation_file_profil2.xml&#34;,
+</span></span><span class="line"><span class="cl">                    &#34;contents&#34;: &#34;&lt;note&gt;\r\n&lt;to&gt;Tove&lt;/to&gt;\r\n&lt;from&gt;Jani&lt;/from&gt;\r\n&lt;heading&gt;Reminder&lt;/heading&gt;\r\n&lt;body&gt;Don&#39;t forget me this weekend!&lt;/body&gt;\r\n&lt;/note&gt;&#34;
+</span></span><span class="line"><span class="cl">                }
+</span></span><span class="line"><span class="cl">            }
+</span></span><span class="line"><span class="cl">        ]
+</span></span><span class="line"><span class="cl">    }
+</span></span><span class="line"><span class="cl">]</span></span></code></pre></div>
+        </div>
+    </div>
+</div><h3 
+id="data-guard-entity">
+<div>
+<a class="headerlink" href="#data-guard-entity" title="Data guard entity">
+    Data guard entity
+</a>
+</div>
+</h3><p>The <strong>data guard</strong> entity protects from leakage of sensitive information in responses, for example, credit card numbers data is masked.</p>
+<p>The following is an example for <strong>data guard</strong> entity:</p>
+
+
+
+<div class="code-block"><div class="code-container chroma">
+        <button onclick="copyToClipBoard(this, &#34;id-18f042313cd01da3&#34;)" class="code-copy-button multi-line" type="button">Copy</button>
+        <div class="code-content" id="id-18f042313cd01da3">
+            <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">&#34;data-guard&#34;: {
+</span></span><span class="line"><span class="cl">    &#34;enabled&#34;: &#34;true&#34;,
+</span></span><span class="line"><span class="cl">    &#34;maskData&#34;: &#34;true&#34;,
+</span></span><span class="line"><span class="cl">    &#34;creditCardNumbers&#34;: true
+</span></span><span class="line"><span class="cl">}</span></span></code></pre></div>
+        </div>
+    </div>
+</div><h3 
+id="response-pages-entity">
+<div>
+<a class="headerlink" href="#response-pages-entity" title="Response pages entity">
+    Response pages entity
+</a>
+</div>
+</h3><p>The HTTP responses sent when rejecting a request including both headers and content. The device comes with a set of factory predefined pages for different contexts: HTML, JSON, and more. The user can replace each one with their custom pages.</p>
+<p>The following is an example for <strong>response pages</strong> entity:</p>
+
+
+
+<div class="code-block"><div class="code-container chroma">
+        <button onclick="copyToClipBoard(this, &#34;id-18f042313cd3288c&#34;)" class="code-copy-button multi-line" type="button">Copy</button>
+        <div class="code-content" id="id-18f042313cd3288c">
+            <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">&#34;response-pages&#34;: [
+</span></span><span class="line"><span class="cl">    {
+</span></span><span class="line"><span class="cl">        &#34;responseContent&#34;: &#34;custom content&#34;,
+</span></span><span class="line"><span class="cl">        &#34;responseHeader&#34;: &#34;HTTP/1.1 302 OK\\r\\nConnection: close&#34;,
+</span></span><span class="line"><span class="cl">        &#34;responseActionType&#34;: &#34;custom&#34;,
+</span></span><span class="line"><span class="cl">        &#34;responsePageType&#34;: &#34;failed-login-honeypot&#34;
+</span></span><span class="line"><span class="cl">    }
+</span></span><span class="line"><span class="cl">]</span></span></code></pre></div>
+        </div>
+    </div>
+</div><h3 
+id="parameters-entity">
+<div>
+<a class="headerlink" href="#parameters-entity" title="Parameters entity">
+    Parameters entity
+</a>
+</div>
+</h3><p>Parameters are settings concerning the enforcement of parameters in query string, POST data body, or JSON body (if configured to do so in the respective JSON profile). Enforcement includes detection of signatures, meta characters, size limits, and more.</p>
+<p>The following is an example for <strong>parameters</strong> entity:</p>
+
+
+
+<div class="code-block"><div class="code-container chroma">
+        <button onclick="copyToClipBoard(this, &#34;id-18f042313cd77d5e&#34;)" class="code-copy-button multi-line" type="button">Copy</button>
+        <div class="code-content" id="id-18f042313cd77d5e">
+            <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">&#34;parameters&#34;: [
+</span></span><span class="line"><span class="cl">    {
+</span></span><span class="line"><span class="cl">        &#34;name&#34;: &#34;global_stuff*&#34;,
+</span></span><span class="line"><span class="cl">        &#34;type&#34;: &#34;wildcard&#34;,
+</span></span><span class="line"><span class="cl">        &#34;valueType&#34;: &#34;xml&#34;,
+</span></span><span class="line"><span class="cl">        &#34;contentProfile&#34;: {
+</span></span><span class="line"><span class="cl">            &#34;name&#34;: &#34;xml_test_profile&#34;
+</span></span><span class="line"><span class="cl">        }
+</span></span><span class="line"><span class="cl">    },
+</span></span><span class="line"><span class="cl">    {
+</span></span><span class="line"><span class="cl">        &#34;name&#34;: &#34;id*&#34;,
+</span></span><span class="line"><span class="cl">        &#34;type&#34;: &#34;wildcard&#34;
+</span></span><span class="line"><span class="cl">    },
+</span></span><span class="line"><span class="cl">    {
+</span></span><span class="line"><span class="cl">        &#34;name&#34;: &#34;a&#34;,
+</span></span><span class="line"><span class="cl">        &#34;type&#34;: &#34;wildcard&#34;,
+</span></span><span class="line"><span class="cl">        &#34;valueType&#34;: &#34;json&#34;,
+</span></span><span class="line"><span class="cl">        &#34;contentProfile&#34;: {
+</span></span><span class="line"><span class="cl">            &#34;name&#34;: &#34;test_json_profile_with_parse&#34;
+</span></span><span class="line"><span class="cl">        }
+</span></span><span class="line"><span class="cl">    }
+</span></span><span class="line"><span class="cl">]</span></span></code></pre></div>
+        </div>
+    </div>
+</div><h3 
+id="sensitive-parameters-entity">
+<div>
+<a class="headerlink" href="#sensitive-parameters-entity" title="Sensitive parameters entity">
+    Sensitive parameters entity
+</a>
+</div>
+</h3><p>Sensitive parameters are parameters for which the value has to be masked in the request log. This feature is also available in the <strong>parameters</strong> entity. The <strong>sensitive parameters</strong> entity is meant to be used only for parameters that do not have any specific enforcement attributes other than the need to be masked.</p>
+<p>The following is an example for <strong>sensitive parameters</strong> entity:</p>
+
+
+
+<div class="code-block"><div class="code-container chroma">
+        <button onclick="copyToClipBoard(this, &#34;id-18f042313cda085a&#34;)" class="code-copy-button multi-line" type="button">Copy</button>
+        <div class="code-content" id="id-18f042313cda085a">
+            <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">&#34;sensitive-parameters&#34;: [
+</span></span><span class="line"><span class="cl">    {
+</span></span><span class="line"><span class="cl">        &#34;name&#34;: &#34;password&#34;
+</span></span><span class="line"><span class="cl">    },
+</span></span><span class="line"><span class="cl">    {
+</span></span><span class="line"><span class="cl">        &#34;name&#34;: &#34;sens-param2&#34;
+</span></span><span class="line"><span class="cl">    }
+</span></span><span class="line"><span class="cl">]</span></span></code></pre></div>
+        </div>
+    </div>
+</div><h3 
+id="cookies-entity">
+<div>
+<a class="headerlink" href="#cookies-entity" title="Cookies entity">
+    Cookies entity
+</a>
+</div>
+</h3><p>The <strong>cookies</strong> entity is settings concerning the enforcement of cookies found in request. Enforcement includes integrity of cookie as set by the server, detection of signatures, and more.</p>
+<p>The following is an example for <strong>cookies</strong> entity:</p>
+
+
+
+<div class="code-block"><div class="code-container chroma">
+        <button onclick="copyToClipBoard(this, &#34;id-18f042313cdc9d4f&#34;)" class="code-copy-button multi-line" type="button">Copy</button>
+        <div class="code-content" id="id-18f042313cdc9d4f">
+            <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">&#34;cookies&#34;: [
+</span></span><span class="line"><span class="cl">    {
+</span></span><span class="line"><span class="cl">        &#34;name&#34;: &#34;smaple_cookie&#34;,
+</span></span><span class="line"><span class="cl">        &#34;type&#34;: &#34;explicit&#34;,
+</span></span><span class="line"><span class="cl">        &#34;performStaging&#34;: true,
+</span></span><span class="line"><span class="cl">        &#34;enforcementType&#34;: &#34;enforce&#34;
+</span></span><span class="line"><span class="cl">    }
+</span></span><span class="line"><span class="cl">]</span></span></code></pre></div>
+        </div>
+    </div>
+</div><h3 
+id="methods-entity">
+<div>
+<a class="headerlink" href="#methods-entity" title="Methods entity">
+    Methods entity
+</a>
+</div>
+</h3><p>The <strong>methods</strong> entity is allowed HTTP methods.</p>
+<p>The following is an example for <strong>methods</strong> entity:</p>
+
+
+
+<div class="code-block"><div class="code-container chroma">
+        <button onclick="copyToClipBoard(this, &#34;id-18f042313cdf0262&#34;)" class="code-copy-button multi-line" type="button">Copy</button>
+        <div class="code-content" id="id-18f042313cdf0262">
+            <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">&#34;methods&#34;: [
+</span></span><span class="line"><span class="cl">    {
+</span></span><span class="line"><span class="cl">        &#34;name&#34;: &#34;BMOVE&#34;
+</span></span><span class="line"><span class="cl">    },
+</span></span><span class="line"><span class="cl">    {
+</span></span><span class="line"><span class="cl">        &#34;name&#34;: &#34;OPTIONS&#34;
+</span></span><span class="line"><span class="cl">    }
+</span></span><span class="line"><span class="cl">]</span></span></code></pre></div>
+        </div>
+    </div>
+</div><h3 
+id="whitelist-ips-entity">
+<div>
+<a class="headerlink" href="#whitelist-ips-entity" title="Whitelist IPs entity">
+    Whitelist IPs entity
+</a>
+</div>
+</h3><p>The <strong>whitelist IPs</strong> entity is IP address ranges that are handled in special ways: black list, white list, trusted for learning, and more.</p>
+<p>The following is an example for <strong>whitelist IPs</strong> entity:</p>
+
+
+
+<div class="code-block"><div class="code-container chroma">
+        <button onclick="copyToClipBoard(this, &#34;id-18f042313ce25e14&#34;)" class="code-copy-button multi-line" type="button">Copy</button>
+        <div class="code-content" id="id-18f042313ce25e14">
+            <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">&#34;whitelist-ips&#34;: [
+</span></span><span class="line"><span class="cl">    {
+</span></span><span class="line"><span class="cl">        &#34;ipAddress&#34;: &#34;1.1.1.1&#34;,
+</span></span><span class="line"><span class="cl">        &#34;ipMask&#34;: &#34;255.255.255.255&#34;,
+</span></span><span class="line"><span class="cl">        &#34;neverLearnRequests&#34;: true
+</span></span><span class="line"><span class="cl">    },
+</span></span><span class="line"><span class="cl">    {
+</span></span><span class="line"><span class="cl">        &#34;ipAddress&#34;: &#34;10.0.0.1&#34;,
+</span></span><span class="line"><span class="cl">        &#34;ipMask&#34;: &#34;255.255.255.255&#34;,
+</span></span><span class="line"><span class="cl">        &#34;description&#34;: &#34;always block only&#34;,
+</span></span><span class="line"><span class="cl">        &#34;blockRequests&#34;: &#34;always&#34;,
+</span></span><span class="line"><span class="cl">        &#34;neverLearnRequests&#34;: false
+</span></span><span class="line"><span class="cl">    }
+</span></span><span class="line"><span class="cl">]</span></span></code></pre></div>
+        </div>
+    </div>
+</div><h3 
+id="geolocation">
+<div>
+<a class="headerlink" href="#geolocation" title="Geolocation">
+    Geolocation
+</a>
+</div>
+</h3><p>The BIG-IP WAF system has an IP geolocation feature that identifies the origin of traffic at country-level using a database of IPv4 and IPv6 addresses.</p>
+<p>In addition to helping users interpret violation incidents and trends, with this data, user can block or allow access to an application based on the geographic origin of the traffic, blacklisting and whitelisting the IP addresses. The feature geolocation is used to block access requests from a particular country.</p>
+<p>The following is an example to block traffic form multiple countries:</p>
+
+
+
+<div class="code-block"><div class="code-container chroma">
+        <button onclick="copyToClipBoard(this, &#34;id-18f042313ce516fd&#34;)" class="code-copy-button multi-line" type="button">Copy</button>
+        <div class="code-content" id="id-18f042313ce516fd">
+            <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">&#34;disallowed-geolocations&#34;: [
+</span></span><span class="line"><span class="cl">    {
+</span></span><span class="line"><span class="cl">        &#34;countryName&#34;: &#34;American Samoa&#34;
+</span></span><span class="line"><span class="cl">    },
+</span></span><span class="line"><span class="cl">    {
+</span></span><span class="line"><span class="cl">        &#34;countryName&#34;: &#34;Algeria&#34;
+</span></span><span class="line"><span class="cl">    },
+</span></span><span class="line"><span class="cl">    {
+</span></span><span class="line"><span class="cl">        &#34;countryName&#34;: &#34;Albania&#34;
+</span></span><span class="line"><span class="cl">    }
+</span></span><span class="line"><span class="cl">]</span></span></code></pre></div>
+        </div>
+    </div>
+</div><h3 
+id="openapi">
+<div>
+<a class="headerlink" href="#openapi" title="OpenAPI">
+    OpenAPI
+</a>
+</div>
+</h3><p>The OpenAPI specification is an API description format for REST APIs. An OpenAPI file describes the entire API. The API specifications are written in either JSON or YAML.</p>
+<p>The declarative policy can protect the API and enforce each request according to the openAPI definition.</p>
+<p>The <code>open-api-files</code> array item is a used with either <strong>link</strong> or <strong>filename</strong> attribute to retract the OpenAPI file. The URL is either HTTPS or HTTP and the file path is either local directory or mounted file system, for example, <code>file://apps/api/app4.json</code>.</p>
+<p>In following example, the OpenAPI file is retracted using <strong>filename</strong> attribute:</p>
+
+
+
+<div class="code-block"><div class="code-container chroma">
+        <button onclick="copyToClipBoard(this, &#34;id-18f042313ce71020&#34;)" class="code-copy-button multi-line" type="button">Copy</button>
+        <div class="code-content" id="id-18f042313ce71020">
+            <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">&#34;open-api-files&#34;: [
+</span></span><span class="line"><span class="cl">    {
+</span></span><span class="line"><span class="cl">        &#34;filename&#34;: &#34;file://myapp.yaml&#34;
+</span></span><span class="line"><span class="cl">    }
+</span></span><span class="line"><span class="cl">]</span></span></code></pre></div>
+        </div>
+    </div>
+</div><p>In following example, the OpenAPI file is retracted using <strong>link</strong> attribute:</p>
+
+
+
+<div class="code-block"><div class="code-container chroma">
+        <button onclick="copyToClipBoard(this, &#34;id-18f042313ce8dedb&#34;)" class="code-copy-button multi-line" type="button">Copy</button>
+        <div class="code-content" id="id-18f042313ce8dedb">
+            <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">&#34;open-api-files&#34;: [
+</span></span><span class="line"><span class="cl">    {
+</span></span><span class="line"><span class="cl">        &#34;link&#34;: &#34;https://myserver.com/apis/myapp.yaml&#34;
+</span></span><span class="line"><span class="cl">    }
+</span></span><span class="line"><span class="cl">]</span></span></code></pre></div>
+        </div>
+    </div>
+</div><p>In following example, the <code>openApiFileReference</code> property is used with <strong>link</strong> attribute:</p>
+
+
+
+<div class="code-block"><div class="code-container chroma">
+        <button onclick="copyToClipBoard(this, &#34;id-18f042313cea8d45&#34;)" class="code-copy-button multi-line" type="button">Copy</button>
+        <div class="code-content" id="id-18f042313cea8d45">
+            <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">&#34;openApiFileReference&#34;: {
+</span></span><span class="line"><span class="cl">    &#34;link&#34;: &#34;https://myserver.com/apis/myapp.yaml&#34;
+</span></span><span class="line"><span class="cl">}</span></span></code></pre></div>
+        </div>
+    </div>
+</div><p>Only the first item in a single array is processed. If there are more items in one <code>open-api-files</code> array or more than one array, or both <code>open-api-files</code> array and <strong>openApiFileReference</strong> parameter are available, the policy is rejected and not created on the device.</p>
+<p>The policy is built in the following order, the order implies that each layer overrides setting of its predecessors:</p>
+<ol>
+<li>
+<p>Template</p>
+<p>It is recommended to use the API Protection template, but any template can be used.</p>
+</li>
+<li>
+<p>OpenAPI file</p>
+<p>It is processed regardless of its physical placement within the file.</p>
+</li>
+<li>
+<p>JSON adjustment elements</p>
+<p>Other JSON elements excluding the openAPI file.</p>
+</li>
+<li>
+<p>Modifications</p>
+<p>The modifications in the modification section.</p>
+</li>
+</ol>
+<p>For example, if the maximum length of a parameter <strong>p1</strong> is 5 in the template, 15 resulting from the OpenAPI file,10 in the JSON adjustments, and 20 in a specific modification, then the final policy will have the value of 20 from the modification. If there is no modification, the value would be 10 from the JSON adjustment.</p>
+<h3 
+id="policy-builder-configuration">
+<div>
+<a class="headerlink" href="#policy-builder-configuration" title="Policy builder configuration">
+    Policy builder configuration
+</a>
+</div>
+</h3><p>When the policy builder is in an automatic learning mode, the system identifies authorized application usage and starts to build a security policy based on a statistical analysis of the traffic and intended behavior of the application. You can specify how the policy builder learns which entities to block and allow, including file types, parameters, URLs, cookies, and redirection domains.</p>
+<p>The following is an example configuration of the policy builder:</p>
+
+
+
+<div class="code-block"><div class="code-container chroma">
+        <button onclick="copyToClipBoard(this, &#34;id-18f042313ceedd70&#34;)" class="code-copy-button multi-line" type="button">Copy</button>
+        <div class="code-content" id="id-18f042313ceedd70">
+            <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">&#34;policy-builder&#34;: {
+</span></span><span class="line"><span class="cl">    &#34;autoApply&#34;: {
+</span></span><span class="line"><span class="cl">        &#34;frequency&#34;: &#34;real-time&#34;
+</span></span><span class="line"><span class="cl">    },
+</span></span><span class="line"><span class="cl">    &#34;trustAllIps&#34;: false,
+</span></span><span class="line"><span class="cl">    &#34;trustedTrafficLoosen&#34;: {
+</span></span><span class="line"><span class="cl">        &#34;differentSources&#34;: 1,
+</span></span><span class="line"><span class="cl">        &#34;maxDaysBetweenSamples&#34;: 7,
+</span></span><span class="line"><span class="cl">        &#34;minHoursBetweenSamples&#34;: 0
+</span></span><span class="line"><span class="cl">    },
+</span></span><span class="line"><span class="cl">    &#34;policy-builder-filetype&#34;: {
+</span></span><span class="line"><span class="cl">        &#34;learnExplicitFiletypes&#34;: &#34;compact&#34;,
+</span></span><span class="line"><span class="cl">        &#34;maximumFileTypes&#34;: 50
+</span></span><span class="line"><span class="cl">    },
+</span></span><span class="line"><span class="cl">    &#34;policy-builder-server-technologies&#34;: {
+</span></span><span class="line"><span class="cl">        &#34;enableServerTechnologiesDetection&#34;: true
+</span></span><span class="line"><span class="cl">    }
+</span></span><span class="line"><span class="cl">}</span></span></code></pre></div>
+        </div>
+    </div>
+</div><h3 
+id="threat-campaigns">
+<div>
+<a class="headerlink" href="#threat-campaigns" title="Threat campaigns">
+    Threat campaigns
+</a>
+</div>
+</h3><p>Attackers are constantly looking for ways to exploit the latest vulnerabilities and new ways to exploit old vulnerabilities. The F5 Threat Research team is constantly monitoring malicious activity around the globe and creating signatures specific to these exploits. These Threat Campaign signatures are based on in-the-wild attacks. The Threat Campaign signatures contain contextual information about the nature and purpose of the attack.</p>
+<p>As an example, a normal WAF signature might notify that SQL injection was attempted. A Threat Campaign signature notifies that a known threat actor used a specific exploit of the latest Apache Struts vulnerability in an attempt to deploy ransomware for cryptomining software.</p>
+<p>The following is an example for threat campaign:</p>
+
+
+
+<div class="code-block"><div class="code-container chroma">
+        <button onclick="copyToClipBoard(this, &#34;id-18f042313cf139c9&#34;)" class="code-copy-button multi-line" type="button">Copy</button>
+        <div class="code-content" id="id-18f042313cf139c9">
+            <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">&#34;name&#34;: &#34;campaigns&#34;,
+</span></span><span class="line"><span class="cl">&#34;threat-campaigns&#34;: [
+</span></span><span class="line"><span class="cl">    {
+</span></span><span class="line"><span class="cl">        &#34;displayName&#34;: &#34;SQL Injection - 999999.9&#34;,
+</span></span><span class="line"><span class="cl">        &#34;performStaging&#34;: true,
+</span></span><span class="line"><span class="cl">        &#34;isEnabled&#34;: false
+</span></span><span class="line"><span class="cl">    }
+</span></span><span class="line"><span class="cl">]</span></span></code></pre></div>
+        </div>
+    </div>
+</div><h3 
+id="brute-force">
+<div>
+<a class="headerlink" href="#brute-force" title="Brute force">
+    Brute force
+</a>
+</div>
+</h3><p>The brute force attacks are attempts to break into secured areas of a web application by trying exhaustive, systematic, user name and password combinations to discover legitimate authentication credentials. To prevent brute force attacks, the system tracks the number of failed attempts to reach the configured login URLs. The system considers it to be an attack if the failed login rate increased at a very high number or if failed logins reached a certain number.</p>
+<p>The following is an example for brute force attacks prevention:</p>
+
+
+
+<div class="code-block"><div class="code-container chroma">
+        <button onclick="copyToClipBoard(this, &#34;id-18f042313cfb2e6f&#34;)" class="code-copy-button multi-line" type="button">Copy</button>
+        <div class="code-content" id="id-18f042313cfb2e6f">
+            <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">&#34;brute-force-attack-preventions&#34;: [
+</span></span><span class="line"><span class="cl">    {
+</span></span><span class="line"><span class="cl">        &#34;captchaBypassCriteria&#34;: {
+</span></span><span class="line"><span class="cl">            &#34;action&#34;: &#34;alarm-and-drop&#34;,
+</span></span><span class="line"><span class="cl">            &#34;enabled&#34;: true,
+</span></span><span class="line"><span class="cl">            &#34;threshold&#34;: 5
+</span></span><span class="line"><span class="cl">        },
+</span></span><span class="line"><span class="cl">        &#34;clientSideIntegrityBypassCriteria&#34;: {
+</span></span><span class="line"><span class="cl">            &#34;action&#34;: &#34;alarm-and-captcha&#34;,
+</span></span><span class="line"><span class="cl">            &#34;enabled&#34;: true,
+</span></span><span class="line"><span class="cl">            &#34;threshold&#34;: 3
+</span></span><span class="line"><span class="cl">        },
+</span></span><span class="line"><span class="cl">        &#34;detectionCriteria&#34;: {
+</span></span><span class="line"><span class="cl">            &#34;action&#34;: &#34;alarm-and-captcha&#34;,
+</span></span><span class="line"><span class="cl">            &#34;credentialsStuffingMatchesReached&#34;: 100,
+</span></span><span class="line"><span class="cl">            &#34;detectCredentialsStuffingAttack&#34;: true,
+</span></span><span class="line"><span class="cl">            &#34;detectDistributedBruteForceAttack&#34;: true,
+</span></span><span class="line"><span class="cl">            &#34;failedLoginAttemptsRateReached&#34;: 100
+</span></span><span class="line"><span class="cl">        },
+</span></span><span class="line"><span class="cl">        &#34;leakedCredentialsCriteria&#34;: {
+</span></span><span class="line"><span class="cl">            &#34;action&#34;: &#34;alarm-and-blocking-page&#34;,
+</span></span><span class="line"><span class="cl">            &#34;enabled&#34;: false
+</span></span><span class="line"><span class="cl">        },
+</span></span><span class="line"><span class="cl">        &#34;loginAttemptsFromTheSameDeviceId&#34;: {
+</span></span><span class="line"><span class="cl">            &#34;action&#34;: &#34;alarm-and-captcha&#34;,
+</span></span><span class="line"><span class="cl">            &#34;enabled&#34;: false,
+</span></span><span class="line"><span class="cl">            &#34;threshold&#34;: 3
+</span></span><span class="line"><span class="cl">        },
+</span></span><span class="line"><span class="cl">        &#34;loginAttemptsFromTheSameIp&#34;: {
+</span></span><span class="line"><span class="cl">            &#34;action&#34;: &#34;alarm-and-captcha&#34;,
+</span></span><span class="line"><span class="cl">            &#34;enabled&#34;: true,
+</span></span><span class="line"><span class="cl">            &#34;threshold&#34;: 20
+</span></span><span class="line"><span class="cl">        },
+</span></span><span class="line"><span class="cl">        &#34;loginAttemptsFromTheSameUser&#34;: {
+</span></span><span class="line"><span class="cl">            &#34;action&#34;: &#34;alarm-and-captcha&#34;,
+</span></span><span class="line"><span class="cl">            &#34;enabled&#34;: true,
+</span></span><span class="line"><span class="cl">            &#34;threshold&#34;: 3
+</span></span><span class="line"><span class="cl">        },
+</span></span><span class="line"><span class="cl">        &#34;measurementPeriod&#34;: 900,
+</span></span><span class="line"><span class="cl">        &#34;preventionDuration&#34;: &#34;3600&#34;,
+</span></span><span class="line"><span class="cl">        &#34;reEnableLoginAfter&#34;: 3600,
+</span></span><span class="line"><span class="cl">        &#34;sourceBasedProtectionDetectionPeriod&#34;: 3600,
+</span></span><span class="line"><span class="cl">        &#34;url&#34;: {
+</span></span><span class="line"><span class="cl">            &#34;method&#34;: &#34;*&#34;,
+</span></span><span class="line"><span class="cl">            &#34;name&#34;: &#34;/login&#34;,
+</span></span><span class="line"><span class="cl">            &#34;protocol&#34;: &#34;http&#34;,
+</span></span><span class="line"><span class="cl">            &#34;type&#34;: &#34;explicit&#34;
+</span></span><span class="line"><span class="cl">        }
+</span></span><span class="line"><span class="cl">    }
+</span></span><span class="line"><span class="cl">]</span></span></code></pre></div>
+        </div>
+    </div>
+</div><h3 
+id="webhooks-entity">
+<div>
+<a class="headerlink" href="#webhooks-entity" title="Webhooks entity">
+    Webhooks entity
+</a>
+</div>
+</h3><p>The Webhooks notify external system about events such as policy apply, incident start, HTTP request, and more.</p>
+<p>The following is an example for webhooks:</p>
+
+
+
+<div class="code-block"><div class="code-container chroma">
+        <button onclick="copyToClipBoard(this, &#34;id-18f042313cff441d&#34;)" class="code-copy-button multi-line" type="button">Copy</button>
+        <div class="code-content" id="id-18f042313cff441d">
+            <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">&#34;webhooks&#34;: [
+</span></span><span class="line"><span class="cl">    {
+</span></span><span class="line"><span class="cl">        &#34;body&#34;: &#34;{\&#34;type\&#34;:\&#34;message\&#34;, \&#34;text\&#34;:\&#34;apply-policy had been activated, this message was sent from webhook to chatops\&#34;}&#34;,
+</span></span><span class="line"><span class="cl">        &#34;contentType&#34;: &#34;application/json&#34;,
+</span></span><span class="line"><span class="cl">        &#34;triggerEvent&#34;: &#34;apply-policy&#34;,
+</span></span><span class="line"><span class="cl">        &#34;url&#34;: &#34;https://&lt;URL&gt;&#34;,
+</span></span><span class="line"><span class="cl">        &#34;name&#34;: &#34;apply&#34;
+</span></span><span class="line"><span class="cl">    }
+</span></span><span class="line"><span class="cl">]</span></span></code></pre></div>
+        </div>
+    </div>
+</div><h3 
+id="server-technologies-entity">
+<div>
+<a class="headerlink" href="#server-technologies-entity" title="Server technologies entity">
+    Server technologies entity
+</a>
+</div>
+</h3><p>Server technologies apply sets of signatures that would be relevant to attacks targeted to a specific OS, application, or server type. For available server technologies, refer to <a href="/en-us/bigip-16-0-0/big-ip-declarative-security-policy/declarative-policy-additional-information.html">Server technologies</a>.</p>
+<p>The following is an example:</p>
+
+
+
+<div class="code-block"><div class="code-container chroma">
+        <button onclick="copyToClipBoard(this, &#34;id-18f042313d01df9b&#34;)" class="code-copy-button multi-line" type="button">Copy</button>
+        <div class="code-content" id="id-18f042313d01df9b">
+            <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">&#34;server-technologies&#34;: [
+</span></span><span class="line"><span class="cl">    {
+</span></span><span class="line"><span class="cl">        &#34;serverTechnologyName&#34;: &#34;Apache/NCSA HTTP Server&#34;
+</span></span><span class="line"><span class="cl">    }
+</span></span><span class="line"><span class="cl">]</span></span></code></pre></div>
+        </div>
+    </div>
+</div>
+
+            
+            
+
+            
+
+            
+            <div class="last-modified">
+                
+
+
+            </div>
+            
+
+            
+            
+            
+        </article>
+    </div>
+</main>
+
+
+
+
+
+
+
+
+
+
+
+
+        <footer class="footer" data-testid="footer" id="footer">
+          
+            
+<div class="footer--wrapper">
+    <div>
+        <div class="myf5-contact-support">
+            <div class="quick-link">
+                <a href="https://www.f5.com/company/contact/regional-offices#product-support" target="_blank" class=""
+                    rel="noreferrer">
+                    <img src="https://cdn.f5.com/websites/support/resources/images/contact-support.svg"
+                        alt="Contact Support">
+                    <span class="quick-link-title">Contact Support</span>
+                </a>
+            </div>
+        </div>
+    </div>
+    <div class="u02-footer">
+        <div class="u02-footer">
+            <div>
+                <div class="container">
+                    <div class="clear">
+                        <div class="contact-block">
+                            <h4>Have a Question?</h4>
+                            <a href="https://www.f5.com/company/contact" target="_blank" class="support-link">
+                                Support and Sales <span class="support-arrow">&gt;</span>
+                            </a>
+                        </div>
+                        <div class="social-block">
+                            <div class="shift-right">
+                                <h4>Follow Us</h4>
+                                <div class="footer-icons">
+                                    <a href="https://twitter.com/f5networks" target="_blank" title="twitter"
+                                        class="twitter" rel="noreferrer">
+                                        <img class="social-icons" src="/images/icons/twitter.svg"
+                                            alt="twitter" border="0">
+                                    </a>
+
+                                    <a href="https://www.linkedin.com/companies/f5-networks" target="_blank"
+                                        title="linkedin" class="linkedin" rel="noreferrer">
+                                        <img class="social-icons" src="/images/icons/linkedin.svg"
+                                            alt="linkedin" border="0">
+                                    </a>
+
+                                    <a href="https://www.facebook.com/f5networksinc" target="_blank" title="facebook"
+                                        class="facebook" rel="noreferrer">
+                                        <img class="social-icons" src="/images/icons/facebook.svg"
+                                            alt="facebook" border="0">
+                                    </a>
+
+                                    <a href="https://www.youtube.com/f5networksinc" target="_blank" title="youtube"
+                                        class="youtube" rel="noreferrer">
+                                        <img class="social-icons" src="/images/icons/youtube.svg"
+                                            alt="youtube" border="0">
+                                    </a>
+
+                                    <a href="https://devcentral.f5.com/" target="_blank" title="dc-icon" class="dc-icon"
+                                        rel="noreferrer">
+                                        <img class="social-icons" src="/images/icons/dc-icon.svg"
+                                            alt="dc-icon" border="0">
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <hr>
+                    <div class="footer-links">
+
+                        <div class="footer-col">
+                            <h4>About F5</h4>
+                            <ul>
+                                <li>
+                                    <a href="https://f5.com/about-us" target="_blank" class="" rel="noreferrer">
+                                        Corporate Information
+                                    </a>
+                                </li>
+
+                                <li>
+                                    <a href="https://f5.com/about-us/news" target="_blank" class="" rel="noreferrer">
+                                        Newsroom
+                                    </a>
+                                </li>
+
+                                <li>
+                                    <a href="https://f5.com/about-us/investor-relations" target="_blank" class=""
+                                        rel="noreferrer">
+                                        Investor Relations
+                                    </a>
+                                </li>
+
+                                <li>
+                                    <a href="https://f5.com/careers" target="_blank" class="" rel="noreferrer">
+                                        Careers
+                                    </a>
+                                </li>
+
+                                <li>
+                                    <a href="https://support.f5.com/csp/about" target="_blank" class=""
+                                        rel="noreferrer">
+                                        About AskF5
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div class="footer-col">
+                            <h4>Education</h4>
+                            <ul>
+                                <li>
+                                    <a href="https://f5.com/education/training" target="_blank" class=""
+                                        rel="noreferrer">
+                                        Training
+                                    </a>
+                                </li>
+
+                                <li>
+                                    <a href="https://f5.com/education/certification" target="_blank" class=""
+                                        rel="noreferrer">
+                                        Certification
+                                    </a>
+                                </li>
+
+                                <li>
+                                    <a href="https://university.f5.com/" target="_blank" class="" rel="noreferrer">
+                                        F5 University
+                                    </a>
+                                </li>
+
+                                <li>
+                                    <a href="https://f5.com/education/training/free-courses" target="_blank" class=""
+                                        rel="noreferrer">
+                                        Free Online Training
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div class="footer-col">
+                            <h4>F5 Sites</h4>
+                            <ul>
+                                <li>
+                                    <a href="https://f5.com/" target="_blank" class="" rel="noreferrer">
+                                        F5.com
+                                    </a>
+                                </li>
+
+                                <li>
+                                    <a href="https://devcentral.f5.com/" target="_blank" class="" rel="noreferrer">
+                                        DevCentral
+                                    </a>
+                                </li>
+
+                                <li>
+                                    <a href="https://support.f5.com/csp/home" target="_blank" class="" rel="noreferrer">
+                                        Support Portal
+                                    </a>
+                                </li>
+
+                                <li>
+                                    <a href="https://partners.f5.com/" target="_blank" class="" rel="noreferrer">
+                                        Partner Central
+                                    </a>
+                                </li>
+
+                                <li>
+                                    <a href="https://www.f5.com/labs" target="_blank" class="">
+                                        F5 Labs
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div class="footer-col">
+                            <h4>Support Tasks</h4>
+                            <ul>
+                                <li>
+                                    <a href="https://f5.com/support/support-policies" target="_blank" class=""
+                                        rel="noreferrer">
+                                        Read Support Policies
+                                    </a>
+                                </li>
+
+                                <li>
+                                    <a href="https://support.f5.com/csp/my-support/service-request" target="_blank"
+                                        class="" rel="noreferrer">
+                                        Create Service Request
+                                    </a>
+                                </li>
+
+                                <li>
+                                    <a href="https://support.f5.com/csp/siteFeedback" target="_blank" class=""
+                                        rel="noreferrer">
+                                        Leave feedback [+]
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+
+                    </div>
+
+                    <br><br><br>
+                    <div class="copyright">
+                        <p>
+                            ©2025 F5, Inc. All rights reserved.
+                        </p>
+                        <br>
+
+                        <a href="https://f5.com/about-us/policies/trademarks" target="_blank" class="bottomLink"
+                            rel="noreferrer">
+                            Trademarks
+                        </a>
+
+                        <a href="https://f5.com/about-us/policies" target="_blank" class="bottomLink" rel="noreferrer">
+                            Policies
+                        </a>
+
+                        <a href="https://f5.com/about-us/policies/privacy-policy" target="_blank" class="bottomLink"
+                            rel="noreferrer">
+                            Privacy
+                        </a>
+
+                        <a href="https://www.f5.com/company/policies/privacy-notice#ca" target="_blank"
+                            class="bottomLink">
+                            California Privacy
+                        </a>
+
+                        <a href="https://www.f5.com/company/policies/privacy-notice#no-sell" target="_blank"
+                            class="bottomLink">
+                            Do Not Sell My Personal Information
+                        </a>
+
+
+                        <span id="teconsent" consent="undefined" aria-label="Open Cookie Preferences Modal"
+                            class="truste_caIcon_display" role="complementary">
+                            <script async="async" type="text/javascript" crossorigin="" importance="high"
+                                src="https://consent.trustarc.com/asset/notice.js/v/v1.7-6735"></script><a role="link"
+                                id="icon-id030344040059596544" tabindex="0" lang="en" aria-haspopup="dialog"
+                                aria-label="Cookie Preferences, opens a dedicated popup modal window"
+                                class="truste_cursor_pointer">Cookie Preferences</a>
+                        </span>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="consent_blackbar"></div>
+    </div>
+</div>
+          
+        </footer>
+    </div>
+
+
+  
+
+<script src="/js/code-copy-v2.c6145a3e94822ed072fb6308894219fcda6456caf8a181e9184b672e85698465e314561ce467866b0884328d92bda58bbff43b8a6a26d48cf5b26284578c69de.js" type="text/javascript"></script>
+
+
+
+<script src="/js/browser-incompatibility.e1bd1ef46d4b3a41d67dd8f2df6544d1cd12872c132a3dddc56a9139fbc0b606e8106bc423b4dfcbfc2dd775e892bb3589ab8b69b22f5a3971a83f80e99b5561.js" type="text/javascript"></script>
+
+
+
+<script src="/js/site-dropdown.27a28a3fd68f6f5ee5234f202cecbea5c9e73a887da674ddfd32dfc77dae2ca49a1cee1f5fce87617258e9f6974d8fd4cd6b43f467267e75e53bdd5e3da7f1fc.js" type="text/javascript"></script>
+
+
+
+<script src="/js/tabs.871c0e08a58cc694e54eaf2852a08c5cb0ae30c604f420411ac7538f700e4dd5bd297ac8bcb802f63c325010dd13cb38402811e7028b71cc83ab28f71ab7122c.js" type="text/javascript"></script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<script src="/js/sidebar-v2.min.33184372f83b8f3d5d5cc57efc4cd93fa30f0c3220fd91265097a9f4cb61fc1571e747b1785063f2d34e8f0f9b1f973e2b082558a59bb343af07819dde3619e2.js" type="text/javascript" integrity="sha512-MxhDcvg7jz1dXMV&#43;/EzZP6MPDDIg/ZEmUJep9Mth/BVx50exeFBj8tNOjw&#43;bH5c&#43;KwglWKWbs0OvB4Gd3jYZ4g=="></script>
+
+  <div id="consent_blackbar"></div>
+</body>
+</html>

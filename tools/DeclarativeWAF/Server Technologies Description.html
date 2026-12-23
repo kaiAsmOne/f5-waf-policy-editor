@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<!DOCTYPE html>
+
+<head>
+  
+  <!-- Google Tag Manager -->
+  <script>(function (w, d, s, l, i) { w[l] = w[l] || []; w[l].push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' }); var f = d.getElementsByTagName(s)[0], j = d.createElement(s), dl = l != 'dataLayer' ? '&l=' + l : ''; j.async = true; j.src = 'https://www.googletagmanager.com/gtm.js?id=' + i + dl; f.parentNode.insertBefore(j, f); })(window, document, 'script', 'dataLayer', 'GTM-PPZPQ6');</script>
+  <!-- End Google Tag Manager -->
+  <title>Server Technologies Description</title>
+  
+
+  <meta charset="utf-8">
+  <!-- Twitter Bootstrap viewport setting -->
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <!-- F5 metadata -->
+  <meta name="title" content="Server Technologies Description" />
+  <meta name="product" content="WAF Declarative Policy" />
+  <meta name="version" content="" />
+  <meta name="updated_date" content="2026-07-01 02:49:09" />
+  <meta name="archived" content="Archived documents excluded" />
+  <meta name="doc_type" content="Manual" />
+  <meta name="lifecycle" content="release" />
+  <meta name="WAF Declarative Policy" content="" />
+
+  
+  
+
+  
+  <link href="https://cdn.f5.com/favicon.ico" rel="icon">
+
+</head>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en">
+  <head>
+    <meta http-equiv="X-UA-Compatible" content="IE=Edge" />
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <title>Server Technologies Description &#8212; WAF Declarative Policy</title>
+    <link rel="stylesheet" href="_static/css/bootstrap.min.css" type="text/css" />
+    <link rel="stylesheet" href="_static/pygments.css" type="text/css" />
+    <link rel="stylesheet" type="text/css" href="_static/copybutton.css" />
+    <link rel="stylesheet" type="text/css" href="_static/table_styling.css" />
+    <link rel="stylesheet" type="text/css" href="/assets/css/bootstrap.min.css" />
+    <link rel="stylesheet" type="text/css" href="/assets/css/f5.css" />
+    <link rel="stylesheet" type="text/css" href="/assets/css/f5-theme.css" />
+    <link rel="stylesheet" type="text/css" href="/assets/css/CoveoFullSearch.css" />
+    <link rel="stylesheet" type="text/css" href="_static/css/custom.css" />
+    <link rel="stylesheet" type="text/css" href="https://use.fontawesome.com/21fb8a09c3.css" />
+    <script type="text/javascript" id="documentation_options" data-url_root="./" src="_static/documentation_options.js"></script>
+    <script type="text/javascript" src="_static/jquery.js"></script>
+    <script type="text/javascript" src="_static/underscore.js"></script>
+    <script type="text/javascript" src="_static/doctools.js"></script>
+    <script type="text/javascript" src="_static/language_data.js"></script>
+    <script type="text/javascript" src="_static/clipboard.min.js"></script>
+    <script type="text/javascript" src="_static/copybutton.js"></script>
+    <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/mark.js/8.11.1/jquery.mark.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="BIG-IP Declarative WAF v17.0" href="v17_0.html" />
+    <link rel="prev" title="WSS Sub-Violations Description" href="wss_subviolation_code.html" /> 
+  </head><body>
+<div id="clouddocs-header"></div>
+
+    <div id="sidebar" class="section-nav">
+      <!-- javascript code to maintain the sidebar scroll positon when loaded -->
+      <script type="text/javascript">
+        $(function () {
+          if (localStorage.tempScrollTop) {
+            $('#sidebar').scrollTop(localStorage.tempScrollTop);
+          }
+        });
+        $('#sidebar').on("scroll", function () {
+          localStorage.setItem("tempScrollTop", $('#sidebar').scrollTop());
+        });
+      </script>
+      
+      <!--  version selector ------------------>
+      <div id="version_selector_wrapper">
+      </div>
+      <nav class="nav-sidebartoc">
+
+        
+        
+        <h5>WAF Declarative Policy  </h5>
+        
+        
+
+        <!DOCTYPE html>
+<div id="searchbox" role="search">
+  <form class="search" action="search.html" method="get">
+    <input type="text" class="search" name="q" placeholder=" Search..." />
+    <button type="submit" class="btn btn-info navbar-btn"><i class="fa fa-search"></i></button>
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+<script type="text/javascript">$('#searchbox').show(0);</script>
+        <hr>
+        <span class="nav-sidebartoc">
+          <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="declarative_policy_v16_0_0.html">BIG-IP Declarative WAF v16.0</a></li>
+<li class="toctree-l1"><a class="reference internal" href="v16_1.html">BIG-IP Declarative WAF v16.1</a></li>
+<li class="toctree-l1"><a class="reference internal" href="v17_0.html">BIG-IP Declarative WAF v17.0</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="v17_1.html">BIG-IP Declarative WAF v17.1</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="declarative_policy_v17_1.html">BIG-IP Declarative WAF v17.1 Schema Description</a></li>
+<li class="toctree-l2"><a class="reference internal" href="schema_v17_1.html">BIG-IP Declarative WAF v17.1 Schema</a></li>
+<li class="toctree-l2"><a class="reference internal" href="violation_v17_1.html">Violations Description</a></li>
+<li class="toctree-l2"><a class="reference internal" href="normalization_code_v17_1.html">Evasion Techniques Sub-Violations Description</a></li>
+<li class="toctree-l2"><a class="reference internal" href="http_check_code_v17_1.html">HTTP Compliance Sub-Violations Description</a></li>
+<li class="toctree-l2"><a class="reference internal" href="wss_subviolation_code.html">WSS Sub-Violations Description</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Server Technologies Description</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="v17_5.html">BIG-IP Declarative WAF v17.5</a></li>
+</ul>
+
+        </span><!DOCTYPE html>
+<!-- Use this file to add extra links to the bottom of the ToC sidebar -->
+<hr>
+<span class="nav-sidebartoc">
+  <!-- insert content here -->
+</span>
+      </nav>
+    </div>
+    <div id="right-sidebar">
+      <h7 style="font-weight:normal">On this page:</h7>
+      <nav class="nav-sidebartoc">
+        <span class="nav-sidebartoc">
+          <ul>
+<li><a class="reference internal" href="#">Server Technologies Description</a></li>
+</ul>
+
+        </span>
+      </nav>
+    </div>
+
+
+
+
+
+    
+
+    <div class="main active" id="content" >
+
+      <article class="docs-container site-article-inner">
+        <!DOCTYPE html>
+<nav class="site-breadcrumb-nav site-nav">
+  <ul class="site-breadcrumb-list">
+    <li class="breadcrumb-item"><button type="button" id="sidebarCollapse"
+        class="btn btn-info navbar-btn site-hidden"><i class="fa fa-align-justify"></i></button>&#x20 <a
+        href="/">CloudDocs Home</a> &gt; <a href="index.html">WAF Declarative Policy </a> &gt; Server Technologies Description</li>
+  </ul>
+</nav>
+        
+
+
+        <!--a title="Export PDF" id="export-pdf" class="btn btn btn-link pull-right">View PDF</a-->
+        <button type="button" id="export-pdf" class="btn btn-link right">PDF</button>
+
+
+        
+        
+        <div class="sidebar" id="version-warning" style="display: none;">
+          <p class="first sidebar-title">
+            <span class="icon fa fa-info-circle fa-lg"></span> Version notice:
+          </p>
+          <p class="last" id="currentVersion"></p>
+        </div>
+
+
+        <div role="main">
+          
+  <div class="section" id="server-technologies-description">
+<h1>Server Technologies Description<a class="headerlink" href="#server-technologies-description" title="Permalink to this headline">¶</a></h1>
+<table border="1" class="colwidths-given docutils">
+<colgroup>
+<col width="24%" />
+<col width="47%" />
+<col width="29%" />
+</colgroup>
+<thead valign="bottom">
+<tr class="row-odd"><th class="head">Server Technology Name</th>
+<th class="head">Description</th>
+<th class="head">Implied Technologies</th>
+</tr>
+</thead>
+<tbody valign="top">
+<tr class="row-even"><td>Jenkins</td>
+<td>Jenkins is an open source automation server written in Java. Jenkins helps to automate the non-human part of the software development process, with continuous integration and facilitating technical aspects of continuous delivery. It is a server-based system that runs in servlet containers such as Apache Tomcat.</td>
+<td>&#160;</td>
+</tr>
+<tr class="row-odd"><td>SharePoint</td>
+<td>SharePoint is a web-based collaborative platform that integrates with Microsoft Office. Launched in 2001, SharePoint is primarily sold as a document management and storage system, but the product is highly configurable and usage varies substantially among organizations.</td>
+<td>&#160;</td>
+</tr>
+<tr class="row-even"><td>Oracle Application Server</td>
+<td>Oracle Internet Application Server provides a single integrated packaged solution of for middleware infrastructure including Oracle Containers for J2EE, Oracle Web Cache, Oracle HTTP Server, Oracle Forms, Oracle Reports, Oracle Portal and Oracle Discoverer.</td>
+<td>&#160;</td>
+</tr>
+<tr class="row-odd"><td>Python</td>
+<td>Python is an interpreted, high-level, general-purpose programming language. Created by Guido van Rossum and first released in 1991, Python has a design philosophy that emphasizes code readability, notably using significant whitespace. It provides constructs that enable clear programming on both small and large scales.</td>
+<td>&#160;</td>
+</tr>
+<tr class="row-even"><td>Oracle Identity Manager</td>
+<td>Oracle Identity Manager (OIM) enables enterprises to manage the entire user life-cycle across all enterprise resources both within and beyond a firewall. Within Oracle Identity Management it provides a mechanism for implementing the user-management aspects of a corporate policy.</td>
+<td>&#160;</td>
+</tr>
+<tr class="row-odd"><td>Spring Boot</td>
+<td>Spring Boot makes it easy to create Spring-powered, production-grade applications and services with absolute minimum fuss. It takes an opinionated view of the Spring platform so that new and existing users can quickly get to the bits they need.</td>
+<td>&#160;</td>
+</tr>
+<tr class="row-even"><td>CouchDB</td>
+<td>Apache CouchDB is open source database software that focuses on ease of use and having a scalable architecture.</td>
+<td>&#160;</td>
+</tr>
+<tr class="row-odd"><td>SQLite</td>
+<td>SQLite is a relational database management system contained in a C programming library. In contrast to many other database management systems, SQLite is not a client-server database engine. Rather, it is embedded into the end program.</td>
+<td>&#160;</td>
+</tr>
+<tr class="row-even"><td>Handlebars</td>
+<td>Handlebars provides the power necessary to let you build semantic templates effectively with no frustration.</td>
+<td>&#160;</td>
+</tr>
+<tr class="row-odd"><td>Mustache</td>
+<td>Mustache is a simple web template system.</td>
+<td>&#160;</td>
+</tr>
+<tr class="row-even"><td>Prototype</td>
+<td>Prototype takes the complexity out of client-side web programming. Built to solve real-world problems, it adds useful extensions to the browser scripting environment and provides elegant APIs around the clumsy interfaces of Ajax and the Document Object Model.</td>
+<td>&#160;</td>
+</tr>
+<tr class="row-odd"><td>Zend</td>
+<td>Zend Server is a complete and certified PHP distribution stack fully maintained and supported by Zend Technologies. It ships with an updated set of advanced value-add features designed to optimize productivity, performance, scalability and reliability.</td>
+<td>&#160;</td>
+</tr>
+<tr class="row-even"><td>Redis</td>
+<td>Redis is an open-source in-memory data structure project implementing a distributed, in-memory key-value database with optional durability. Redis supports different kinds of abstract data structures, such as strings, lists, maps, sets, sorted sets, hyperloglogs, bitmaps, streams and spatial indexes.</td>
+<td>&#160;</td>
+</tr>
+<tr class="row-odd"><td>Underscore.js</td>
+<td>Underscore.js is a JavaScript library which provides utility functions for common programming tasks. It is comparable to features provided by Prototype.js and the Ruby language, but opts for a functional programming design instead of extending object prototypes</td>
+<td>&#160;</td>
+</tr>
+<tr class="row-even"><td>Ember.js</td>
+<td>Ember.js is an open-source JavaScript web framework, based on the Model-view-viewmodel pattern. It allows developers to create scalable single-page web applications by incorporating common idioms and best practices into the framework.</td>
+<td>&#160;</td>
+</tr>
+<tr class="row-odd"><td>ZURB Foundation</td>
+<td>Foundation is a responsive front-end framework. Foundation provides a responsive grid and HTML and CSS UI components, templates, and code snippets, including typography, forms, buttons, navigation and other interface elements, as well as optional functionality provided by JavaScript extensions. Foundation is maintained by ZURB and is an open source project.</td>
+<td>&#160;</td>
+</tr>
+<tr class="row-even"><td>ef.js</td>
+<td>ef.js is an elegant HTML template engine &amp; basic framework.</td>
+<td>&#160;</td>
+</tr>
+<tr class="row-odd"><td>Vue.js</td>
+<td>Vue.js is an open-source JavaScript framework for building user interfaces and single-page applications.</td>
+<td>&#160;</td>
+</tr>
+<tr class="row-even"><td>UIKit</td>
+<td>UIkit is a lightweight and modular front-end framework for developing fast and powerful web interfaces.</td>
+<td>&#160;</td>
+</tr>
+<tr class="row-odd"><td>TYPO3 CMS</td>
+<td>TYPO3 is a free and open-source web content management system written in PHP. It is released under the GNU General Public License. It can run on several web servers, such as Apache or IIS, on top of many operating systems, among them Linux, Microsoft Windows, FreeBSD, macOS and OS/2.</td>
+<td>&#160;</td>
+</tr>
+<tr class="row-even"><td>RequireJS</td>
+<td>RequireJS is a JavaScript library and file loader which manages the dependencies between JavaScript files and in modular programming. It also helps to improve the speed and quality of the code.</td>
+<td>&#160;</td>
+</tr>
+<tr class="row-odd"><td>React</td>
+<td>React is a JavaScript library for building user interfaces. It is maintained by Facebook and a community of individual developers and companies. React can be used as a base in the development of single-page or mobile applications.</td>
+<td>&#160;</td>
+</tr>
+<tr class="row-even"><td>MooTools</td>
+<td>MooTools is a lightweight, object-oriented JavaScript framework. It is released under the free, open-source MIT License.</td>
+<td>&#160;</td>
+</tr>
+<tr class="row-odd"><td>Laravel</td>
+<td>Laravel is a free, open-source PHP web framework, created by Taylor Otwell and intended for the development of web applications following the model-view-controller architectural pattern and based on Symfony.</td>
+<td>&#160;</td>
+</tr>
+<tr class="row-even"><td>GraphQL</td>
+<td>GraphQL is an open-source data query and manipulation language for APIs, and a runtime for fulfilling queries with existing data. GraphQL was developed internally by Facebook in 2012 before being publicly released in 2015.</td>
+<td>&#160;</td>
+</tr>
+<tr class="row-odd"><td>Google Web Toolkit</td>
+<td>Google Web Toolkit, or GWT Web Toolkit, is an open-source set of tools that allows web developers to create and maintain complex JavaScript front-end applications in Java. Other than a few native libraries, everything is Java source that can be built on any supported platform with the included GWT Ant build files.</td>
+<td>&#160;</td>
+</tr>
+<tr class="row-even"><td>Express.js</td>
+<td>Express.js, or simply Express, is a web application framework for Node.js, released as free and open-source software under the MIT License. It is designed for building web applications and APIs. It has been called the de facto standard server framework for Node.js.</td>
+<td>&#160;</td>
+</tr>
+<tr class="row-odd"><td>CodeIgniter</td>
+<td>CodeIgniter is an open-source software rapid development web framework, for use in building dynamic web sites with PHP.</td>
+<td>&#160;</td>
+</tr>
+<tr class="row-even"><td>Backbone.js</td>
+<td>Backbone.js is a JavaScript library with a RESTful JSON interface and is based on the Model-view-presenter application design paradigm. Backbone is known for being lightweight, as its only hard dependency is on one JavaScript library, Underscore.js, plus jQuery for use of the full library.</td>
+<td>&#160;</td>
+</tr>
+<tr class="row-odd"><td>AngularJS</td>
+<td>AngularJS is a JavaScript-based open-source front-end web application framework mainly maintained by Google and by a community of individuals and corporations to address many of the challenges encountered in developing single-page applications.</td>
+<td>&#160;</td>
+</tr>
+<tr class="row-even"><td>JavaScript</td>
+<td>JavaScript, often abbreviated as JS, is a high-level, interpreted programming language that conforms to the ECMAScript specification. It is a language which is also characterized as dynamic, weakly typed, prototype-based and multi-paradigm.</td>
+<td>&#160;</td>
+</tr>
+<tr class="row-odd"><td>Nginx</td>
+<td>Nginx is a web server which can also be used as a reverse proxy, load balancer, mail proxy and HTTP cache.</td>
+<td>&#160;</td>
+</tr>
+<tr class="row-even"><td>Jetty</td>
+<td>Jetty is a Java HTTP (Web) server and Java Servlet container</td>
+<td>Java Servlets/JSP</td>
+</tr>
+<tr class="row-odd"><td>Joomla</td>
+<td>Joomla is a free and open-source content management system (CMS) for publishing web content.</td>
+<td>PHP</td>
+</tr>
+<tr class="row-even"><td>JavaServer Faces (JSF)</td>
+<td>JavaServer Faces (JSF) is a Java specification for building component-based user interfaces for web applications.</td>
+<td>Java Servlets/JSP</td>
+</tr>
+<tr class="row-odd"><td>Ruby</td>
+<td>Ruby is a dynamic, reflective, object-oriented, general-purpose programming language.</td>
+<td>&#160;</td>
+</tr>
+<tr class="row-even"><td>MongoDB</td>
+<td>MongoDB is a free and open-source cross-platform document-oriented database program.</td>
+<td>&#160;</td>
+</tr>
+<tr class="row-odd"><td>Django</td>
+<td>Django is a free and open-source web framework, written in Python, which follows the model-view-template (MVT) architectural pattern.</td>
+<td>&#160;</td>
+</tr>
+<tr class="row-even"><td>Node.js</td>
+<td>Node.js is an open-source, cross-platform JavaScript runtime environment for developing a diverse variety of tools and applications.</td>
+<td>&#160;</td>
+</tr>
+<tr class="row-odd"><td>Citrix</td>
+<td>Citrix Systems, Inc. is an American multinational software company that provides server, application and desktop virtualization, networking, software as a service (SaaS), and cloud computing technologies.</td>
+<td>&#160;</td>
+</tr>
+<tr class="row-even"><td>JBoss</td>
+<td>The JBoss Enterprise Application Platform (or JBoss EAP) is a subscription-based/open-source Java EE-based application server runtime platform used for building, deploying, and hosting highly-transactional Java applications and services.</td>
+<td>Java Servlets/JSP</td>
+</tr>
+<tr class="row-odd"><td>Elasticsearch</td>
+<td>Elasticsearch is a search engine based on Lucene.</td>
+<td>&#160;</td>
+</tr>
+<tr class="row-even"><td>Apache Struts</td>
+<td>Apache Struts is an open-source web application framework for developing Java EE web applications.</td>
+<td>Java Servlets/JSP</td>
+</tr>
+<tr class="row-odd"><td>XML</td>
+<td>Extensible Markup Language (XML) is a markup language that defines a set of rules for encoding documents in a format that is both human-readable and machine-readable.</td>
+<td>&#160;</td>
+</tr>
+<tr class="row-even"><td>PostgreSQL</td>
+<td>PostgreSQL, often simply Postgres, is an object-relational database (ORDBMS) - i.e. a RDBMS, with additional (optional use) “object” features - with an emphasis on extensibility and standards-compliance.</td>
+<td>&#160;</td>
+</tr>
+<tr class="row-odd"><td>IBM DB2</td>
+<td>IBM DB2 contains database server products developed by IBM.</td>
+<td>&#160;</td>
+</tr>
+<tr class="row-even"><td>Sybase/ASE</td>
+<td>SAP ASE (Adaptive Server Enterprise), originally known as Sybase SQL Server, and also commonly known as Sybase DB or ASE, is a relational model database server product for businesses developed by Sybase Corporation which became part of SAP AG.</td>
+<td>&#160;</td>
+</tr>
+<tr class="row-odd"><td>CGI</td>
+<td>Common Gateway Interface (CGI) offers a standard protocol for web servers to interface with executable programs running on a server that generate web pages dynamically.</td>
+<td>&#160;</td>
+</tr>
+<tr class="row-even"><td>Proxy Servers</td>
+<td>A proxy server is a server (a computer system or an application) that acts as an intermediary for requests from clients seeking resources from other servers.</td>
+<td>&#160;</td>
+</tr>
+<tr class="row-odd"><td>SSI (Server Side Includes)</td>
+<td>Server Side Includes (SSI) is a simple interpreted server-side scripting language used almost exclusively for the Web.</td>
+<td>&#160;</td>
+</tr>
+<tr class="row-even"><td>Cisco</td>
+<td>Cisco Systems, Inc. is an American multinational corporation technology company headquartered in San Jose, California, that designs, manufactures and sells networking equipment worldwide.</td>
+<td>&#160;</td>
+</tr>
+<tr class="row-odd"><td>Novell</td>
+<td>Novell Directory Services (NDS) is a popular software product for managing access to computer resources and keeping track of the users of a network, such as a company’s intranet, from a single point of administration.</td>
+<td>&#160;</td>
+</tr>
+<tr class="row-even"><td>Macromedia JRun</td>
+<td>JRun is a J2EE application server, originally developed in 1997 as a Java Servlet engine by Live Software and subsequently purchased by Allaire, who brought out the first J2EE compliant version.</td>
+<td>Java Servlets/JSP</td>
+</tr>
+<tr class="row-odd"><td>BEA Systems WebLogic Server</td>
+<td>Oracle WebLogic Server is a Java EE application server currently developed by Oracle Corporation.</td>
+<td>Java Servlets/JSP</td>
+</tr>
+<tr class="row-even"><td>Lotus Domino</td>
+<td>IBM Notes and IBM Domino are the client and server, respectively, of a collaborative client-server software platform sold by IBM.</td>
+<td>&#160;</td>
+</tr>
+<tr class="row-odd"><td>MySQL</td>
+<td>MySQL is an open-source relational database management system (RDBMS).</td>
+<td>&#160;</td>
+</tr>
+<tr class="row-even"><td>Oracle</td>
+<td>Oracle Database (commonly referred to as Oracle RDBMS or simply as Oracle) is an object-relational database management system produced and marketed by Oracle Corporation.</td>
+<td>&#160;</td>
+</tr>
+<tr class="row-odd"><td>Microsoft SQL Server</td>
+<td>Microsoft SQL Server is a relational database management system developed by Microsoft.</td>
+<td>&#160;</td>
+</tr>
+<tr class="row-even"><td>PHP</td>
+<td>PHP is a server-side scripting language designed primarily for web development but is also used as a general-purpose programming language.</td>
+<td>&#160;</td>
+</tr>
+<tr class="row-odd"><td>Outlook Web Access</td>
+<td>Outlook on the web (previously called Exchange Web Connect, Outlook Web Access, and Outlook Web App in Office 365 and Exchange Server 2013) is a personal information manager web app from Microsoft.</td>
+<td>ASP.NET, IIS, Microsoft Windows</td>
+</tr>
+<tr class="row-even"><td>Apache/NCSA HTTP Server</td>
+<td>The Apache HTTP Server, colloquially called Apache, is the world’s most used web server software.</td>
+<td>&#160;</td>
+</tr>
+<tr class="row-odd"><td>Apache Tomcat</td>
+<td>Apache Tomcat, often referred to as Tomcat, is an open-source Java Servlet Container developed by the Apache Software Foundation (ASF).</td>
+<td>Java Servlets/JSP</td>
+</tr>
+<tr class="row-even"><td>WordPress</td>
+<td>WordPress is a free and open-source content management system (CMS) based on PHP and MySQL.</td>
+<td>XML, PHP</td>
+</tr>
+<tr class="row-odd"><td>Macromedia ColdFusion</td>
+<td>Adobe ColdFusion is a commercial rapid web application development platform created by JJ Allaire in 1995.</td>
+<td>&#160;</td>
+</tr>
+<tr class="row-even"><td>Unix/Linux</td>
+<td>Unix is a family of multitasking, multiuser computer operating systems that derive from the original AT&amp;T Unix, developed in the 1970s at the Bell Labs research center by Ken Thompson, Dennis Ritchie, and others.</td>
+<td>&#160;</td>
+</tr>
+<tr class="row-odd"><td>Microsoft Windows</td>
+<td>Microsoft Windows (or simply Windows) is a metafamily of graphical operating systems developed, marketed, and sold by Microsoft.</td>
+<td>&#160;</td>
+</tr>
+<tr class="row-even"><td>ASP.NET</td>
+<td>ASP.NET is an open-source server-side web application framework designed for web development to produce dynamic web pages.</td>
+<td>IIS, Microsoft Windows</td>
+</tr>
+<tr class="row-odd"><td>Front Page Server Extensions (FPSE)</td>
+<td>FrontPage Server Extensions are a software technology that allows Microsoft FrontPage clients to communicate with web servers, and provide additional functionality intended for websites.</td>
+<td>Microsoft Windows</td>
+</tr>
+<tr class="row-even"><td>IIS</td>
+<td>Internet Information Services (IIS, formerly Internet Information Server) is an extensible web server created by Microsoft for use with Windows NT family.</td>
+<td>Microsoft Windows</td>
+</tr>
+<tr class="row-odd"><td>WebDAV</td>
+<td>Web Distributed Authoring and Versioning (WebDAV) is an extension of the Hypertext Transfer Protocol (HTTP) that allows clients to perform remote Web content authoring operations.</td>
+<td>&#160;</td>
+</tr>
+<tr class="row-even"><td>ASP</td>
+<td>Active Server Pages (ASP), later known as Classic ASP or ASP Classic, is Microsoft’s first server-side script engine for dynamically generated web pages.</td>
+<td>IIS, Microsoft Windows</td>
+</tr>
+<tr class="row-odd"><td>Java Servlets/JSP</td>
+<td>A Java servlet is a Java program that extends the capabilities of a server.</td>
+<td>&#160;</td>
+</tr>
+<tr class="row-even"><td>jQuery</td>
+<td>jQuery is a cross-platform JavaScript library designed to simplify the client-side scripting of HTML.</td>
+<td>&#160;</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+
+        </div>
+        
+        
+        <div class="row next-prev-btn-row">
+          <div class="col-lg-12">
+            
+            <a href="wss_subviolation_code.html" title="WSS Sub-Violations Description" accesskey="p"
+              class="btn btn-primary left"><i class="fa fa-arrow-circle-left" aria-hidden="true"></i> Previous</a>
+            
+            
+            <a href="v17_0.html" title="BIG-IP Declarative WAF v17.0" accesskey="n"
+              class="btn btn-primary right">Next <i class="fa fa-arrow-circle-right" aria-hidden="true"></i></a>
+            
+          </div>
+        </div>
+        
+        
+        
+      </article>
+    </div>
+
+  </div>
+
+  
+<div id="clouddocs-footer"></div>
+<!-- Bootstrap core JavaScript
+  ================================================== -->
+<!-- Placed at the end of the document so the pages load faster -->
+
+<script src="_static/js/index.js"></script>
+
+<script src="_static/js/jquery.appear.js"></script>
+<script src="_static/js/printThis.js"></script>
+<script src="/assets/js/bootstrap.min.js"></script>
+<script src="/assets/js/clouddocs.js"></script>
+<script src="/assets/js/CoveoJsSearch.Lazy.min.js"></script>
+  </body>
+</html>

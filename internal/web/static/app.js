@@ -56,7 +56,17 @@
     }
   });
 
+  // A box whose value the policy leaves to its template is neither on nor off.
+  function markUnset() {
+    $$("input[type=checkbox][name=value]").forEach(function (c) {
+      c.indeterminate = c.hasAttribute("data-unset");
+      if (c.indeterminate) c.title = c.dataset.unset;
+      else c.removeAttribute("title");
+    });
+  }
+
   document.addEventListener("htmx:afterSettle", function () {
+    markUnset();
     highlight();
     saveState();
   });
@@ -413,6 +423,7 @@
   document.addEventListener("DOMContentLoaded", function () {
     setupMorph();
     setupSplitPane();
+    markUnset();
     boot();
   });
 })();

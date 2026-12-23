@@ -1,6 +1,9 @@
 package web
 
-import "github.com/f5devcentral/f5-waf-policy-editor/internal/editor"
+import (
+	"github.com/f5devcentral/f5-waf-policy-editor/internal/editor"
+	"github.com/f5devcentral/f5-waf-policy-editor/internal/ojson"
+)
 
 templ pageToolbar(header string) {
 	<div class="page-toolbar sticky">
@@ -14,21 +17,168 @@ templ pageToolbar(header string) {
 // settingsSection edits one policy object as a label/control grid.
 templ settingsSection(vw *view, s *editor.Settings) {
 	<div class="page-content">
-		@pageToolbar(s.Header)
+		{{ ref := vw.refState(s.Path) }}
+		@pageToolbar(s.Header) {
+			@refOffer(ref)
+		}
 		<div class="page-body">
-			<div id={ s.GridName } class="field-grid">
-				for _, f := range s.Fields {
-					@fieldRow(f.Title, vw.settingsCtl(s, f))
-				}
-			</div>
-			@datalists(s.ID, s.Fields)
+			if ref.Active {
+				@refPanel(ref)
+			} else {
+				<div id={ s.GridName } class="field-grid">
+					if s.Fields != nil {
+						for _, f := range s.Fields {
+							@fieldRow(f.Title, f.Help, vw.settingsCtl(s, f))
+						}
+					} else {
+						@formItems(vw, s.Path, s.Form())
+					}
+				</div>
+			}
 		</div>
 	</div>
 }
 
-templ fieldRow(title string, c ctl) {
+// formItems renders a schema form for the object at base.
+templ formItems(vw *view, base string, form *editor.Form) {
+	for _, it := range form.Items {
+		if it.Field != nil {
+			{{ c := vw.valueCtl(base, *it.Field) }}
+			@fieldRow(it.Title, it.Help, c)
+			if it.Field.Kind == editor.Drop {
+				@datalist(c.ListID, it.Field.Items)
+			}
+		} else if it.List != nil {
+			@listEditor(vw, ojson.Join(base, it.Path), it)
+		} else {
+			<fieldset class="fg-group">
+				<legend title={ it.Help }>{ it.Title }</legend>
+				@formItems(vw, base, it.Group)
+				if it.Drill {
+					<div>
+						@openDrawer("All properties", ojson.Join(base, it.Path))
+					</div>
+				}
+			</fieldset>
+		}
+	}
+}
+
+templ openDrawer(text, path string) {
+	<button type="button" class="tbtn tbtn-primary" hx-post="/ui" hx-vals={ actionVals("action", "dialog", "path", path) }>
+		{ text }
+	</button>
+}
+
+// listEditor edits a list nested in a form.
+templ listEditor(vw *view, path string, it editor.FormItem) {
+	<fieldset class="fg-group" data-list={ path }>
+		<legend title={ it.Help }>{ it.Title }</legend>
+		if items := vw.items(path); len(items) > 0 {
+			<div class="table-wrap">
+				<table class="grid-table sub-table">
+					if len(it.List.Columns) > 1 {
+						<thead>
+							<tr>
+								for _, f := range it.List.Columns {
+									<th title={ f.Help }>{ f.Title }</th>
+								}
+								<th class="cell-icon"></th>
+							</tr>
+						</thead>
+					}
+					<tbody>
+						for i, item := range items {
+							<tr id={ "row-" + item }>
+								for j, f := range it.List.Columns {
+									<td>
+										{{ c := vw.valueCtl(item, f) }}
+										{{ c.ListID = "dl-" + idChars.Replace(path) + "-" + itoa(j) }}
+										@control(c)
+										if i == 0 && f.Kind == editor.Drop {
+											@datalist(c.ListID, f.Items)
+										}
+									</td>
+								}
+								<td class="cell-icon cell-actions">
+									if it.List.More {
+										if msg := vw.listErr(it.List, item); msg != "" {
+											@errAdornment(msg)
+										}
+										<button type="button" class="icon-btn small" title="Edit" hx-post="/ui" hx-vals={ actionVals("action", "dialog", "path", item) }>
+											<img src="/static/icons/edit-icon.svg" alt="Edit"/>
+										</button>
+									}
+									<button type="button" class="icon-btn small" title="Delete" hx-post="/ui" hx-vals={ actionVals("action", "remove-item", "path", item) }>
+										<img src="/static/icons/delete-icon.svg" alt="Delete"/>
+									</button>
+								</td>
+							</tr>
+						}
+					</tbody>
+				</table>
+			</div>
+		}
+		<div>
+			<button type="button" class="tbtn tbtn-primary" hx-post="/ui" hx-vals={ actionVals("action", "add-item", "path", path) }>
+				@iconAdd()
+				Add
+			</button>
+		</div>
+	</fieldset>
+}
+
+// refOffer lets an empty section be loaded from an external file.
+templ refOffer(r refState) {
+	if r.Offer {
+		<button
+			type="button"
+			class="btn"
+			title="Load this section from an external file when the policy is imported"
+			hx-post="/ui"
+			hx-vals={ actionVals("action", "set-ref", "section", r.Section, "value", "") }
+		>Use external file</button>
+	}
+}
+
+templ refPanel(r refState) {
+	if r.Part {
+		<div class="field-grid"><p>Part of <b>{ r.Section }</b>, which is loaded from the external file { r.Ref.URI }</p></div>
+	} else {
+		@refEditor(r)
+	}
+}
+
+templ refEditor(r refState) {
+	<div class="ref-panel field-grid">
+		<p>This section is loaded from an external file when the policy is imported on the BIG-IP.</p>
+		<div class="fg-row">
+			<div class="fg-label">URI</div>
+			<div class="fg-control">
+				<div class={ "field", templ.KV("has-error", r.Ref.URI == "") }>
+					<input
+						type="text"
+						id={ "ref-" + r.Section }
+						name="value"
+						value={ r.Ref.URI }
+						placeholder="https://example.com/waf/section.json or file:///path/section.json"
+						autocomplete="off"
+						hx-post="/ui"
+						hx-trigger="change"
+						hx-vals={ actionVals("action", "set-ref", "section", r.Section) }
+					/>
+				</div>
+			</div>
+		</div>
+		<div>
+			<button type="button" class="btn btn-outlined" hx-post="/ui" hx-vals={ actionVals("action", "remove-ref", "section", r.Section) }>Remove reference and edit here</button>
+		</div>
+	</div>
+}
+
+templ fieldRow(title, help string, c ctl) {
 	<div class="fg-row">
-		<div class="fg-label">{ title }</div>
+		<div class={ "fg-label", templ.KV("has-help", help != "") } title={ help }>{ title }</div>
 		<div class="fg-control">
 			@control(c)
 		</div>
@@ -44,8 +194,11 @@ templ gridSection(vw *view, g *editor.Grid) {
 		}
 		data-grid-section={ g.ID }
 	>
+		{{ ref := vw.refState(g.Path) }}
 		@pageToolbar(g.Header) {
-			if g.Picker != nil {
+			@refOffer(ref)
+			if ref.Active {
+			} else if g.Picker != nil {
 				@picker(g)
 			} else {
 				<button type="button" class="btn btn-contained" hx-post="/ui" hx-vals={ actionVals("action", "add", "grid", g.ID) }>
@@ -55,15 +208,14 @@ templ gridSection(vw *view, g *editor.Grid) {
 			}
 		}
 		<div class="page-body">
-			if rows := vw.rows(g); len(rows) == 0 {
+			if ref.Active {
+				@refPanel(ref)
+			} else if rows := vw.rows(g); len(rows) == 0 {
 				@noData(g)
 			} else {
 				@gridTable(vw, g, rows)
 			}
 		</div>
-		if row := vw.St.DialogFor(g); row >= 0 {
-			@advancedDrawer(vw, g, row)
-		}
 	</div>
 }
 
@@ -177,13 +329,16 @@ templ gridTable(vw *view, g *editor.Grid, rows []editor.Row) {
 								</td>
 							}
 							<td class="cell-icon">
-								if g.HasAdvanced() && !r.IsDefault() {
+								if g.HasDrawer() && !r.IsDefault() {
+									if msg := vw.drawerErr(g, r); msg != "" {
+										@errAdornment(msg)
+									}
 									<button
 										type="button"
 										class="icon-btn small"
 										title="Edit"
 										hx-post="/ui"
-										hx-vals={ actionVals("action", "dialog", "grid", g.ID, "row", r.Index) }
+										hx-vals={ actionVals("action", "dialog", "path", itemPath(g, r)) }
 									>
 										<img src="/static/icons/edit-icon.svg" alt="Edit"/>
 									</button>
@@ -211,20 +366,25 @@ templ gridTable(vw *view, g *editor.Grid, rows []editor.Row) {
 			<span><b>{ itoa(len(rows)) }</b> items</span>
 			<span class="selected-count" hidden><b>0</b> selected</span>
 		</div>
-		@datalists(g.ID, append(append([]editor.Field{}, g.Basic...), g.Advanced...))
+		@datalists(g.ID, g.Basic)
 	</div>
 }
 
-templ advancedDrawer(vw *view, g *editor.Grid, row int) {
+// drawer edits every property of a list item or embedded entity.
+templ drawer(vw *view, d *editor.Drawer) {
 	<div class="drawer-overlay" hx-post="/ui" hx-vals={ actionVals("action", "dialog-close") }></div>
-	<aside class="side-drawer" role="dialog" aria-label={ "Edit " + g.SettingsName }>
-		<div class="side-drawer-title"><b>Edit { g.SettingsName }</b></div>
+	<aside class="side-drawer" id="side-drawer" role="dialog" aria-label={ "Edit " + d.Title }>
+		<div class="side-drawer-title">
+			<b>Edit { d.Title }</b>
+			<div class="side-drawer-path">{ d.Path }</div>
+		</div>
 		<div id="advanced-settings-grid" class="field-grid">
-			for _, f := range g.Advanced {
-				@fieldRow(f.Title, vw.gridCtl(g, editor.Row{Index: row, DefIndex: -1, Value: g.Items(vw.St.Doc)[row]}, f))
-			}
+			@formItems(vw, d.Path, d.Form)
 		</div>
 		<div class="side-drawer-actions">
+			if d.Parent != "" {
+				<button type="button" class="btn btn-outlined" hx-post="/ui" hx-vals={ actionVals("action", "dialog", "path", d.Parent) }>Back</button>
+			}
 			<button type="button" class="btn btn-contained" hx-post="/ui" hx-vals={ actionVals("action", "dialog-close") }>Close</button>
 		</div>
 	</aside>
@@ -232,12 +392,16 @@ templ advancedDrawer(vw *view, g *editor.Grid, row int) {
 
 templ datalists(section string, fields []editor.Field) {
 	for _, f := range uniqueDrops(fields) {
-		<datalist id={ datalistID(section, f) }>
-			for _, it := range f.Items {
-				<option value={ it }></option>
-			}
-		</datalist>
+		@datalist(datalistID(section, f), f.Items)
 	}
+}
+
+templ datalist(id string, items []string) {
+	<datalist id={ id }>
+		for _, it := range items {
+			<option value={ it }></option>
+		}
+	</datalist>
 }
 
 templ control(c ctl) {
@@ -260,19 +424,48 @@ templ control(c ctl) {
 					name="value"
 					value="true"
 					checked?={ c.Checked }
+					if c.Unset {
+						data-unset={ c.unsetText() }
+					}
 					hx-post="/ui"
 					hx-trigger="change"
 					hx-vals={ c.Vals }
 				/>
 			</span>
+		case editor.Bool, editor.Select:
+			<div class={ "field", templ.KV("has-error", c.Err != "") }>
+				if c.Err != "" {
+					@errAdornment(c.Err)
+				}
+				<select id={ c.ID } name="value" hx-post="/ui" hx-trigger="change" hx-vals={ c.Vals }>
+					<option value="" selected?={ c.Value == "" }>{ c.unsetText() }</option>
+					for _, o := range c.options() {
+						<option value={ o } selected?={ o == c.Value }>{ o }</option>
+					}
+				</select>
+			</div>
+		case editor.Area, editor.JSON:
+			<div class={ "field", templ.KV("has-error", c.Err != "") }>
+				if c.Err != "" {
+					@errAdornment(c.Err)
+				}
+				<textarea
+					id={ c.ID }
+					name="value"
+					rows={ areaRows(c) }
+					class={ templ.KV("mono", c.Kind == editor.JSON) }
+					placeholder={ c.Hint }
+					spellcheck="false"
+					hx-post="/ui"
+					hx-trigger="change"
+					hx-vals={ c.Vals }
+				>{ c.Value }</textarea>
+			</div>
 		default:
 			<div class={ "field", templ.KV("has-error", c.Err != "") }>
 				if c.Err != "" {
 					@errAdornment(c.Err)
 				}
-				if c.Static {
-					<input type="text" id={ c.ID } value={ c.Value } list={ c.ListID } readonly/>
-				} else {
 					<input
 						type={ inputType(c) }
 						id={ c.ID }
@@ -289,7 +482,6 @@ templ control(c ctl) {
 						hx-trigger="change"
 						hx-vals={ c.Vals }
 					/>
-				}
 			</div>
 	}
 }

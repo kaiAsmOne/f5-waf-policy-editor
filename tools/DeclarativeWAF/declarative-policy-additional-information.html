@@ -1,0 +1,2507 @@
+<!DOCTYPE html>
+<html lang="en-us">
+
+<head>
+
+  
+
+  <meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+
+    
+    
+    
+    
+        
+    
+    <title>Additional Information | BIG-IP Documentation</title>
+
+
+
+
+    <meta name="description" content="Usage information and technical documentation for BIG-IP and other related F5 products">
+
+
+
+
+
+
+
+<link rel="canonical" href="https://techdocs.f5.com/en-us/bigip-16-0-0/big-ip-declarative-security-policy/declarative-policy-additional-information.html">
+
+
+
+
+
+
+
+
+
+
+
+    
+
+    
+    
+    
+
+    
+        <meta property="article:publisher" content="https://www.facebook.com/f5incorporated/" />
+    
+
+    
+    
+
+    <meta property="og:image" content="/images/F5-logo-F5-rgb.svg" />
+
+    
+    
+        <meta property="og:type" content="article" />
+        
+            <meta property="article:modified_time" content="2026-07-07T14:33:46-0400">
+        
+        
+            <meta property="article:section" content="BIG-IP Declarative Security Policies" />
+        
+    
+
+    <meta property="og:url" content="https://techdocs.f5.com/en-us/bigip-16-0-0/big-ip-declarative-security-policy/declarative-policy-additional-information.html" />
+    <meta property="og:image:width" content="500" />
+    <meta property="og:image:height" content="500" />
+
+    
+
+    
+        <meta name="twitter:card" content="summary" />
+        <meta name="twitter:site" content="@f5" />
+    
+
+
+
+<meta http-equiv="last-modified" content="07/07/2026" />
+
+
+
+
+
+<meta http-equiv="Content-Security-Policy" content="
+    script-src 'self' 'unsafe-inline'
+    https://consent.trustarc.com/
+     
+    https://*.f5.com/
+    https://*.amplitude.com
+    https://*.netlify.app https://gist.github.com
+    https://tag.demandbase.com/pscSDsz4.min.js
+    https://munchkin.brightfunnel.com/js/build/bf-munchkin.min.js
+    https://www.googletagmanager.com/
+    https://www.google-analytics.com/
+    https://www.google-analytics.com/analytics.js
+    https://www.google-analytics.com/plugins/ua/linkid.js
+    https://cdn.bizible.com/scripts/bizible.js
+    https://cdn.bizible.com/xdc.js
+    https://f5networksglobalprod.122.2o7.net/
+    https://f5networksnginxdocs.122.2o7.net/
+    
+    
+    ;
+    worker-src 'self' blob:">
+
+
+
+<meta property="environment" type="production" />
+<meta property="buildtype" type="webdocs" />
+<meta property="isServer" type="false" />
+
+
+<meta name="product" content="BIG-IP Documentation">
+<meta name="version" content="">
+<meta name="doc_type" content="Manual">
+
+  <meta name="product" content="BIG-IP ASM"/><meta content="16.0.1" name="BIG-IP ASM"/><meta content="16.0.0" name="BIG-IP ASM"/><meta name="archived" content="Archived Documents excluded"/>
+
+  <link rel="shortcut icon" type="image/x-icon" href="https://techdocs.f5.com/images/favicon.ico">
+
+
+  
+<link href="/hugo_assets/css/techdocs-style.min.09d6a32f8cfb5faa5f3a06b40e80ea7dc7b999ba3797b0d2fec95e1c29c78db33fe9cd40394517123cd92d2267cb520c4e6799efa2dff32947426b6727371de4.css" integrity="sha512-CdajL4z7X6pfOga0DoDqfce5mbo3l7DS/sleHCnHjbM/6c1AOUUXEjzZLSJny1IMTmeZ76Lf8ylHQmtnJzcd5A==" rel="stylesheet" type="text/css">
+
+
+<link href="/hugo_assets/css/overrides.min.e3f1e61125b0798f00f458d2d416d06571c808b7e0fdc3ab8d5927f0215511988e6f2eedea3d600524f2bbd9d994d9599a79181a218f0fbd4cb806ff74861cff.css" integrity="sha512-4/HmESWweY8A9FjS1BbQZXHICLfg/cOrjVkn8CFVEZiOby7t6j1gBSTyu9nZlNlZmnkYGiGPD71MuAb/dIYc/w==" rel="stylesheet" type="text/css">
+
+
+  
+
+  
+
+  
+
+  <script async="async" src="https://consent.trustarc.com/notice?domain=f5.com&c=teconsent&js=nj&noticeType=bb&text=true&gtm=1" crossorigin=""></script>
+
+  
+
+<script src="https://mktg.tags.f5.com/basic/prod/utag.sync.js"></script> 
+
+
+
+  
+
+  
+
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+    })(window,document,'script','dataLayer','GTM-K5HG9JT');</script>
+
+  </head>
+
+  <body id="body">
+    
+     
+<script type="text/javascript"> 
+    (function(a,b,c,d) { 
+        a='//mktg.tags.f5.com/basic/prod/utag.js'; 
+        b=document;c='script';d=b.createElement(c);d.src=a; 
+        d.type='text/java'+c;d.async=true; 
+        a=b.getElementsByTagName(c)[0];a.parentNode.insertBefore(d,a)})(); 
+</script> 
+    
+    <input type="checkbox" id="search-standalone-header-panel" class="search-standalone-header-panel" hidden/>
+    <input type="checkbox" id="sidebar-panel" class="sidebar-panel" hidden/>
+    <div class="grid-container">
+        <aside class="sidebar" data-testid="sidebar" id="sidebar">
+            
+        </aside>
+
+        <header class="header" data-testid="header" id="header">
+            
+
+<div class="u01-header">
+    <div class="corp-header my-f5-theme">
+        <div class="container corp-menu my-f5-theme">
+            <ul>
+                <li>
+                    <a href="https://f5.com/" target="_blank" class="internalLink" rel="noreferrer">
+                        F5.com
+                    </a>
+                </li>
+                <li>
+                    <a href="https://devcentral.f5.com/" target="_blank" class="internalLink" rel="noreferrer">
+                        DEVCENTRAL
+                    </a>
+                </li>
+                <li>
+                    <a href="https://support.f5.com/csp/home" target="_blank" class="internalLink" rel="noreferrer">
+                        Support
+                    </a>
+                </li>
+                <li>
+                    <a href="https://partnercentral.f5.com/" target="_blank" class="internalLink" rel="noreferrer">
+                        Partners
+                    </a>
+                </li>
+                <li>
+                    <a href="https://f5.com/myf5" target="_blank" class="internalLink" rel="noreferrer">
+                        MYF5
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="nav-header my-f5-theme">
+        <div class="container mobile--relative">
+            <a href="https://my.f5.com/manage/s/" target="_blank" class="" rel="noreferrer">
+                <img src="http://cdn.f5.com/websites/support/resources/images/F5_logo.svg" alt="F5 Logo"
+                    class="logo-image" data-aura-rendered-by="372:0">
+                <span class="logo-name" data-aura-rendered-by="373:0">MyF5</span>
+            </a>
+            <div class="nav-menu my-f5-theme">
+                <ul>
+                    <li>
+                        <a href="https://my.f5.com/manage/s/contactsupport" class="nav-link" rel="noreferrer">
+                            Case Management
+                        </a>
+                    </li>
+                </ul>
+                <ul>
+                    <li>
+                        <a class="nav-link">
+                            MY PRODUCTS &amp; PLANS
+                        </a>
+                        <div class="menu-panel hide-menu">
+                            <div class="col">
+                                <h4>
+                                    <a href="https://my.f5.com/manage/s/subscriptions" class="" rel="noreferrer">
+                                        Subscriptions
+                                    </a>
+                                </h4>
+                            </div>
+
+                            <div class="col">
+                                <h4>
+                                    <a href="https://my.f5.com/manage/s/products" class="" rel="noreferrer">
+                                        Product Usage
+                                    </a>
+                                </h4>
+                            </div>
+
+                            <div class="col">
+                                <h4>
+                                    <a href="https://my.f5.com/manage/s/trials" class="" rel="noreferrer">
+                                        Trials
+                                    </a>
+                                </h4>
+                            </div>
+
+                            <div class="col">
+                                <h4>
+                                    <a href="https://my.f5.com/manage/s/registration-keys" class="" rel="noreferrer">
+                                        Registration Keys
+                                    </a>
+                                </h4>
+                            </div>
+                        </div>
+                    </li>
+                </ul>
+
+                <ul>
+                    <li>
+                        <a class="nav-link">
+                            Resources
+                        </a>
+                        <div class="menu-panel hide-menu">
+                            <div class="col">
+                                <h4>
+                                    <a href="https://my.f5.com/manage/s/downloads" target="_blank" class=""
+                                        rel="noreferrer">
+                                        Downloads
+                                    </a>
+                                </h4>
+
+                                <ul>
+                                    <li class="item">
+                                        <a href="https://downloads.f5.com/esd/product.jsp?sw=BIG-IP&amp;pro=big-ip_v14.x"
+                                            class="" rel="noreferrer">
+                                            BIG-IP 14.x
+                                        </a>
+                                    </li>
+
+                                    <li class="item">
+                                        <a href="https://downloads.f5.com/esd/product.jsp?sw=BIG-IP&amp;pro=big-ip_v13.x"
+                                            class="" rel="noreferrer">
+                                            BIG-IP 13.x
+                                        </a>
+                                    </li>
+
+                                    <li class="item">
+                                        <a href="https://downloads.f5.com/esd/product.jsp?sw=BIG-IP&amp;pro=big-ip_v12.x"
+                                            class="" rel="noreferrer">
+                                            BIG-IP 12.x
+                                        </a>
+                                    </li>
+
+                                    <li class="item">
+                                        <a href="https://downloads.f5.com/esd/product.jsp?sw=BIG-IP&amp;pro=big-ip_v11.x"
+                                            class="" rel="noreferrer">
+                                            BIG-IP 11.x
+                                        </a>
+                                    </li>
+
+                                    <li class="item">
+                                        <a href="https://downloads.f5.com/esd/product.jsp?sw=BIG-IQ&amp;pro=big-iq_CM"
+                                            class="" rel="noreferrer">
+                                            BIG-IQ
+                                        </a>
+                                    </li>
+
+                                    <li class="see-all-item">
+                                        <a href="https://downloads.f5.com/esd/productlines.jsp" target="_blank"
+                                            title="See all Downloads" class="" rel="noreferrer">
+                                            See all
+                                        </a>
+                                    </li>
+                                </ul>
+                            </div>
+
+                            <div class="col">
+                                <div>
+                                    <a href="https://secure.f5.com/" target="_blank" class="" rel="noreferrer">
+                                        Licensing
+                                    </a>
+                                    <p class="">Activate F5 product registration key</p>
+
+                                    <a href="https://ihealth.f5.com/" target="_blank" class="" rel="noreferrer">
+                                        Ihealth
+                                    </a>
+                                    <p class="">Verify the proper operation of your BIG-IP system</p>
+                                </div>
+                            </div>
+
+                            <div class="col">
+                                <div>
+                                    <a href="https://education.f5.com/" target="_blank" class="" rel="noreferrer">
+                                        Education Services Portal
+                                    </a>
+                                    <p class="">Access courses and certifications to master F5 products</p>
+
+                                    <a href="https://devcentral.f5.com/" target="_blank" class="" rel="noreferrer">
+                                        Devcentral
+                                    </a>
+                                    <p class="">Join the community of 300,000+ technical peers</p>
+                                </div>
+                            </div>
+
+                            <div class="col">
+                                <div>
+                                    <a href="https://www.f5.com/services/certification" target="_blank" class="">
+                                        F5 Certification
+                                    </a>
+                                    <p class="">Advance your career with F5 Certification</p>
+
+                                    <a href="https://my.f5.com/manage/s/tech-documents" class="" rel="noreferrer">
+                                        Product Manuals
+                                    </a>
+                                    <p class="">Product Manuals and Release notes</p>
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+                </ul>
+
+            </div>
+            <div class="support-menu">
+                <a href="https://my.f5.com/manage/s/global-search/%40uri#sort=relevancy" alt="go to search page"
+                    target="_blank" class="" rel="noreferrer">
+                    <svg aria-label="Search" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20"
+                        class="coveo-search-button-svg">
+                        <title>Search</title>
+                        <g fill="currentColor">
+                            <path
+                                d="m8.368 16.736c-4.614 0-8.368-3.754-8.368-8.368s3.754-8.368 8.368-8.368 8.368 3.754 8.368 8.368-3.754 8.368-8.368 8.368m0-14.161c-3.195 0-5.793 2.599-5.793 5.793s2.599 5.793 5.793 5.793 5.793-2.599 5.793-5.793-2.599-5.793-5.793-5.793"
+                                class="coveo-magnifier-circle-svg"></path>
+                            <path
+                                d="m18.713 20c-.329 0-.659-.126-.91-.377l-4.552-4.551c-.503-.503-.503-1.318 0-1.82.503-.503 1.318-.503 1.82 0l4.552 4.551c.503.503.503 1.318 0 1.82-.252.251-.581.377-.91.377">
+                            </path>
+                        </g>
+                    </svg>
+                </a><a class="sign-in" href="https://account.f5.com/myf5" rel="noreferrer">Sign In</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+        </header>
+
+        
+<main class="content" data-testid="content">
+    
+    
+
+    
+        <div class="banner">
+  <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-info preview-icon"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+    
+      <span>
+       Documentation for F5 products will soon be moving to <a href="https://docs.f5.com" target="_blank" rel="noopener">docs.f5.com</a> — your new home for all F5 docs.
+      </span>
+    
+</div>
+    
+
+    <div class="breadcrumb-layout">
+        
+        
+        <nav aria-label="breadcrumb" class="breadcrumb" data-grid="wide">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item">
+            <a href="https://techdocs.f5.com/">MyF5 Home</a>
+        </li><li class="breadcrumb-item"><a href="/en-us/bigip-16-0-0.html">BIGIP 16.0.0</a></li>
+                <li class="breadcrumb-item"><a href="/en-us/bigip-16-0-0/big-ip-declarative-security-policy.html">BIG-IP Declarative Security Policies</a></li>
+                <li class="breadcrumb-item active">Additional Information</li></ol>
+</nav>
+
+        
+        
+    </div>
+
+    
+<div class="title-wrapper">
+    <div class="document-title">
+        <span>
+            <font size="4" class="red">
+                <b>Manual Chapter</b> :
+            </font>
+        </span>
+
+        <span>
+            <font size="4">
+                Additional Information
+            </font>
+        </span>
+    </div>
+
+    
+
+
+
+
+
+
+
+
+<div class="add-version add-version-new">
+    <div class="add-version versionMappings">
+        <div class="versionsDisplayBox">
+            <h2>Applies To:</h2>
+                <label id="expandList">
+                    <input type="checkbox" id="expandListCheckbox" />
+                    <span class="version-display">Versions</span>
+                </label>
+            <div id="hideBtn">
+                <ul>
+                
+                    
+                        
+                        
+                        <li>
+                            <h3>
+                                BIG-IP ASM
+                            </h3>
+                            <p class="version-list">
+                            
+                                
+                                
+                                    
+                                    
+                                        
+                                    
+                                
+                                    
+                                    
+                                        
+                                    
+                                
+                                16.0.1, 16.0.0
+                            
+                            </p>
+                            
+                        </li>
+                        
+                    
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+</div>
+
+<img src="/images/icons/icon-m.gif">
+
+
+    <div class="article-container">
+        
+
+<script src="/hugo_assets/js/toc-handler.js"></script>
+
+<script>window.BASE_URL = "https:\/\/techdocs.f5.com\/";</script>
+<div class="toc" id="toc-element">
+    
+    
+        <div class="toc-title" id="back-toc-container">
+            <a href="/en-us/bigip-16-0-0/big-ip-declarative-security-policy.html" title="BIG-IP Declarative Security Policies">
+                <img src="/images/icons/chevron-back.png" class="toc-action-item" alt="back-action" />
+            </a>
+            <a href="/en-us/bigip-16-0-0/big-ip-declarative-security-policy.html" class="toc-parent-article">BIG-IP Declarative Security Policies</a>
+        </div>
+        <nav id="TableOfContents">
+  <ul>
+    <li><a href="#policy-schema">Policy schema</a></li>
+    <li><a href="#predefined-templates">Predefined templates</a></li>
+    <li><a href="#supported-features">Supported features</a></li>
+    <li><a href="#available-server-technologies">Available server technologies</a></li>
+    <li><a href="#violations">Violations</a></li>
+    <li><a href="#list-of-endpoints">List of endpoints</a></li>
+  </ul>
+</nav>
+    
+</div>
+
+
+        <article data-cms-edit="content" class="manual-chapter">
+            
+            
+            
+            
+            <div class="article-dates">
+                
+                
+                    <p><strong>Updated Date</strong>: 07/07/2026</p>
+                
+            </div>
+            
+            
+                <h1 class="title">
+                    Additional Information
+                </h1>
+            
+            <div class="content__reading-time">
+                
+            </div>
+
+            <h2 
+id="policy-schema">
+<div>
+<a class="headerlink" href="#policy-schema" title="Policy schema">
+    Policy schema
+</a>
+</div>
+</h2><p>For information on policy schema, refer <a href="https://clouddocs.f5.com/products/waf-declarative-policy/" target="_blank" rel="noopener">Policy Schema</a>.</p>
+<h2 
+id="predefined-templates">
+<div>
+<a class="headerlink" href="#predefined-templates" title="Predefined templates">
+    Predefined templates
+</a>
+</div>
+</h2><p>The security policy templates provide different security levels and consumes different levels of operational resources. The differences include blocking or transparent mode, manual or automatic learning of entities such as file types, URLs, parameters, cookies, and more, and violations.</p>
+<p>The following are recommended predefined policy templates:</p>
+<ul>
+<li>
+<p>Rapid Deployment Policy (RDP)</p>
+<p>The Rapid Deployment Policy (RDP) policy template is recommended for beginners. It provides essential security with a low false-positive rate. This policy is transparent. It does not block or learn new entities, but only reports violations and learning suggestions to turn off signatures and features that create false-positives.</p>
+</li>
+<li>
+<p>Fundamental</p>
+<p>The Fundamental policy template is recommended for intermediate users. It provides better security; actively blocks violations and automatically learns from false positives. It might require more time to operate and tune.</p>
+</li>
+<li>
+<p>Comprehensive</p>
+<p>The Comprehensive policy template is recommended for expert users. It provides maximum security with all violations, features, and learning is turned on. It requires more time to operate and tune.</p>
+</li>
+<li>
+<p>Passive Deployment Policy (PDP)</p>
+<p>The Passive Deployment Policy (PDP) policy template is similar to Comprehensive template but is meant to be used with a SPAN port, passively alerting for violations and turning off any feature that modifies the response.</p>
+</li>
+<li>
+<p>Vulnerability Assessment Baseline</p>
+<p>The Vulnerability Assessment Baseline policy template is meant to be used with the results of a vulnerability assessment tool scan, and it turns off all unrelated security features.</p>
+</li>
+<li>
+<p>API Security</p>
+<p>The API Security policy template is similar to RDP template but includes changes to benefit API Security, such as JSON, XML, and OpenAPI validations.</p>
+</li>
+<li>
+<p>Application-Ready and Deprecated Templates</p>
+<p>The Application-Ready and Deprecated policy templates are meant to be used with specific applications and contain only the relevant signatures and features.</p>
+</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table bordered" data-grid="wide">
+    <table>
+  <thead>
+      <tr>
+          <th> </th>
+          <th>RDP</th>
+          <th>API Security</th>
+          <th>Fundamental</th>
+          <th>Comprehensive</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>Enforcement Mode</td>
+          <td>Transparent</td>
+          <td>Blocking</td>
+          <td>Blocking</td>
+          <td>Blocking</td>
+      </tr>
+      <tr>
+          <td>Policy Building Learning Mode</td>
+          <td>Manual</td>
+          <td>Manual</td>
+          <td>Automatic</td>
+          <td>Automatic</td>
+      </tr>
+      <tr>
+          <td>Application Language</td>
+          <td>UTF-8</td>
+          <td>UTF-8</td>
+          <td>Auto-detect</td>
+          <td>Auto-detect</td>
+      </tr>
+      <tr>
+          <td>Signature Sets</td>
+          <td>Generic Detection Signatures set</td>
+          <td>Generic Detection Signatures set</td>
+          <td>Generic Detection Signatures set</td>
+          <td>Generic Detection Signatures set</td>
+      </tr>
+      <tr>
+          <td>Enable Signature Staging</td>
+          <td>True</td>
+          <td>True</td>
+          <td>True</td>
+          <td>True</td>
+      </tr>
+      <tr>
+          <td>Learn Explicit URLs</td>
+          <td>Never</td>
+          <td>Never</td>
+          <td>Never</td>
+          <td>Compact</td>
+      </tr>
+      <tr>
+          <td>Learn Explicit WebSocket URLs</td>
+          <td>Never</td>
+          <td>Never</td>
+          <td>Never</td>
+          <td>Always</td>
+      </tr>
+      <tr>
+          <td>Learn Explicit Parameters</td>
+          <td>Never</td>
+          <td>Never</td>
+          <td>Selective</td>
+          <td>Compact</td>
+      </tr>
+      <tr>
+          <td>Learn Host Names</td>
+          <td>False</td>
+          <td>False</td>
+          <td>True</td>
+          <td>True</td>
+      </tr>
+      <tr>
+          <td>Learn Explicit Cookies</td>
+          <td>Never</td>
+          <td>Never</td>
+          <td>Never</td>
+          <td>Selective</td>
+      </tr>
+      <tr>
+          <td>Learn Explicit File Types</td>
+          <td>Never</td>
+          <td>Never</td>
+          <td>Compact</td>
+          <td>Compact</td>
+      </tr>
+  </tbody>
+</table>
+
+</div>
+
+
+<h2 
+id="supported-features">
+<div>
+<a class="headerlink" href="#supported-features" title="Supported features">
+    Supported features
+</a>
+</div>
+</h2><p>The following is a list of the features supported by declarative policies.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table bordered" data-grid="wide">
+    <table>
+  <thead>
+      <tr>
+          <th>Property</th>
+          <th>Supported in declarative</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>Language</td>
+          <td>Yes</td>
+      </tr>
+      <tr>
+          <td>Blocking Settings</td>
+          <td>Yes</td>
+      </tr>
+      <tr>
+          <td>Brute Force</td>
+          <td>Yes</td>
+      </tr>
+      <tr>
+          <td>Case Sensitivity</td>
+          <td>Yes</td>
+      </tr>
+      <tr>
+          <td>Character Sets</td>
+          <td>Yes</td>
+      </tr>
+      <tr>
+          <td>Cookies</td>
+          <td>Yes</td>
+      </tr>
+      <tr>
+          <td>Cookie Settings</td>
+          <td>Yes</td>
+      </tr>
+      <tr>
+          <td>CSRF</td>
+          <td>Yes</td>
+      </tr>
+      <tr>
+          <td>CSRF URLs</td>
+          <td>Yes</td>
+      </tr>
+      <tr>
+          <td>Data Guard</td>
+          <td>Yes</td>
+      </tr>
+      <tr>
+          <td>Description</td>
+          <td>Yes</td>
+      </tr>
+      <tr>
+          <td>Disallowed Geolocations</td>
+          <td>Yes</td>
+      </tr>
+      <tr>
+          <td>Passive Mode</td>
+          <td>Yes</td>
+      </tr>
+      <tr>
+          <td>Enforcement Mode</td>
+          <td>Yes</td>
+      </tr>
+      <tr>
+          <td>File Types</td>
+          <td>Yes</td>
+      </tr>
+      <tr>
+          <td>General Settings</td>
+          <td>Yes</td>
+      </tr>
+      <tr>
+          <td>GWT Profiles</td>
+          <td>Yes</td>
+      </tr>
+      <tr>
+          <td>HTTP Headers</td>
+          <td>Yes</td>
+      </tr>
+      <tr>
+          <td>HTTP Header Settings</td>
+          <td>Yes</td>
+      </tr>
+      <tr>
+          <td>Host Names</td>
+          <td>Yes</td>
+      </tr>
+      <tr>
+          <td>IP Intelligence</td>
+          <td>Yes</td>
+      </tr>
+      <tr>
+          <td>JSON Profiles</td>
+          <td>Yes</td>
+      </tr>
+      <tr>
+          <td>JSON Schema Files</td>
+          <td>Yes</td>
+      </tr>
+      <tr>
+          <td>Login Enforcement</td>
+          <td>Yes</td>
+      </tr>
+      <tr>
+          <td>HTTP Methods</td>
+          <td>Yes</td>
+      </tr>
+      <tr>
+          <td>Microservices</td>
+          <td>Yes</td>
+      </tr>
+      <tr>
+          <td>Policy Name</td>
+          <td>Yes</td>
+      </tr>
+      <tr>
+          <td>OpenAPI Files</td>
+          <td>Yes</td>
+      </tr>
+      <tr>
+          <td>Parameters</td>
+          <td>Partial support</td>
+      </tr>
+      <tr>
+          <td>Partition</td>
+          <td>Yes</td>
+      </tr>
+      <tr>
+          <td>Plain Text Profiles</td>
+          <td>Yes</td>
+      </tr>
+      <tr>
+          <td>Centralized Policy Builder</td>
+          <td>Yes</td>
+      </tr>
+      <tr>
+          <td>Cookie Learning Settings</td>
+          <td>Yes</td>
+      </tr>
+      <tr>
+          <td>File Type Learning Settings</td>
+          <td>Yes</td>
+      </tr>
+      <tr>
+          <td>HTTP Header Learning Settings</td>
+          <td>Yes</td>
+      </tr>
+      <tr>
+          <td>Parameter Learning Settings</td>
+          <td>Yes</td>
+      </tr>
+      <tr>
+          <td>Redirection Protection Learning Settings</td>
+          <td>Yes</td>
+      </tr>
+      <tr>
+          <td>Policy Builder Settings</td>
+          <td>Yes</td>
+      </tr>
+      <tr>
+          <td>Server Technology Learning Settings</td>
+          <td>Yes</td>
+      </tr>
+      <tr>
+          <td>Sessions and Logins Learning Settings</td>
+          <td>Yes</td>
+      </tr>
+      <tr>
+          <td>URL Learning Settings</td>
+          <td>Yes</td>
+      </tr>
+      <tr>
+          <td>Distinguish HTTP and HTTPS URLs</td>
+          <td>Yes</td>
+      </tr>
+      <tr>
+          <td>Redirection Protection Domains</td>
+          <td>Yes</td>
+      </tr>
+      <tr>
+          <td>Response Pages</td>
+          <td>Yes</td>
+      </tr>
+      <tr>
+          <td>Sensitive Parameters</td>
+          <td>Yes</td>
+      </tr>
+      <tr>
+          <td>Server Technologies</td>
+          <td>Yes</td>
+      </tr>
+      <tr>
+          <td>Session Awareness Settings</td>
+          <td>Yes</td>
+      </tr>
+      <tr>
+          <td>Attack Signatures</td>
+          <td>Yes</td>
+      </tr>
+      <tr>
+          <td>Attack Signature Sets</td>
+          <td>Yes</td>
+      </tr>
+      <tr>
+          <td>Template</td>
+          <td>Yes</td>
+      </tr>
+      <tr>
+          <td>Threat Campaigns</td>
+          <td>Yes</td>
+      </tr>
+      <tr>
+          <td>Threat Campaign Settings</td>
+          <td>Yes</td>
+      </tr>
+      <tr>
+          <td>HTTP URLs</td>
+          <td>Partial support</td>
+      </tr>
+      <tr>
+          <td>Webhooks</td>
+          <td>Yes</td>
+      </tr>
+      <tr>
+          <td>WebSocket URLs</td>
+          <td>Yes</td>
+      </tr>
+      <tr>
+          <td>IP Exception</td>
+          <td>Yes</td>
+      </tr>
+      <tr>
+          <td>XML Profiles</td>
+          <td>Yes</td>
+      </tr>
+      <tr>
+          <td>XML Schema Files</td>
+          <td>Yes</td>
+      </tr>
+      <tr>
+          <td>API Protection Profile</td>
+          <td>No</td>
+      </tr>
+      <tr>
+          <td>Application Service</td>
+          <td>No</td>
+      </tr>
+      <tr>
+          <td>Behavioral Enforcement</td>
+          <td>No</td>
+      </tr>
+      <tr>
+          <td>Database Protection</td>
+          <td>No</td>
+      </tr>
+      <tr>
+          <td>Deception Pages</td>
+          <td>No</td>
+      </tr>
+      <tr>
+          <td>Deception Settings</td>
+          <td>No</td>
+      </tr>
+      <tr>
+          <td>Disabled Action Items</td>
+          <td>No</td>
+      </tr>
+      <tr>
+          <td>Parameter Extractions</td>
+          <td>No</td>
+      </tr>
+      <tr>
+          <td>Flows</td>
+          <td>No</td>
+      </tr>
+      <tr>
+          <td>Policy Full Path</td>
+          <td>No</td>
+      </tr>
+      <tr>
+          <td>Managed By BeWAF</td>
+          <td>No</td>
+      </tr>
+      <tr>
+          <td>Navigation Parameters</td>
+          <td>No</td>
+      </tr>
+      <tr>
+          <td>Parent Policy</td>
+          <td>No</td>
+      </tr>
+      <tr>
+          <td>Antivirus</td>
+          <td>No</td>
+      </tr>
+      <tr>
+          <td>Policy Groups</td>
+          <td>No</td>
+      </tr>
+      <tr>
+          <td>Section Inheritance</td>
+          <td>No</td>
+      </tr>
+      <tr>
+          <td>Sub Path</td>
+          <td>No</td>
+      </tr>
+      <tr>
+          <td>Learning Suggestion</td>
+          <td>No</td>
+      </tr>
+      <tr>
+          <td>Policy Type</td>
+          <td>No</td>
+      </tr>
+      <tr>
+          <td>Vulnerability Assessment</td>
+          <td>No</td>
+      </tr>
+      <tr>
+          <td>Vulnerabilities</td>
+          <td>No</td>
+      </tr>
+  </tbody>
+</table>
+
+</div>
+
+
+<h2 
+id="available-server-technologies">
+<div>
+<a class="headerlink" href="#available-server-technologies" title="Available server technologies">
+    Available server technologies
+</a>
+</div>
+</h2><p>The following table is a partial list of the available Server Technologies. Some of them are built on top others on the stack and including them implies the inclusion of the latter. For example, ASP.NET implies both IIS and Microsoft Windows.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table bordered" data-grid="wide">
+    <table>
+  <thead>
+      <tr>
+          <th>Server Technology Name</th>
+          <th>Description</th>
+          <th>Implied Technologies</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>Jenkins</td>
+          <td>Jenkins is an open source automation server written in Java. Jenkins helps to automate the non-human part of the software development process, with continuous integration and facilitating technical aspects of continuous delivery. It is a server-based system that runs in servlet containers such as Apache Tomcat.</td>
+          <td></td>
+      </tr>
+      <tr>
+          <td>SharePoint</td>
+          <td>SharePoint is a web-based collaborative platform that integrates with Microsoft Office. Launched in 2001, SharePoint is primarily sold as a document management and storage system, but the product is highly configurable and usage varies substantially among organizations.</td>
+          <td></td>
+      </tr>
+      <tr>
+          <td>Oracle Application Server</td>
+          <td>Oracle Internet Application Server provides a single integrated packaged solution of for middleware infrastructure including Oracle Containers for J2EE, Oracle Web Cache, Oracle HTTP Server, Oracle Forms, Oracle Reports, Oracle Portal and Oracle Discoverer.</td>
+          <td></td>
+      </tr>
+      <tr>
+          <td>Python</td>
+          <td>Python is an interpreted, high-level, general-purpose programming language. Created by Guido van Rossum and first released in 1991, Python has a design philosophy that emphasizes code readability, notably using significant whitespace. It provides constructs that enable clear programming on both small and large scales.</td>
+          <td></td>
+      </tr>
+      <tr>
+          <td>Oracle Identity Manager</td>
+          <td>Oracle Identity Manager (OIM) enables enterprises to manage the entire user life-cycle across all enterprise resources both within and beyond a firewall. Within Oracle Identity Management it provides a mechanism for implementing the user-management aspects of a corporate policy.</td>
+          <td></td>
+      </tr>
+      <tr>
+          <td>Spring Boot</td>
+          <td>Spring Boot makes it easy to create Spring-powered, production-grade applications and services with absolute minimum fuss. It takes an opinionated view of the Spring platform so that new and existing users can quickly get to the bits they need.</td>
+          <td></td>
+      </tr>
+      <tr>
+          <td>CouchDB</td>
+          <td>Apache CouchDB is open source database software that focuses on ease of use and having a scalable architecture.</td>
+          <td></td>
+      </tr>
+      <tr>
+          <td>SQLite</td>
+          <td>SQLite is a relational database management system contained in a C programming library. In contrast to many other database management systems, SQLite is not a client-server database engine. Rather, it is embedded into the end program.</td>
+          <td></td>
+      </tr>
+      <tr>
+          <td>Handlebars</td>
+          <td>Handlebars provides the power necessary to let you build semantic templates effectively with no frustration.</td>
+          <td></td>
+      </tr>
+      <tr>
+          <td>Mustache</td>
+          <td>Mustache is a simple web template system.</td>
+          <td></td>
+      </tr>
+      <tr>
+          <td>Prototype</td>
+          <td>Prototype takes the complexity out of client-side web programming. Built to solve real-world problems, it adds useful extensions to the browser scripting environment and provides elegant APIs around the clumsy interfaces of Ajax and the Document Object Model.</td>
+          <td></td>
+      </tr>
+      <tr>
+          <td>Zend</td>
+          <td>Zend Server is a complete and certified PHP distribution stack fully maintained and supported by Zend Technologies. It ships with an updated set of advanced value-add features designed to optimize productivity, performance, scalability and reliability.</td>
+          <td></td>
+      </tr>
+      <tr>
+          <td>Redis</td>
+          <td>Redis is an open-source in-memory data structure project implementing a distributed, in-memory key-value database with optional durability. Redis supports different kinds of abstract data structures, such as strings, lists, maps, sets, sorted sets, hyperloglogs, bitmaps, streams and spatial indexes.</td>
+          <td></td>
+      </tr>
+      <tr>
+          <td>Underscore.js</td>
+          <td>Underscore.js is a JavaScript library which provides utility functions for common programming tasks. It is comparable to features provided by Prototype.js and the Ruby language, but opts for a functional programming design instead of extending object prototypes</td>
+          <td></td>
+      </tr>
+      <tr>
+          <td>Ember.js</td>
+          <td>Ember.js is an open-source JavaScript web framework, based on the Model-view-viewmodel pattern. It allows developers to create scalable single-page web applications by incorporating common idioms and best practices into the framework.</td>
+          <td></td>
+      </tr>
+      <tr>
+          <td>ZURB Foundation</td>
+          <td>Foundation is a responsive front-end framework. Foundation provides a responsive grid and HTML and CSS UI components, templates, and code snippets, including typography, forms, buttons, navigation and other interface elements, as well as optional functionality provided by JavaScript extensions. Foundation is maintained by ZURB and is an open source project.</td>
+          <td></td>
+      </tr>
+      <tr>
+          <td>ef.js</td>
+          <td>ef.js is an elegant HTML template engine &amp; basic framework.</td>
+          <td></td>
+      </tr>
+      <tr>
+          <td>Vue.js</td>
+          <td>Vue.js is an open-source JavaScript framework for building user interfaces and single-page applications.</td>
+          <td></td>
+      </tr>
+      <tr>
+          <td>UIKit</td>
+          <td>UIkit is a lightweight and modular front-end framework for developing fast and powerful web interfaces.</td>
+          <td></td>
+      </tr>
+      <tr>
+          <td>TYPO3 CMS</td>
+          <td>TYPO3 is a free and open-source web content management system written in PHP. It is released under the GNU General Public License. It can run on several web servers, such as Apache or IIS, on top of many operating systems, among them Linux, Microsoft Windows, FreeBSD, macOS and OS/2.</td>
+          <td></td>
+      </tr>
+      <tr>
+          <td>RequireJS</td>
+          <td>RequireJS is a JavaScript library and file loader which manages the dependencies between JavaScript files and in modular programming. It also helps to improve the speed and quality of the code.</td>
+          <td></td>
+      </tr>
+      <tr>
+          <td>React</td>
+          <td>React is a JavaScript library for building user interfaces. It is maintained by Facebook and a community of individual developers and companies. React can be used as a base in the development of single-page or mobile applications.</td>
+          <td></td>
+      </tr>
+      <tr>
+          <td>MooTools</td>
+          <td>MooTools is a lightweight, object-oriented JavaScript framework. It is released under the free, open-source MIT License.</td>
+          <td></td>
+      </tr>
+      <tr>
+          <td>Laravel</td>
+          <td>Laravel is a free, open-source PHP web framework, created by Taylor Otwell and intended for the development of web applications following the model-view-controller architectural pattern and based on Symfony.</td>
+          <td></td>
+      </tr>
+      <tr>
+          <td>GraphQL</td>
+          <td>GraphQL is an open-source data query and manipulation language for APIs, and a runtime for fulfilling queries with existing data. GraphQL was developed internally by Facebook in 2012 before being publicly released in 2015.</td>
+          <td></td>
+      </tr>
+      <tr>
+          <td>Google Web Toolkit</td>
+          <td>Google Web Toolkit, or GWT Web Toolkit, is an open-source set of tools that allows web developers to create and maintain complex JavaScript front-end applications in Java. Other than a few native libraries, everything is Java source that can be built on any supported platform with the included GWT Ant build files.</td>
+          <td></td>
+      </tr>
+      <tr>
+          <td>Express.js</td>
+          <td>Express.js, or simply Express, is a web application framework for Node.js, released as free and open-source software under the MIT License. It is designed for building web applications and APIs. It has been called the de facto standard server framework for Node.js.</td>
+          <td></td>
+      </tr>
+      <tr>
+          <td>CodeIgniter</td>
+          <td>CodeIgniter is an open-source software rapid development web framework, for use in building dynamic web sites with PHP.</td>
+          <td></td>
+      </tr>
+      <tr>
+          <td>Backbone.js</td>
+          <td>Backbone.js is a JavaScript library with a RESTful JSON interface and is based on the Model-view-presenter application design paradigm. Backbone is known for being lightweight, as its only hard dependency is on one JavaScript library, Underscore.js, plus jQuery for use of the full library.</td>
+          <td></td>
+      </tr>
+      <tr>
+          <td>AngularJS</td>
+          <td>AngularJS is a JavaScript-based open-source front-end web application framework mainly maintained by Google and by a community of individuals and corporations to address many of the challenges encountered in developing single-page applications.</td>
+          <td></td>
+      </tr>
+      <tr>
+          <td>JavaScript</td>
+          <td>JavaScript, often abbreviated as JS, is a high-level, interpreted programming language that conforms to the ECMAScript specification. It is a language which is also characterized as dynamic, weakly typed, prototype-based and multi-paradigm.</td>
+          <td></td>
+      </tr>
+      <tr>
+          <td>Nginx</td>
+          <td>Nginx is a web server which can also be used as a reverse proxy, load balancer, mail proxy and HTTP cache.</td>
+          <td></td>
+      </tr>
+      <tr>
+          <td>Jetty</td>
+          <td>Jetty is a Java HTTP (Web) server and Java Servlet container</td>
+          <td>Java Servlets/JSP</td>
+      </tr>
+      <tr>
+          <td>Joomla</td>
+          <td>Joomla is a free and open-source content management system (CMS) for publishing web content.</td>
+          <td>PHP</td>
+      </tr>
+      <tr>
+          <td>JavaServer Faces (JSF)</td>
+          <td>JavaServer Faces (JSF) is a Java specification for building component-based user interfaces for web applications.</td>
+          <td>Java Servlets/JSP</td>
+      </tr>
+      <tr>
+          <td>Ruby</td>
+          <td>Ruby is a dynamic, reflective, object-oriented, general-purpose programming language.</td>
+          <td></td>
+      </tr>
+      <tr>
+          <td>MongoDB</td>
+          <td>MongoDB is a free and open-source cross-platform document-oriented database program.</td>
+          <td></td>
+      </tr>
+      <tr>
+          <td>Django</td>
+          <td>Django is a free and open-source web framework, written in Python, which follows the model-view-template (MVT) architectural pattern.</td>
+          <td></td>
+      </tr>
+      <tr>
+          <td>Node.js</td>
+          <td>Node.js is an open-source, cross-platform JavaScript runtime environment for developing a diverse variety of tools and applications.</td>
+          <td></td>
+      </tr>
+      <tr>
+          <td>Citrix</td>
+          <td>Citrix Systems, Inc. is an American multinational software company that provides server, application and desktop virtualization, networking, software as a service (SaaS), and cloud computing technologies.</td>
+          <td></td>
+      </tr>
+      <tr>
+          <td>JBoss</td>
+          <td>The JBoss Enterprise Application Platform (or JBoss EAP) is a subscription-based/open-source Java EE-based application server runtime platform used for building, deploying, and hosting highly-transactional Java applications and services.</td>
+          <td>Java Servlets/JSP</td>
+      </tr>
+      <tr>
+          <td>Elasticsearch</td>
+          <td>Elasticsearch is a search engine based on Lucene.</td>
+          <td></td>
+      </tr>
+      <tr>
+          <td>Apache Struts</td>
+          <td>Apache Struts is an open-source web application framework for developing Java EE web applications.</td>
+          <td>Java Servlets/JSP</td>
+      </tr>
+      <tr>
+          <td>XML</td>
+          <td>Extensible Markup Language (XML) is a markup language that defines a set of rules for encoding documents in a format that is both human-readable and machine-readable.</td>
+          <td></td>
+      </tr>
+      <tr>
+          <td>PostgreSQL</td>
+          <td>PostgreSQL, often simply Postgres, is an object-relational database (ORDBMS) - i.e. a RDBMS, with additional (optional use) “object” features - with an emphasis on extensibility and standards-compliance.</td>
+          <td></td>
+      </tr>
+      <tr>
+          <td>IBM DB2</td>
+          <td>IBM DB2 contains database server products developed by IBM.</td>
+          <td></td>
+      </tr>
+      <tr>
+          <td>Sybase/ASE</td>
+          <td>SAP ASE (Adaptive Server Enterprise), originally known as Sybase SQL Server, and also commonly known as Sybase DB or ASE, is a relational model database server product for businesses developed by Sybase Corporation which became part of SAP AG.</td>
+          <td></td>
+      </tr>
+      <tr>
+          <td>CGI</td>
+          <td>Common Gateway Interface (CGI) offers a standard protocol for web servers to interface with executable programs running on a server that generate web pages dynamically.</td>
+          <td></td>
+      </tr>
+      <tr>
+          <td>Proxy Servers</td>
+          <td>A proxy server is a server (a computer system or an application) that acts as an intermediary for requests from clients seeking resources from other servers.</td>
+          <td></td>
+      </tr>
+      <tr>
+          <td>SSI (Server Side Includes)</td>
+          <td>Server Side Includes (SSI) is a simple interpreted server-side scripting language used almost exclusively for the Web.</td>
+          <td></td>
+      </tr>
+      <tr>
+          <td>Cisco</td>
+          <td>Cisco Systems, Inc. is an American multinational corporation technology company headquartered in San Jose, California, that designs, manufactures and sells networking equipment worldwide.</td>
+          <td></td>
+      </tr>
+      <tr>
+          <td>Novell</td>
+          <td>Novell Directory Services (NDS) is a popular software product for managing access to computer resources and keeping track of the users of a network, such as a company’s intranet, from a single point of administration.</td>
+          <td></td>
+      </tr>
+      <tr>
+          <td>Macromedia JRun</td>
+          <td>JRun is a J2EE application server, originally developed in 1997 as a Java Servlet engine by Live Software and subsequently purchased by Allaire, who brought out the first J2EE compliant version.</td>
+          <td></td>
+      </tr>
+      <tr>
+          <td>BEA Systems WebLogic Server</td>
+          <td>Oracle WebLogic Server is a Java EE application server currently developed by Oracle Corporation.</td>
+          <td>Java Servlets/JSP</td>
+      </tr>
+      <tr>
+          <td>Lotus Domino</td>
+          <td>IBM Notes and IBM Domino are the client and server, respectively, of a collaborative client-server software platform sold by IBM.</td>
+          <td></td>
+      </tr>
+      <tr>
+          <td>MySQL</td>
+          <td>MySQL is an open-source relational database management system (RDBMS).</td>
+          <td></td>
+      </tr>
+      <tr>
+          <td>Oracle</td>
+          <td>Oracle Database (commonly referred to as Oracle RDBMS or simply as Oracle) is an object-relational database management system produced and marketed by Oracle Corporation.</td>
+          <td></td>
+      </tr>
+      <tr>
+          <td>Microsoft SQL Server</td>
+          <td>Microsoft SQL Server is a relational database management system developed by Microsoft.</td>
+          <td></td>
+      </tr>
+      <tr>
+          <td>PHP</td>
+          <td>PHP is a server-side scripting language designed primarily for web development but is also used as a general-purpose programming language.</td>
+          <td></td>
+      </tr>
+      <tr>
+          <td>Outlook Web Access</td>
+          <td>Outlook on the web (previously called Exchange Web Connect, Outlook Web Access, and Outlook Web App in Office 365 and Exchange Server 2013) is a personal information manager web app from Microsoft.</td>
+          <td>ASP.NET, IIS, Microsoft Windows</td>
+      </tr>
+      <tr>
+          <td>Apache/NCSA HTTP Server</td>
+          <td>The Apache HTTP Server, colloquially called Apache, is the world’s most used web server software.</td>
+          <td></td>
+      </tr>
+      <tr>
+          <td>Apache Tomcat</td>
+          <td>Apache Tomcat, often referred to as Tomcat, is an open-source Java Servlet Container developed by the Apache Software Foundation (ASF).</td>
+          <td>Java Servlets/JSP</td>
+      </tr>
+      <tr>
+          <td>WordPress</td>
+          <td>WordPress is a free and open-source content management system (CMS) based on PHP and MySQL.</td>
+          <td>XML, PHP</td>
+      </tr>
+      <tr>
+          <td>Macromedia ColdFusion</td>
+          <td>Adobe ColdFusion is a commercial rapid web application development platform created by JJ Allaire in 1995.</td>
+          <td></td>
+      </tr>
+      <tr>
+          <td>Unix/Linux</td>
+          <td>Unix is a family of multitasking, multiuser computer operating systems that derive from the original AT&amp;T Unix, developed in the 1970s at the Bell Labs research center by Ken Thompson, Dennis Ritchie, and others.</td>
+          <td></td>
+      </tr>
+      <tr>
+          <td>Microsoft Windows</td>
+          <td>Microsoft Windows (or simply Windows) is a metafamily of graphical operating systems developed, marketed, and sold by Microsoft.</td>
+          <td></td>
+      </tr>
+      <tr>
+          <td>ASP.NET</td>
+          <td>ASP.NET is an open-source server-side web application framework designed for web development to produce dynamic web pages.</td>
+          <td>IIS, Microsoft Windows</td>
+      </tr>
+      <tr>
+          <td>Front Page Server Extensions (FPSE)</td>
+          <td>FrontPage Server Extensions are a software technology that allows Microsoft FrontPage clients to communicate with web servers, and provide additional functionality intended for websites.</td>
+          <td></td>
+      </tr>
+      <tr>
+          <td>IIS</td>
+          <td>Internet Information Services (IIS, formerly Internet Information Server) is an extensible web server created by Microsoft for use with Windows NT family.</td>
+          <td>Microsoft Windows</td>
+      </tr>
+      <tr>
+          <td>WebDAV</td>
+          <td>Web Distributed Authoring and Versioning (WebDAV) is an extension of the Hypertext Transfer Protocol (HTTP) that allows clients to perform remote Web content authoring operations.</td>
+          <td></td>
+      </tr>
+      <tr>
+          <td>ASP</td>
+          <td>Active Server Pages (ASP), later known as Classic ASP or ASP Classic, is Microsoft’s first server-side script engine for dynamically generated web pages.</td>
+          <td>IIS, Microsoft Windows</td>
+      </tr>
+      <tr>
+          <td>Java Servlets/JSP</td>
+          <td>A Java servlet is a Java program that extends the capabilities of a server.</td>
+          <td></td>
+      </tr>
+      <tr>
+          <td>jQuery</td>
+          <td>jQuery is a cross-platform JavaScript library designed to simplify the client-side scripting of HTML.</td>
+          <td></td>
+      </tr>
+  </tbody>
+</table>
+
+</div>
+
+
+<h2 
+id="violations">
+<div>
+<a class="headerlink" href="#violations" title="Violations">
+    Violations
+</a>
+</div>
+</h2><p>A violation rating is a numerical rating that algorithms give to requests based on the presence of violation. Each violation type and severity contributes to the calculation of the final rating. The final rating then defines the action taken for the specific request. As per the default policy, any violation rating of 1, 2, and 3 will not cause the request to be blocked and only a log will be generated with <strong>alerted</strong> status. If the violation rating is 4 or 5, the request is blocked, a blocking page is displayed and a log generated for the transaction with <strong>blocked</strong> status. Violation ratings are displayed in the logs by default.</p>
+<h3 
+id="declarative-policy-supported-violations">
+<div>
+<a class="headerlink" href="#declarative-policy-supported-violations" title="Declarative policy supported violations">
+    Declarative policy supported violations
+</a>
+</div>
+</h3><p>The following is a partial list of violations that are supported and can be enabled by turning on the alarm and/or block flags.</p>
+<table id="table_a2y_kbh_cmb"><thead><tr><th>
+<p>Violation Name</p>
+</th><th>
+<p>Title</p>
+</th><th>
+<p>Description</p>
+</th><th>
+<p>Comment</p>
+</th></tr></thead><tbody><tr><td>
+<p>VIOL_ASM_COOKIE_MODIFIED</p>
+</td><td>
+<p>Modified ASM cookie</p>
+</td><td>
+<p>The system checks that the request contains an ASM cookie that has not been modified or tampered with. Blocks modified requests.</p>
+</td><td>
+</td></tr><tr><td>
+<p>VIOL_ATTACK_SIGNATURE</p>
+</td><td>
+<p>Attack signature detected</p>
+</td><td>
+<p>The system examines the HTTP message for known attacks by matching it against known attack patterns.</p>
+</td><td>
+<p>Determined per signature set.</p>
+</td></tr><tr><td>
+<p>VIOL_BLACKLISTED_IP</p>
+</td><td>
+<p>IP is blacklisted</p>
+</td><td>
+<p>The violation is issued when a request comes from an IP address that falls in the range of an IP address exception marked for “always blocking”, that is, the black list of IPs.</p>
+</td><td>
+<p>Would trigger Violation Rating of 5.</p>
+</td></tr><tr><td>
+<p>VIOL_COOKIE_EXPIRED</p>
+</td><td>
+<p>Expired timestamp</p>
+</td><td>
+<p>The system checks that the timestamp in the HTTP cookie is not old. An old timestamp indicates that a client session has expired. Blocks expired requests. The timestamp is extracted and validated against the current time. If the timestamp is expired and it is not an entry point, the system issues the Expired Timestamp violation.</p>
+</td><td>
+</td></tr><tr><td>
+<p>VIOL_COOKIE_LENGTH</p>
+</td><td>
+<p>Illegal cookie length</p>
+</td><td>
+<p>The system checks that the request does not include a cookie header that exceeds the acceptable length specified in the security policy.</p>
+</td><td>
+<p>Determined by policy setting which is disabled in default template.</p>
+</td></tr><tr><td>
+<p>VIOL_COOKIE_MALFORMED</p>
+</td><td>
+<p>Cookie not RFC-compliant</p>
+</td><td>
+<p>This violation occurs when HTTP cookies contain at least one of the following components:</p>
+<ul>
+<li>Quotation marks in the cookie name.</li>
+<li>A space in the cookie name.</li>
+<li>An equal sign (=) in the cookie name. Note: A space between the cookie name and the equal sign (=), and between the equal sign (=) and cookie value is allowed.</li>
+<li>An equal sign (=) before the cookie name.</li>
+<li>A carriage return (hexadecimal value of 0xd) in the cookie name.</li>
+</ul>
+</td><td>
+</td></tr><tr><td>
+<p>VIOL_COOKIE_MODIFIED</p>
+</td><td>
+<p>Modified domain cookie(s)</p>
+</td><td>
+<p>The system checks that the web application cookies within the request have not been tampered, and the system checks that the request includes a web application cookie defined in the security policy.</p>
+</td><td>
+<p>Determined by cookie type: applied to “enforced” cookies.</p>
+</td></tr><tr><td>
+<p>VIOL_DATA_GUARD</p>
+</td><td>
+<p>Data Guard: Information leakage detected</p>
+</td><td>
+<p>The system examines responses and searches for sensitive information.</p>
+</td><td>
+<p>Controlled by the DG enable flag which is disabled in default template.</p>
+</td></tr><tr><td>
+<p>VIOL_ENCODING</p>
+</td><td>
+<p>Failed to convert character</p>
+</td><td>
+<p>The system detects that one of the characters does not comply with the configured language encoding of the web application’s security policy.</p>
+</td><td>
+</td></tr><tr><td>
+<p>VIOL_EVASION</p>
+</td><td>
+<p>Evasion technique detected</p>
+</td><td>
+<p>This category contains a list of evasion techniques that attackers use to bypass detection.</p>
+</td><td>
+</td></tr><tr><td>
+<p>VIOL_FILETYPE</p>
+</td><td>
+<p>Illegal file type</p>
+</td><td>
+<p>The system checks that the requested file type is configured as a valid file type, or not configured as an invalid file type, within the security policy.</p>
+</td><td>
+<p>Only for disallowed file types.</p>
+</td></tr><tr><td>
+<p>VIOL_HEADER_LENGTH</p>
+</td><td>
+<p>Illegal header length</p>
+</td><td>
+<p>The system checks that the request includes a total HTTP header length that does not exceed the length specified in the security policy.</p>
+</td><td>
+<p>The actual size in default policy is 4 KB</p>
+</td></tr><tr><td>
+<p>VIOL_HEADER_METACHAR</p>
+</td><td>
+<p>Illegal meta character in header</p>
+</td><td>
+<p>The system checks that the values of all headers within the request only contain meta characters defined as allowed in the security policy.</p>
+</td><td>
+</td></tr><tr><td>
+<p>VIOL_HTTP_PROTOCOL</p>
+</td><td>
+<p>HTTP protocol compliance failed</p>
+</td><td>
+<p>This category contains a list of validation checks that the system performs on HTTP requests to ensure that the requests are formatted properly.</p>
+</td><td>
+</td></tr><tr><td>
+<p>VIOL_HTTP_RESPONSE_STATUS</p>
+</td><td>
+<p>Illegal HTTP response status</p>
+</td><td>
+<p>The server response contains an HTTP status code that is not defined as valid in the security policy.</p>
+</td><td>
+</td></tr><tr><td>
+<p>VIOL_JSON_FORMAT</p>
+</td><td>
+<p>JSON data does not comply with format settings</p>
+</td><td>
+<p>The system checks that the request contains JSON content and complies with the various request limits within the defense configuration in the security policy’s JSON profile. Enforces valid JSON requests and protects the server from JSON parser attacks. This violation is generated when a problem is detected in a JSON request, generally checking the message according to boundaries such as the message’s size and meta characters in parameter value.</p>
+</td><td>
+<p>Controlled from the default JSON profile.</p>
+</td></tr><tr><td>
+<p>VIOL_JSON_MALFORMED</p>
+</td><td>
+<p>Malformed JSON data</p>
+</td><td>
+<p>The system checks that the request contains JSON content that is well-formed. Enforces parsable JSON requests.</p>
+</td><td>
+</td></tr><tr><td>
+<p>VIOL_METHOD</p>
+</td><td>
+<p>Illegal method</p>
+</td><td>
+<p>The system checks that the request references an HTTP request method that is found in the security policy. Enforces desired HTTP methods; GET and POST are always allowed.</p>
+</td><td>
+<p>These HTTP methods are supported:</p>
+<ul>
+<li>GET</li>
+<li>HEAD</li>
+<li>POST</li>
+<li>PUT</li>
+<li>PATCH</li>
+<li>DELETE</li>
+<li>OPTIONS</li>
+</ul>
+</td></tr><tr><td>
+<p>VIOL_POST_DATA_LENGTH</p>
+</td><td>
+<p>Illegal POST data length</p>
+</td><td>
+<p>The system checks that the request contains POST data whose length does not exceed the acceptable length specified in the security policy.</p>
+</td><td>
+<p>In * file type entity. This check is disabled by default.</p>
+</td></tr><tr><td>
+<p>VIOL_QUERY_STRING_LENGTH</p>
+</td><td>
+<p>Illegal query string length</p>
+</td><td>
+<p>The system checks that the request contains a query string whose length does not exceed the acceptable length specified in the security policy.</p>
+</td><td>
+<p>In * file type entity. Actual size is 2 KB.</p>
+</td></tr><tr><td>
+<p>VIOL_REQUEST_LENGTH</p>
+</td><td>
+<p>Illegal request length</p>
+</td><td>
+<p>The system checks that the request length does not exceed the acceptable length specified in the security policy per the requested file type.</p>
+</td><td>
+<p>In * file type entity. This check is disabled by default.</p>
+</td></tr><tr><td>
+<p>VIOL_REQUEST_MAX_LENGTH</p>
+</td><td>
+<p>Request length exceeds defined buffer size</p>
+</td><td>
+<p>The system checks that the request length is not larger than the maximum memory buffer size of the ASM. Note that this is a BIG-IP unit parameter that protects the ASM from consuming too much memory across all security policies which are active on the device.</p>
+</td><td>
+<p>Default is 10MB</p>
+</td></tr><tr><td>
+<p>VIOL_URL_LENGTH</p>
+</td><td>
+<p>Illegal URL length</p>
+</td><td>
+<p>The system checks that the request is for a URL whose length does not exceed the acceptable length specified in the security policy.</p>
+</td><td>
+<p>In * file type entity. Actual size is 2 KB.</p>
+</td></tr><tr><td>
+<p>VIOL_URL_METACHAR</p>
+</td><td>
+<p>Illegal meta character in URL</p>
+</td><td>
+<p>The system checks that the incoming request includes a URL that contains only meta characters defined as allowed in the security policy. Enforces a desired set of acceptable characters.</p>
+</td><td>
+</td></tr><tr><td>
+<p>VIOL_XML_FORMAT</p>
+</td><td>
+<p>XML data does not comply with format settings</p>
+</td><td>
+<p>The system checks that the request contains XML data that complies with the various document limits within the defense configuration in the security policy’s XML profile. Enforces proper XML requests and the data failed format/defense settings such as the maximum document length. This violation is generated when a problem in an XML document is detected (for example, an XML bomb), generally checking the message according to boundaries such as the message’s size, maximum depth, and maximum number of children.</p>
+</td><td>
+<p>Controlled by the default XML profile</p>
+</td></tr><tr><td>
+<p>VIOL_XML_MALFORMED</p>
+</td><td>
+<p>Malformed XML data</p>
+</td><td>
+<p>The system checks that the request contains XML data that is well-formed, according to W3C standards. Enforces proper XML requests.</p>
+</td><td>
+</td></tr><tr><td>
+<p>VIOL_RATING_THREAT</p>
+</td><td>
+<p>Request is likely a threat</p>
+</td><td>
+<p>The combination of violations in this request determined that the request is likely to be a threat.</p>
+</td><td>
+<p>For VR = 4 or 5</p>
+</td></tr><tr><td>
+<p>VIOL_RATING_NEED_EXAMINATION</p>
+</td><td>
+<p>Request needs further examination</p>
+</td><td>
+<p>The combination of violations could not determine whether the request is a threat or violations are false positives thus requiring more examination.</p>
+</td><td>
+<p>For VR = 3</p>
+</td></tr><tr><td>
+<p>VIOL_PARAMETER_MULTIPART_NULL_VALUE</p>
+</td><td>
+<p>Null in multi-part parameter value</p>
+</td><td>
+<p>The system checks that the multi-part request has a parameter value that does not contain the NULL character (0x00). If a multipart parameter with binary content type contains NULL in its value, the enforcer issues this violation. The exceptions to this are:</p>
+<ul>
+<li>If that parameter is configured in the policy as “Ignore value”.</li>
+<li>If that parameter is configured in the security policy as “user-input file upload”.</li>
+<li>If the parameter has a content-type that contains the string ‘XML’ and the parameter value contains a valid UTF16 encoded XML document (the encoding is valid). In this case NULL is allowed as it is part of the UTF16 encoding.</li>
+</ul>
+</td><td>
+</td></tr><tr><td>
+<p>VIOL_PARAMETER_NAME_METACHAR</p>
+</td><td>
+<p>Illegal meta character in parameter name</p>
+</td><td>
+<p>The system checks that all parameter names within the incoming request only contain meta characters defined as allowed in the security policy.</p>
+</td><td>
+</td></tr><tr><td>
+<p>VIOL_PARAMETER_VALUE_METACHAR</p>
+</td><td>
+<p>Illegal meta character in value</p>
+</td><td>
+<p>The system checks that all parameter values, XML element/attribute values, or JSON values within the request only contain meta characters defined as allowed in the security policy. Enforces proper input values.</p>
+</td><td>
+</td></tr></tbody>
+</table>
+<h3 
+id="declarative-policy-http-sub-violations">
+<div>
+<a class="headerlink" href="#declarative-policy-http-sub-violations" title="Declarative policy HTTP sub-violations">
+    Declarative policy HTTP sub-violations
+</a>
+</div>
+</h3><p>The following table specifies the HTTP Compliance sub-violation settings.</p>
+<table id="table_f2y_kbh_cmb"><thead><tr><th>
+<p>Sub-Violation</p>
+</th><th>
+<p>Description</p>
+</th><th>
+<p>Comment</p>
+</th></tr></thead><tbody><tr><td>
+<p>Unparsable request content</p>
+</td><td>
+<p>This violation is triggered when the system’s parser cannot parse the message.</p>
+</td><td>
+</td></tr><tr><td>
+<p>Several Content-Length headers</p>
+</td><td>
+<p>More than one content-length header is a non RFC violation. Indicates an HTTP response splitting attack.</p>
+</td><td>
+</td></tr><tr><td>
+<p>POST request with Content-Length: 0</p>
+</td><td>
+</td><td>
+</td></tr><tr><td>
+<p>Null in request</p>
+</td><td>
+<p>The system issues a violation for requests with a NULL character anywhere in the request (except for a NULL in the binary part of a multipart request).</p>
+</td><td>
+</td></tr><tr><td>
+<p>Null in body</p>
+</td><td>
+</td><td>
+</td></tr><tr><td>
+<p>No Host header in HTTP/1.1 request</p>
+</td><td>
+<p>Examines requests using HTTP/1.1 to see whether they contain a “Host” header.</p>
+</td><td>
+</td></tr><tr><td>
+<p>Multiple host headers</p>
+</td><td>
+<p>Examines requests to ensure that they contain only a single “Host” header.</p>
+</td><td>
+</td></tr><tr><td>
+<p>Host header contains IP address</p>
+</td><td>
+<p>The system verifies that the request’s host header value is not an IP address to prevent non-standard requests.</p>
+</td><td>
+</td></tr><tr><td>
+<p>High ASCII characters in headers</p>
+</td><td>
+<p>Checks for high ASCII characters in headers (greater than 127).</p>
+</td><td>
+</td></tr><tr><td>
+<p>Header name with no header value</p>
+</td><td>
+<p>The system checks for a header name without a header value.</p>
+</td><td>
+</td></tr><tr><td>
+<p>CRLF characters before request start</p>
+</td><td>
+<p>Examines whether there is a CRLF character before the request method. If there is, the system issues a violation.</p>
+</td><td>
+</td></tr><tr><td>
+<p>Content length should be a positive number</p>
+</td><td>
+<p>The Content-Length header value should be greater than zero; only a numeric positive number value is accepted.</p>
+</td><td>
+</td></tr><tr><td>
+<p>Chunked request with Content-Length header</p>
+</td><td>
+<p>The system checks for a Content-Length header within chunked requests.</p>
+</td><td>
+</td></tr><tr><td>
+<p>Check maximum number of parameters</p>
+</td><td>
+<p>The system compares the number of parameters in the request to the maximum configured number of parameters.</p>
+</td><td>
+</td></tr><tr><td>
+<p>Check maximum number of headers</p>
+</td><td>
+<p>The system compares the request headers to the maximal configured number of headers.</p>
+</td><td>
+</td></tr><tr><td>
+<p>Body in GET or HEAD requests</p>
+</td><td>
+<p>Examines GET and HEAD requests which have a body.</p>
+</td><td>
+</td></tr><tr><td>
+<p>Bad multipart/form-data request parsing</p>
+</td><td>
+<p>When the content type of a request header contains the substring “Multipart/form-data”, the system checks whether each multipart request chunk contains the strings “Content-Disposition” and “Name”. If they do not, the system issues a violation.</p>
+</td><td>
+</td></tr><tr><td>
+<p>Bad multipart parameters parsing</p>
+</td><td>
+<p>The system checks the following:</p>
+<ol>
+<li>A boundary follows immediately after request headers.</li>
+<li>The parameter value matches the format: ‘name=”param_key”;rn.</li>
+<li>A chunked body contains at least one CRLF.</li>
+<li>A chunked body ends with CRLF.</li>
+<li>Final boundary was found on multipart request.</li>
+<li>There is no payload after final boundary.</li>
+</ol>
+<p>If one of these is false, the system issues a violation.</p>
+</td><td>
+</td></tr><tr><td>
+<p>Bad HTTP version</p>
+</td><td>
+<p>Enforces legal HTTP version number (only 0.9 or higher allowed).</p>
+</td><td>
+</td></tr><tr><td>
+<p>Bad host header value</p>
+</td><td>
+<p>BIG-IP</p>
+</td><td>
+</td></tr></tbody>
+</table>
+<h3 
+id="declarative-policy-evasion-sub-violations">
+<div>
+<a class="headerlink" href="#declarative-policy-evasion-sub-violations" title="Declarative policy evasion sub-violations">
+    Declarative policy evasion sub-violations
+</a>
+</div>
+</h3><p>The following table specifies the Evasion Techniques sub-violation settings</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table bordered" data-grid="wide">
+    <table>
+  <thead>
+      <tr>
+          <th>Sub-Violation</th>
+          <th>Description</th>
+          <th>Comment</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>%u decoding</td>
+          <td>Performs Microsoft %u unicode decoding (%UXXXX where X is a hexadecimal digit). For example, the system turns a%u002fb to a/b. The system performs this action on URI and parameter input to evaluate if the request contains an attack.</td>
+          <td></td>
+      </tr>
+      <tr>
+          <td>Apache whitespace</td>
+          <td>The system detects the following characters in the URI: 9 (0x09), 11 (0x0B), 12 (0x0C), and 13 (0x0D).</td>
+          <td></td>
+      </tr>
+      <tr>
+          <td>Bad unescape</td>
+          <td>The system detects illegal HEX encoding. Reports unescaping errors (such as %RR).</td>
+          <td></td>
+      </tr>
+      <tr>
+          <td>Bare byte decoding</td>
+          <td>The system detects higher ASCII bytes (greater than 127).</td>
+          <td></td>
+      </tr>
+      <tr>
+          <td>Directory traversals</td>
+          <td>Ensures that directory traversal commands like ../ are not part of the URL. While requests generated by a browser should not contain directory traversal instructions, sometimes requests generated by JavaScript have them.</td>
+          <td></td>
+      </tr>
+      <tr>
+          <td>IIS backslashes</td>
+          <td>Normalizes backslashes () to slashes (/) for further processing.</td>
+          <td></td>
+      </tr>
+      <tr>
+          <td>IIS Unicode codepoints</td>
+          <td>Handles the mapping of IIS specific non-ASCII codepoints. Indicates that, when a character is greater than ‘0x00FF’, the system decodes %u according to an ANSI Latin 1 (Windows 1252) code page mapping. For example, the system turns a%u2044b to a/b. The system performs this action on URI and parameter input.</td>
+          <td></td>
+      </tr>
+      <tr>
+          <td>Multiple decoding</td>
+          <td>The system decodes URI and parameter values multiple times according to the number specified before the request is considered an evasion.</td>
+          <td></td>
+      </tr>
+  </tbody>
+</table>
+
+</div>
+
+
+<h2 
+id="list-of-endpoints">
+<div>
+<a class="headerlink" href="#list-of-endpoints" title="List of endpoints">
+    List of endpoints
+</a>
+</div>
+</h2><p>The following is list of endpoints that can be used for external object referencing.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table bordered" data-grid="wide">
+    <table>
+  <thead>
+      <tr>
+          <th>Endpoints</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>antivirus</td>
+      </tr>
+      <tr>
+          <td>behavioral-enforcement</td>
+      </tr>
+      <tr>
+          <td>brute-force-attack-preventions</td>
+      </tr>
+      <tr>
+          <td>character-sets</td>
+      </tr>
+      <tr>
+          <td>cookie-settings</td>
+      </tr>
+      <tr>
+          <td>cookies</td>
+      </tr>
+      <tr>
+          <td>csrf-protection</td>
+      </tr>
+      <tr>
+          <td>csrf-urls</td>
+      </tr>
+      <tr>
+          <td>data-guard</td>
+      </tr>
+      <tr>
+          <td>database-protection</td>
+      </tr>
+      <tr>
+          <td>deception-response-pages</td>
+      </tr>
+      <tr>
+          <td>disabled-action-items</td>
+      </tr>
+      <tr>
+          <td>disallowed-geolocations</td>
+      </tr>
+      <tr>
+          <td>filetypes</td>
+      </tr>
+      <tr>
+          <td>general</td>
+      </tr>
+      <tr>
+          <td>gwt-profiles</td>
+      </tr>
+      <tr>
+          <td>header-settings</td>
+      </tr>
+      <tr>
+          <td>headers</td>
+      </tr>
+      <tr>
+          <td>host-names</td>
+      </tr>
+      <tr>
+          <td>ip-intelligence</td>
+      </tr>
+      <tr>
+          <td>json-profiles</td>
+      </tr>
+      <tr>
+          <td>json-validation-files</td>
+      </tr>
+      <tr>
+          <td>login-enforcement</td>
+      </tr>
+      <tr>
+          <td>login-pages</td>
+      </tr>
+      <tr>
+          <td>methods</td>
+      </tr>
+      <tr>
+          <td>microservices</td>
+      </tr>
+      <tr>
+          <td>navigation-parameters</td>
+      </tr>
+      <tr>
+          <td>open-api-files</td>
+      </tr>
+      <tr>
+          <td>parameters</td>
+      </tr>
+      <tr>
+          <td>plain-text-profiles</td>
+      </tr>
+      <tr>
+          <td>policy-builder</td>
+      </tr>
+      <tr>
+          <td>policy-builder-central-configuration</td>
+      </tr>
+      <tr>
+          <td>policy-builder-cookie</td>
+      </tr>
+      <tr>
+          <td>policy-builder-filetype</td>
+      </tr>
+      <tr>
+          <td>policy-builder-header</td>
+      </tr>
+      <tr>
+          <td>policy-builder-parameter</td>
+      </tr>
+      <tr>
+          <td>policy-builder-redirection-protection</td>
+      </tr>
+      <tr>
+          <td>policy-builder-server-technologies</td>
+      </tr>
+      <tr>
+          <td>policy-builder-sessions-and-logins</td>
+      </tr>
+      <tr>
+          <td>policy-builder-url</td>
+      </tr>
+      <tr>
+          <td>redirection-protection</td>
+      </tr>
+      <tr>
+          <td>redirection-protection-domains</td>
+      </tr>
+      <tr>
+          <td>response-pages</td>
+      </tr>
+      <tr>
+          <td>sensitive-parameters</td>
+      </tr>
+      <tr>
+          <td>server-technologies</td>
+      </tr>
+      <tr>
+          <td>session-tracking</td>
+      </tr>
+      <tr>
+          <td>session-tracking-statuses</td>
+      </tr>
+      <tr>
+          <td>signature-requirements</td>
+      </tr>
+      <tr>
+          <td>signature-sets</td>
+      </tr>
+      <tr>
+          <td>signature-settings</td>
+      </tr>
+      <tr>
+          <td>signatures</td>
+      </tr>
+      <tr>
+          <td>threat-campaign-settings</td>
+      </tr>
+      <tr>
+          <td>threat-campaigns</td>
+      </tr>
+      <tr>
+          <td>urls</td>
+      </tr>
+      <tr>
+          <td>webhooks</td>
+      </tr>
+      <tr>
+          <td>websocket-urls</td>
+      </tr>
+      <tr>
+          <td>whitelist-ips</td>
+      </tr>
+      <tr>
+          <td>xml-profiles</td>
+      </tr>
+      <tr>
+          <td>xml-validation-files</td>
+      </tr>
+  </tbody>
+</table>
+
+</div>
+
+
+
+
+            
+            
+
+            
+
+            
+            <div class="last-modified">
+                
+
+
+            </div>
+            
+
+            
+            
+            
+        </article>
+    </div>
+</main>
+
+
+
+
+
+
+
+
+
+
+
+
+        <footer class="footer" data-testid="footer" id="footer">
+          
+            
+<div class="footer--wrapper">
+    <div>
+        <div class="myf5-contact-support">
+            <div class="quick-link">
+                <a href="https://www.f5.com/company/contact/regional-offices#product-support" target="_blank" class=""
+                    rel="noreferrer">
+                    <img src="https://cdn.f5.com/websites/support/resources/images/contact-support.svg"
+                        alt="Contact Support">
+                    <span class="quick-link-title">Contact Support</span>
+                </a>
+            </div>
+        </div>
+    </div>
+    <div class="u02-footer">
+        <div class="u02-footer">
+            <div>
+                <div class="container">
+                    <div class="clear">
+                        <div class="contact-block">
+                            <h4>Have a Question?</h4>
+                            <a href="https://www.f5.com/company/contact" target="_blank" class="support-link">
+                                Support and Sales <span class="support-arrow">&gt;</span>
+                            </a>
+                        </div>
+                        <div class="social-block">
+                            <div class="shift-right">
+                                <h4>Follow Us</h4>
+                                <div class="footer-icons">
+                                    <a href="https://twitter.com/f5networks" target="_blank" title="twitter"
+                                        class="twitter" rel="noreferrer">
+                                        <img class="social-icons" src="/images/icons/twitter.svg"
+                                            alt="twitter" border="0">
+                                    </a>
+
+                                    <a href="https://www.linkedin.com/companies/f5-networks" target="_blank"
+                                        title="linkedin" class="linkedin" rel="noreferrer">
+                                        <img class="social-icons" src="/images/icons/linkedin.svg"
+                                            alt="linkedin" border="0">
+                                    </a>
+
+                                    <a href="https://www.facebook.com/f5networksinc" target="_blank" title="facebook"
+                                        class="facebook" rel="noreferrer">
+                                        <img class="social-icons" src="/images/icons/facebook.svg"
+                                            alt="facebook" border="0">
+                                    </a>
+
+                                    <a href="https://www.youtube.com/f5networksinc" target="_blank" title="youtube"
+                                        class="youtube" rel="noreferrer">
+                                        <img class="social-icons" src="/images/icons/youtube.svg"
+                                            alt="youtube" border="0">
+                                    </a>
+
+                                    <a href="https://devcentral.f5.com/" target="_blank" title="dc-icon" class="dc-icon"
+                                        rel="noreferrer">
+                                        <img class="social-icons" src="/images/icons/dc-icon.svg"
+                                            alt="dc-icon" border="0">
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <hr>
+                    <div class="footer-links">
+
+                        <div class="footer-col">
+                            <h4>About F5</h4>
+                            <ul>
+                                <li>
+                                    <a href="https://f5.com/about-us" target="_blank" class="" rel="noreferrer">
+                                        Corporate Information
+                                    </a>
+                                </li>
+
+                                <li>
+                                    <a href="https://f5.com/about-us/news" target="_blank" class="" rel="noreferrer">
+                                        Newsroom
+                                    </a>
+                                </li>
+
+                                <li>
+                                    <a href="https://f5.com/about-us/investor-relations" target="_blank" class=""
+                                        rel="noreferrer">
+                                        Investor Relations
+                                    </a>
+                                </li>
+
+                                <li>
+                                    <a href="https://f5.com/careers" target="_blank" class="" rel="noreferrer">
+                                        Careers
+                                    </a>
+                                </li>
+
+                                <li>
+                                    <a href="https://support.f5.com/csp/about" target="_blank" class=""
+                                        rel="noreferrer">
+                                        About AskF5
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div class="footer-col">
+                            <h4>Education</h4>
+                            <ul>
+                                <li>
+                                    <a href="https://f5.com/education/training" target="_blank" class=""
+                                        rel="noreferrer">
+                                        Training
+                                    </a>
+                                </li>
+
+                                <li>
+                                    <a href="https://f5.com/education/certification" target="_blank" class=""
+                                        rel="noreferrer">
+                                        Certification
+                                    </a>
+                                </li>
+
+                                <li>
+                                    <a href="https://university.f5.com/" target="_blank" class="" rel="noreferrer">
+                                        F5 University
+                                    </a>
+                                </li>
+
+                                <li>
+                                    <a href="https://f5.com/education/training/free-courses" target="_blank" class=""
+                                        rel="noreferrer">
+                                        Free Online Training
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div class="footer-col">
+                            <h4>F5 Sites</h4>
+                            <ul>
+                                <li>
+                                    <a href="https://f5.com/" target="_blank" class="" rel="noreferrer">
+                                        F5.com
+                                    </a>
+                                </li>
+
+                                <li>
+                                    <a href="https://devcentral.f5.com/" target="_blank" class="" rel="noreferrer">
+                                        DevCentral
+                                    </a>
+                                </li>
+
+                                <li>
+                                    <a href="https://support.f5.com/csp/home" target="_blank" class="" rel="noreferrer">
+                                        Support Portal
+                                    </a>
+                                </li>
+
+                                <li>
+                                    <a href="https://partners.f5.com/" target="_blank" class="" rel="noreferrer">
+                                        Partner Central
+                                    </a>
+                                </li>
+
+                                <li>
+                                    <a href="https://www.f5.com/labs" target="_blank" class="">
+                                        F5 Labs
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div class="footer-col">
+                            <h4>Support Tasks</h4>
+                            <ul>
+                                <li>
+                                    <a href="https://f5.com/support/support-policies" target="_blank" class=""
+                                        rel="noreferrer">
+                                        Read Support Policies
+                                    </a>
+                                </li>
+
+                                <li>
+                                    <a href="https://support.f5.com/csp/my-support/service-request" target="_blank"
+                                        class="" rel="noreferrer">
+                                        Create Service Request
+                                    </a>
+                                </li>
+
+                                <li>
+                                    <a href="https://support.f5.com/csp/siteFeedback" target="_blank" class=""
+                                        rel="noreferrer">
+                                        Leave feedback [+]
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+
+                    </div>
+
+                    <br><br><br>
+                    <div class="copyright">
+                        <p>
+                            ©2025 F5, Inc. All rights reserved.
+                        </p>
+                        <br>
+
+                        <a href="https://f5.com/about-us/policies/trademarks" target="_blank" class="bottomLink"
+                            rel="noreferrer">
+                            Trademarks
+                        </a>
+
+                        <a href="https://f5.com/about-us/policies" target="_blank" class="bottomLink" rel="noreferrer">
+                            Policies
+                        </a>
+
+                        <a href="https://f5.com/about-us/policies/privacy-policy" target="_blank" class="bottomLink"
+                            rel="noreferrer">
+                            Privacy
+                        </a>
+
+                        <a href="https://www.f5.com/company/policies/privacy-notice#ca" target="_blank"
+                            class="bottomLink">
+                            California Privacy
+                        </a>
+
+                        <a href="https://www.f5.com/company/policies/privacy-notice#no-sell" target="_blank"
+                            class="bottomLink">
+                            Do Not Sell My Personal Information
+                        </a>
+
+
+                        <span id="teconsent" consent="undefined" aria-label="Open Cookie Preferences Modal"
+                            class="truste_caIcon_display" role="complementary">
+                            <script async="async" type="text/javascript" crossorigin="" importance="high"
+                                src="https://consent.trustarc.com/asset/notice.js/v/v1.7-6735"></script><a role="link"
+                                id="icon-id030344040059596544" tabindex="0" lang="en" aria-haspopup="dialog"
+                                aria-label="Cookie Preferences, opens a dedicated popup modal window"
+                                class="truste_cursor_pointer">Cookie Preferences</a>
+                        </span>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="consent_blackbar"></div>
+    </div>
+</div>
+          
+        </footer>
+    </div>
+
+
+  
+
+<script src="/js/code-copy-v2.c6145a3e94822ed072fb6308894219fcda6456caf8a181e9184b672e85698465e314561ce467866b0884328d92bda58bbff43b8a6a26d48cf5b26284578c69de.js" type="text/javascript"></script>
+
+
+
+<script src="/js/browser-incompatibility.e1bd1ef46d4b3a41d67dd8f2df6544d1cd12872c132a3dddc56a9139fbc0b606e8106bc423b4dfcbfc2dd775e892bb3589ab8b69b22f5a3971a83f80e99b5561.js" type="text/javascript"></script>
+
+
+
+<script src="/js/site-dropdown.27a28a3fd68f6f5ee5234f202cecbea5c9e73a887da674ddfd32dfc77dae2ca49a1cee1f5fce87617258e9f6974d8fd4cd6b43f467267e75e53bdd5e3da7f1fc.js" type="text/javascript"></script>
+
+
+
+<script src="/js/tabs.871c0e08a58cc694e54eaf2852a08c5cb0ae30c604f420411ac7538f700e4dd5bd297ac8bcb802f63c325010dd13cb38402811e7028b71cc83ab28f71ab7122c.js" type="text/javascript"></script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<script src="/js/sidebar-v2.min.33184372f83b8f3d5d5cc57efc4cd93fa30f0c3220fd91265097a9f4cb61fc1571e747b1785063f2d34e8f0f9b1f973e2b082558a59bb343af07819dde3619e2.js" type="text/javascript" integrity="sha512-MxhDcvg7jz1dXMV&#43;/EzZP6MPDDIg/ZEmUJep9Mth/BVx50exeFBj8tNOjw&#43;bH5c&#43;KwglWKWbs0OvB4Gd3jYZ4g=="></script>
+
+  <div id="consent_blackbar"></div>
+</body>
+</html>

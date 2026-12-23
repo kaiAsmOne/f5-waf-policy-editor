@@ -3,6 +3,7 @@ package policy
 import (
 	"encoding/json"
 	"fmt"
+	"strings"
 	"sync"
 
 	"golang.org/x/text/language"
@@ -13,7 +14,7 @@ import (
 
 var printer = message.NewPrinter(language.English)
 
-// Violation describes an NGINX App Protect violation and its default flags.
+// Violation describes a BIG-IP violation and its default flags.
 type Violation struct {
 	Name  string `json:"name"`
 	Title string `json:"title"`
@@ -28,11 +29,12 @@ type ResponseCode struct {
 }
 
 type constants struct {
-	violations   []Violation
-	serverTechs  []string
-	sigSets      []string
-	respCodes    []ResponseCode
-	nginxDefault any
+	violations  []Violation
+	serverTechs []string
+	sigSets     []string
+	respCodes   []ResponseCode
+	templates   []string       // names of data/templates/*.json
+	contents    map[string]any // template name -> policy document
 }
 
 var (
@@ -56,14 +58,33 @@ func consts() *constants {
 		mustUnmarshal("server-technologies.json", &constVal.serverTechs)
 		mustUnmarshal("signature-sets.json", &constVal.sigSets)
 		mustUnmarshal("response-codes.json", &constVal.respCodes)
+		constVal.contents = map[string]any{}
+		files, err := dataFS.ReadDir("data/templates")
+		if err != nil {
+			panic(err)
+		}
+		for _, f := range files {
+			raw, err := dataFS.ReadFile("data/templates/" + f.Name())
+			if err != nil {
+				panic(err)
+			}
+			doc, err := ojson.Parse(raw)
+			if err != nil {
+				panic(fmt.Errorf("%s: %w", f.Name(), err))
+			}
+			name := strings.TrimSuffix(f.Name(), ".json")
+			constVal.templates = append(constVal.templates, name)
+			constVal.contents[name] = doc
+		}
 		raw, err := dataFS.ReadFile("data/default-policy.json")
 		if err != nil {
 			panic(err)
 		}
-		constVal.nginxDefault, err = ojson.Parse(raw)
+		nginx, err := ojson.Parse(raw)
 		if err != nil {
 			panic(err)
 		}
+		constVal.contents["POLICY_TEMPLATE_NGINX_BASE"] = nginx
 	})
 	return &constVal
 }
@@ -90,33 +111,22 @@ func SignatureSets() []string { return consts().sigSets }
 // ResponseCodes lists HTTP status codes.
 func ResponseCodes() []ResponseCode { return consts().respCodes }
 
-// NginxDefaultPolicy is the NGINX App Protect base policy, used to show
-// "default" rows when "Apply policy template" is on. Treat as read-only.
-func NginxDefaultPolicy() any { return consts().nginxDefault }
+// Templates lists the policy templates offered to the user: those whose
+// contents are bundled in data/templates, exported from a BIG-IP v17.1.3.
+func Templates() []string { return consts().templates }
 
-// Enumerations offered by drop-down lists (from the policy schema).
+// TemplatePolicy returns the policy a template creates, for showing what a
+// policy inherits. Treat it as read-only. POLICY_TEMPLATE_NGINX_BASE is known
+// too, for existing policies, although it is not offered.
+func TemplatePolicy(name string) (any, bool) {
+	doc, ok := consts().contents[name]
+	return doc, ok
+}
+
+// Enumerations for bot-defense, which only NGINX App Protect supports. All
+// other lists of values come from the schema (see EnumAt).
 var (
-	ClassActions           = []string{"alarm", "block", "detect", "ignore"}
-	AnomalyActions         = []string{"alarm", "block", "default", "detect", "ignore"}
-	BrowserActions         = []string{"alarm", "block", "detect"}
-	NameTypes              = []string{"explicit", "wildcard"}
-	URLProtocols           = []string{"http", "https"}
-	AllowRenderingInFrames = []string{"never", "only-from", "only-same"}
-	ParameterLevels        = []string{"flow", "global", "url"}
-	ParameterLocations     = []string{"any", "cookie", "form-data", "header", "path", "query"}
-	ParameterValueTypes    = []string{"array", "auto-detect", "dynamic-content", "dynamic-parameter-name", "ignore", "json", "object", "openapi-array", "static-content", "user-input", "xml"}
-	DecodeBase64Options    = []string{"disabled", "enabled", "required"}
-	EnforcementTypes       = []string{"allow", "enforce"}
-	SameSiteOptions        = []string{"lax", "none", "none-value", "strict"}
-	BlockRequestsOptions   = []string{"always", "never", "policy-default"}
-	CsrfEnforcementActions = []string{"none", "verify-origin"}
-	CsrfMethods            = []string{"GET", "POST", "any"}
-	DataGuardModes         = []string{"enforce-urls-in-list", "ignore-urls-in-list"}
-	PolicyTypes            = []string{"App Protect", "Advanced WAF"}
-
-	URLMethods = []string{"ACL", "BCOPY", "BDELETE", "BMOVE", "BPROPFIND", "BPROPPATCH", "CHECKIN", "CHECKOUT", "CONNECT", "COPY", "DELETE", "*", "GET", "HEAD", "LINK", "LOCK", "MERGE", "MKCOL", "MKWORKSPACE", "MOVE", "NOTIFY", "OPTIONS", "PATCH", "POLL", "POST", "PROPFIND", "PROPPATCH", "PUT", "RPC_IN_DATA", "RPC_OUT_DATA", "REPORT", "SEARCH", "SUBSCRIBE", "TRACE", "TRACK", "UNLINK", "UNLOCK", "UNSUBSCRIBE", "VERSION_CONTROL", "X-MS-ENUMATTS"}
-
-	Evasions = []string{"Apache whitespace", "Bad unescape", "Bare byte decoding", "Directory traversals", "IIS backslashes", "IIS Unicode codepoints", "Multiple decoding", "%u decoding"}
-
-	HTTPProtocols = []string{"Bad HTTP version", "Bad host header value", "Bad multipart/form-data request parsing", "Bad multipart parameters parsing", "Body in GET or HEAD requests", "CRLF characters before request start", "Check maximum number of headers", "Check maximum number of parameters", "Chunked request with Content-Length header", "Content length should be a positive number", "Header name with no header value", "High ASCII characters in headers", "Host header contains IP address", "Multiple host headers", "No Host header in HTTP/1.1 request", "Null in request", "POST request with Content-Length: 0", "Several Content-Length headers", "Unescaped space in URL", "Unparsable request content"}
+	ClassActions   = []string{"alarm", "block", "detect", "ignore"}
+	AnomalyActions = []string{"alarm", "block", "default", "detect", "ignore"}
+	BrowserActions = []string{"alarm", "block", "detect"}
 )

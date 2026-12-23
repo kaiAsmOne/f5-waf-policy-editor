@@ -14,6 +14,10 @@ import (
 // ErrBadAction is returned for requests that do not match the page spec.
 var ErrBadAction = errors.New("invalid editor action")
 
+// ErrExternal is returned for edits of a section that is kept in an external
+// file: they would replace the reference.
+var ErrExternal = errors.New("this section is loaded from an external reference; remove the reference to edit it here")
+
 // SetField changes one field of a settings section.
 func SetField(doc any, settingsID, fieldPath, raw string) (any, error) {
 	s, ok := SettingsByID(settingsID)
@@ -24,9 +28,77 @@ func SetField(doc any, settingsID, fieldPath, raw string) (any, error) {
 	if !ok {
 		return doc, ErrBadAction
 	}
+	if _, ok := ExternalRef(doc, s.Path); ok {
+		return doc, ErrExternal
+	}
 	path := policyPath(ojson.Join(s.Path, f.Path))
 	applyValue(doc, path, f, raw)
 	return ojson.Collapse(doc), nil
+}
+
+// SetValue changes one scalar anywhere in the policy, by its path.
+func SetValue(doc any, path, raw string) (any, error) {
+	if !exists(doc, path) {
+		return doc, ErrBadAction
+	}
+	f, ok := fieldAt(path, path)
+	if !ok {
+		return doc, ErrBadAction
+	}
+	if _, ok := ExternalRef(doc, path); ok {
+		return doc, ErrExternal
+	}
+	applyValue(doc, policyPath(path), f, raw)
+	return ojson.Collapse(doc), nil
+}
+
+// AddItem appends a new item to the list at path.
+func AddItem(doc any, path string) (any, error) {
+	n, ok := policy.SchemaNode(path)
+	root, isObj := doc.(*ojson.Object)
+	if !ok || !isObj || n.Type() != "array" || !exists(doc, path) {
+		return doc, ErrBadAction
+	}
+	if _, ok := ExternalRef(doc, path); ok {
+		return doc, ErrExternal
+	}
+	items := ojson.GetArray(doc, policyPath(path))
+	ojson.Set(root, policyPath(path), append(items, seed(path+"[]")))
+	return ojson.Collapse(doc), nil
+}
+
+// RemoveItem deletes the list item at path ("urls[0].methodOverrides[2]").
+func RemoveItem(doc any, path string) (any, error) {
+	segs := ojson.ParsePath(path)
+	if len(segs) == 0 || !segs[len(segs)-1].IsIndex || !exists(doc, path) {
+		return doc, ErrBadAction
+	}
+	i := segs[len(segs)-1].Index
+	list := policyPath(path[:strings.LastIndexByte(path, '[')])
+	items := ojson.GetArray(doc, list)
+	kept := append(append([]any{}, items[:i]...), items[i+1:]...)
+	ojson.Set(doc, list, kept)
+	return ojson.Collapse(doc), nil
+}
+
+// exists reports whether every list item on the way to path is present, so
+// that an edit cannot create items or land in the wrong one.
+func exists(doc any, path string) bool {
+	cur := ""
+	for _, s := range ojson.ParsePath(path) {
+		if !s.IsIndex {
+			if s.Key == "" {
+				return false // "[]" is schema notation, not a location
+			}
+			cur = ojson.Join(cur, s.Key)
+			continue
+		}
+		if s.Index >= len(ojson.GetArray(doc, policyPath(cur))) {
+			return false
+		}
+		cur = ojson.Index(cur, s.Index)
+	}
+	return cur != ""
 }
 
 // SetRowField changes one field of a policy row (row >= 0) or turns a
@@ -39,6 +111,9 @@ func SetRowField(doc any, gridID string, row, def int, fieldPath, raw string) (a
 	f, ok := g.Field(fieldPath)
 	if !ok || f.Kind == Label {
 		return doc, ErrBadAction
+	}
+	if _, ok := ExternalRef(doc, g.Path); ok {
+		return doc, ErrExternal
 	}
 	if row >= 0 {
 		if row >= len(g.Items(doc)) {
@@ -65,12 +140,17 @@ func SetRowField(doc any, gridID string, row, def int, fieldPath, raw string) (a
 			return doc, ErrBadAction
 		}
 		if unset {
-			o.Delete(f.Path)
+			ojson.Unset(o, f.Path)
 		} else {
-			o.Set(f.Path, val)
+			ojson.Set(o, f.Path, val)
 		}
 	}
-	add(doc, g, seed, f.Path)
+	// The new item replaces the template's one, so it keeps its identity and
+	// its place in the matching order.
+	if o, ok := seed.(*ojson.Object); ok {
+		seed = policy.ShrinkToRequired(o, g.Path, append([]string{f.Path}, g.Keep...)...)
+	}
+	ojson.Set(doc, policyPath(g.Path), append(g.Items(doc), seed))
 	return ojson.Collapse(doc), nil
 }
 
@@ -80,6 +160,9 @@ func AddRow(doc any, gridID string, pick int) (any, error) {
 	if !ok {
 		return doc, ErrBadAction
 	}
+	if _, ok := ExternalRef(doc, g.Path); ok {
+		return doc, ErrExternal
+	}
 	var seed any
 	if pick >= 0 {
 		if g.Picker == nil || pick >= len(g.Picker.Items) {
@@ -87,21 +170,22 @@ func AddRow(doc any, gridID string, pick int) (any, error) {
 		}
 		seed = g.Picker.Build(pick)
 	}
-	add(doc, g, seed, "")
+	add(doc, g, seed, !g.Minimal)
 	return ojson.Collapse(doc), nil
 }
 
-// add pushes a new item. Object items are reduced to their required fields
-// (plus name, description, wildcardOrder and keep) to keep policies minimal.
-func add(doc any, g *Grid, seed any, keep string) {
+// add pushes a new item. With shrink, object items are reduced to their
+// required fields (plus name, description and wildcardOrder) to keep
+// policies minimal.
+func add(doc any, g *Grid, seed any, shrink bool) {
 	root, ok := doc.(*ojson.Object)
 	if !ok {
 		return
 	}
 	items := g.Items(root)
 	v := g.New(len(items), seed)
-	if o, ok := v.(*ojson.Object); ok {
-		v = policy.ShrinkToRequired(o, g.Path, keep)
+	if o, ok := v.(*ojson.Object); ok && shrink {
+		v = policy.ShrinkToRequired(o, g.Path)
 	}
 	ojson.Set(root, policyPath(g.Path), append(items, v))
 }
@@ -171,6 +255,14 @@ func MoveRow(doc any, gridID string, from, to int) (any, error) {
 
 // applyValue sets or clears the value at path according to the field kind.
 func applyValue(doc any, path string, f Field, raw string) {
+	if f.Kind == Area {
+		// Browsers submit CRLF line ends. Keep the ones the value had: they
+		// matter in response headers.
+		raw = strings.ReplaceAll(raw, "\r\n", "\n")
+		if old, _ := ojson.Get(doc, path); strings.Contains(ojson.Display(old), "\r\n") {
+			raw = strings.ReplaceAll(raw, "\n", "\r\n")
+		}
+	}
 	val, unset := convert(f, raw)
 	if unset {
 		ojson.Unset(doc, path)
@@ -205,6 +297,13 @@ func convert(f Field, raw string) (val any, unset bool) {
 		if raw == "" {
 			return nil, true
 		}
+		if f.Exact {
+			t := strings.TrimSpace(raw)
+			if n, err := strconv.ParseFloat(t, 64); err == nil && leadingFloat.FindString(t) == t {
+				return ojson.Number(n), false
+			}
+			return raw, false
+		}
 		if f.MakeNumber {
 			if m := leadingFloat.FindString(raw); m != "" {
 				if n, err := strconv.ParseFloat(strings.TrimSpace(m), 64); err == nil {
@@ -213,11 +312,21 @@ func convert(f Field, raw string) (val any, unset bool) {
 			}
 		}
 		return raw, false
-	case Drop:
+	case Drop, Select, Area:
 		if raw == "" {
 			return nil, true
 		}
 		return raw, false
+	case Bool:
+		return raw == "true", raw == ""
+	case JSON:
+		if strings.TrimSpace(raw) == "" {
+			return nil, true
+		}
+		if v, err := ojson.ParseString(raw); err == nil {
+			return v, false
+		}
+		return raw, false // kept as text; validation reports the wrong type
 	}
 	return nil, true
 }
@@ -234,7 +343,6 @@ func Preprocess(body string) string {
 		return body
 	}
 	pv, _ := root.Get("policy")
-	out := ojson.NewObject()
 	if p, ok := pv.(*ojson.Object); ok {
 		for _, k := range p.Keys() {
 			v, _ := p.Get(k)
@@ -251,11 +359,8 @@ func Preprocess(body string) string {
 			}
 			sort.SliceStable(arr, func(i, j int) bool { return wildcardOrder(arr[i]) < wildcardOrder(arr[j]) })
 		}
-		out.Set("policy", p)
-	} else if pv != nil {
-		out.Set("policy", pv)
 	}
-	return ojson.Marshal(out)
+	return ojson.Marshal(root)
 }
 
 func wildcardOrder(v any) float64 {

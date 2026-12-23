@@ -16,7 +16,7 @@ import (
 	"github.com/f5devcentral/f5-waf-policy-editor/internal/ojson"
 )
 
-//go:embed data/*.json
+//go:embed data
 var dataFS embed.FS
 
 const schemaURL = "schema.policy.json"
@@ -59,16 +59,77 @@ func loadJSON(name string) (map[string]any, error) {
 	return m, nil
 }
 
-// mergeInto deep-merges src into dst (lodash _.merge semantics: src wins).
-func mergeInto(dst, src map[string]any) {
-	for k, sv := range src {
-		if dm, ok := dst[k].(map[string]any); ok {
-			if sm, ok := sv.(map[string]any); ok {
-				mergeInto(dm, sm)
-				continue
+// normalize adapts F5's published schema so that it can judge real policies.
+//
+// It uses oneOf for "inline value or external reference", but the inline
+// object shapes allow any property, so a valid {"$ref": ...} matches both
+// alternatives and oneOf rejects it. anyOf is what is meant.
+//
+// It also demands an "id" of every JSON/XML/IDL validation file. No such
+// property is declared there or listed in F5's v17.1 reference, so that rule is
+// dropped; it would flag every inline file.
+func normalize(v any) {
+	switch t := v.(type) {
+	case map[string]any:
+		for k, c := range t {
+			if ref, ok := c.(string); ok && k == "$ref" {
+				t[k] = strings.ReplaceAll(ref, "/oneOf/", "/anyOf/")
+			}
+			normalize(c)
+		}
+		if alts, ok := t["oneOf"]; ok {
+			delete(t, "oneOf")
+			if !onlyRequiredRules(alts) {
+				t["anyOf"] = alts
 			}
 		}
-		dst[k] = sv
+	case []any:
+		for _, c := range t {
+			normalize(c)
+		}
+	}
+}
+
+func onlyRequiredRules(alts any) bool {
+	arr, _ := alts.([]any)
+	for _, a := range arr {
+		m, _ := a.(map[string]any)
+		if _, ok := m["required"]; !ok || len(m) != 1 {
+			return false
+		}
+	}
+	return len(arr) > 0
+}
+
+// ModificationsKey is the list next to "policy" in a declarative policy. F5
+// documents it but leaves it out of the schema; it is described in
+// custom-updates.policy-schema.json. Paths to it start with this key, all
+// other paths are relative to "policy".
+const ModificationsKey = "modifications"
+
+// addCustomRules deep-merges the editor's extra rules into the schema. F5's
+// own keywords win. Rules are written against the inline shape, so a location
+// that also allows a reference gets them on its inline alternative.
+func addCustomRules(dst, rules map[string]any) {
+	if alts, ok := dst["anyOf"].([]any); ok {
+		for _, a := range alts {
+			if m, _ := a.(map[string]any); m != nil && !isExternalRef(m) {
+				addCustomRules(m, rules)
+			}
+		}
+		return
+	}
+	for k, rv := range rules {
+		dv, exists := dst[k]
+		if !exists {
+			dst[k] = rv
+			continue
+		}
+		dm, ok1 := dv.(map[string]any)
+		rm, ok2 := rv.(map[string]any)
+		if ok1 && ok2 {
+			addCustomRules(dm, rm)
+		}
 	}
 }
 
@@ -84,9 +145,8 @@ func schemaData() *schemaState {
 			schemaVal.err = err
 			return
 		}
-		// Same precedence as the original editor: merge(custom, waf).
-		mergeInto(custom, waf)
-		waf["properties"].(map[string]any)["policy"] = custom["properties"].(map[string]any)["policy"]
+		normalize(waf)
+		addCustomRules(waf, custom)
 		schemaVal.root = waf
 		schemaVal.policy = waf["properties"].(map[string]any)["policy"].(map[string]any)
 
@@ -146,6 +206,9 @@ func Validate(doc any) []ValidationError {
 			}
 			continue
 		}
+		if m := numberOrKeyword(loc); m != "" {
+			msg = m
+		}
 		if custom := customMessage(s.root, l.SchemaURL, keyword); custom != "" {
 			msg = custom
 		}
@@ -174,9 +237,58 @@ func collectLeaves(e *jsonschema.ValidationError, out *[]*jsonschema.ValidationE
 		*out = append(*out, e)
 		return
 	}
-	for _, c := range e.Causes {
+	causes := e.Causes
+	if _, ok := e.ErrorKind.(*kind.AnyOf); ok {
+		causes = closestAlternatives(e)
+	}
+	for _, c := range causes {
 		collectLeaves(c, out)
 	}
+}
+
+// closestAlternatives drops the failed alternatives the author evidently did
+// not mean: a list is not a malformed reference, and an open-api-files item
+// with a bad "link" is not missing its "filename".
+func closestAlternatives(e *jsonschema.ValidationError) []*jsonschema.ValidationError {
+	var best []*jsonschema.ValidationError
+	bestRank := 3
+	for _, c := range e.Causes {
+		var leaves []*jsonschema.ValidationError
+		collectLeaves(c, &leaves)
+		rank := 0
+		for _, l := range leaves {
+			if len(l.InstanceLocation) != len(e.InstanceLocation) {
+				continue
+			}
+			switch l.ErrorKind.(type) {
+			case *kind.Type:
+				rank = max(rank, 2)
+			case *kind.Required:
+				rank = max(rank, 1)
+			}
+		}
+		if rank < bestRank {
+			best, bestRank = nil, rank
+		}
+		if rank == bestRank {
+			best = append(best, c)
+		}
+	}
+	return best
+}
+
+// numberOrKeyword is the message for properties that take a number or a
+// keyword such as "any"; "" for every other location.
+func numberOrKeyword(loc []string) string {
+	n, ok := SchemaNode(canonical(loc))
+	if !ok || len(n.Keywords()) == 0 {
+		return ""
+	}
+	msg := "must be a number"
+	if r := n.Range(); r != "" {
+		msg += " (" + r + ")"
+	}
+	return msg + ` or "` + strings.Join(n.Keywords(), `", "`) + `"`
 }
 
 // customMessage looks up `"message": {"<keyword>": "..."}` next to the
@@ -194,19 +306,7 @@ func customMessage(root map[string]any, schemaURL, keyword string) string {
 	if len(tokens) > 0 && tokens[len(tokens)-1] == keyword {
 		tokens = tokens[:len(tokens)-1]
 	}
-	var cur any = root
-	for _, t := range tokens {
-		if t == "" {
-			continue
-		}
-		t = strings.ReplaceAll(strings.ReplaceAll(t, "~1", "/"), "~0", "~")
-		m, ok := cur.(map[string]any)
-		if !ok {
-			return ""
-		}
-		cur = m[t]
-	}
-	m, ok := cur.(map[string]any)
+	m, ok := lookupPointer(root, strings.Join(tokens, "/")).(map[string]any)
 	if !ok {
 		return ""
 	}
@@ -286,59 +386,14 @@ func canonical(loc []string) string {
 
 // IsFieldRequired reports whether the schema lists the last segment of path
 // as required in its parent. Array steps are written with a "[]" suffix,
-// e.g. "urls[].name". Like the original editor, $refs are not followed.
+// e.g. "urls[].name".
 func IsFieldRequired(path string) bool {
-	s := schemaData()
-	if s.err != nil || path == "" {
+	i := strings.LastIndexByte(path, '.')
+	if i < 0 {
 		return false
 	}
-	keys := strings.Split(path, ".")
-	parent := nextPropertyInfo(s.policy["properties"], keys[:len(keys)-1])
-	m, ok := parent.(map[string]any)
-	if !ok {
-		return false
-	}
-	req, ok := m["required"].([]any)
-	if !ok {
-		return false
-	}
-	last := keys[len(keys)-1]
-	for _, r := range req {
-		if r == last {
-			return true
-		}
-	}
-	return false
-}
-
-func nextPropertyInfo(root any, keys []string) any {
-	if len(keys) == 0 {
-		return nil
-	}
-	m, ok := root.(map[string]any)
-	if !ok {
-		return nil
-	}
-	key := keys[0]
-	isArray := strings.Contains(key, "[")
-	if isArray {
-		key = key[:strings.IndexByte(key, '[')]
-	}
-	prop, ok := m[key].(map[string]any)
-	if !ok {
-		return nil
-	}
-	if len(keys) == 1 {
-		if isArray {
-			return prop["items"]
-		}
-		return prop
-	}
-	if isArray {
-		items, _ := prop["items"].(map[string]any)
-		return nextPropertyInfo(items["properties"], keys[1:])
-	}
-	return nextPropertyInfo(prop["properties"], keys[1:])
+	parent, ok := SchemaNode(path[:i])
+	return ok && parent.IsRequired(path[i+1:])
 }
 
 // ShrinkToRequired keeps only required properties of a new list item (plus

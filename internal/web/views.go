@@ -2,6 +2,7 @@ package web
 
 import (
 	"encoding/json"
+	"slices"
 	"strconv"
 	"strings"
 
@@ -27,9 +28,11 @@ type ctl struct {
 	Checked bool
 	Hint    string
 	Err     string
-	Vals    string // hx-vals JSON
-	ListID  string // datalist id for drop-downs
-	Static  bool   // displays a value, edits nothing
+	Vals    string   // hx-vals JSON
+	ListID  string   // datalist id for drop-downs
+	Items   []string // choices of a Select
+	Unset   bool     // the policy does not say; the template decides
+	Default string   // what an unset value inherits, "" if unknown
 }
 
 func valsJSON(m map[string]any) string {
@@ -38,8 +41,11 @@ func valsJSON(m map[string]any) string {
 }
 
 func datalistID(section string, f editor.Field) string {
-	return "dl-" + section + "-" + strings.NewReplacer(".", "-", " ", "-").Replace(f.Path)
+	return "dl-" + section + "-" + idChars.Replace(f.Path)
 }
+
+// idChars makes a policy path usable in an HTML id.
+var idChars = strings.NewReplacer(".", "-", " ", "-", "[", "-", "]", "")
 
 func truthy(v any) bool {
 	b, _ := v.(bool)
@@ -55,10 +61,11 @@ func labelText(f editor.Field, v any) string {
 
 // gridCtl builds the control for field f of row r in grid g.
 func (vw *view) gridCtl(g *editor.Grid, r editor.Row, f editor.Field) ctl {
-	v, _ := f.RowValue(r.Value)
+	v, ok := f.RowValue(r.Value)
 	c := ctl{
 		ID:     f.ID(),
 		Kind:   f.Kind,
+		Items:  f.Items,
 		Hint:   g.Hint(f),
 		Err:    vw.Errs.For(g.ErrorKey(r, f)),
 		ListID: datalistID(g.ID, f),
@@ -69,6 +76,61 @@ func (vw *view) gridCtl(g *editor.Grid, r editor.Row, f editor.Field) ctl {
 	if r.IsDefault() && f.DefaultAsLabel {
 		c.Kind = editor.Label
 	}
+	c.setValue(f, v, ok)
+	if !r.IsDefault() {
+		c.inherit(vw.St.Doc, ojson.Join(itemPath(g, r), f.Path))
+	}
+	return c
+}
+
+// settingsCtl builds the control for a field of a settings section that the
+// schema does not describe.
+func (vw *view) settingsCtl(s *editor.Settings, f editor.Field) ctl {
+	c := vw.valueCtl(s.Path, f)
+	c.Vals = valsJSON(map[string]any{"action": "set", "settings": s.ID, "field": f.Path})
+	return c
+}
+
+// valueCtl builds the control for field f of the object (or scalar) at base.
+func (vw *view) valueCtl(base string, f editor.Field) ctl {
+	path := ojson.Join(base, f.Path)
+	c := ctl{
+		ID:     path,
+		Kind:   f.Kind,
+		Hint:   f.Hint,
+		Items:  f.Items,
+		Err:    vw.Errs.For(path),
+		ListID: "dl-" + idChars.Replace(path),
+		Vals:   valsJSON(map[string]any{"action": "set-value", "path": path}),
+	}
+	v, ok := editor.Value(vw.St.Doc, path)
+	c.setValue(f, v, ok)
+	c.inherit(vw.St.Doc, path)
+	return c
+}
+
+// inherit looks up what an unset value gets from the policy template.
+func (c *ctl) inherit(doc any, path string) {
+	if !c.Unset {
+		return
+	}
+	if v, ok := editor.Inherited(doc, path); ok {
+		if c.Default = ojson.Display(v); c.Default != "" {
+			c.Hint = "template: " + c.Default
+		}
+	}
+}
+
+// unsetText describes an unset value.
+func (c ctl) unsetText() string {
+	if c.Default != "" {
+		return "(template: " + c.Default + ")"
+	}
+	return "(not set)"
+}
+
+func (c *ctl) setValue(f editor.Field, v any, present bool) {
+	c.Unset = !present
 	switch c.Kind {
 	case editor.Check:
 		c.Checked = truthy(v)
@@ -77,34 +139,87 @@ func (vw *view) gridCtl(g *editor.Grid, r editor.Row, f editor.Field) ctl {
 	default:
 		c.Value = ojson.Display(v)
 	}
-	return c
+	if c.Kind == editor.Text && strings.Contains(c.Value, "\n") {
+		// a single-line input would drop the line breaks
+		c.Kind = editor.Area
+	}
 }
 
-// settingsCtl builds the control for field f of a settings section.
-func (vw *view) settingsCtl(s *editor.Settings, f editor.Field) ctl {
-	c := ctl{
-		ID:     f.ID(),
-		Kind:   f.Kind,
-		Hint:   s.Hints[f.Path],
-		Err:    vw.Errs.For(s.ErrorKey(f)),
-		ListID: datalistID(s.ID, f),
-		Vals:   valsJSON(map[string]any{"action": "set", "settings": s.ID, "field": f.Path}),
+// options lists the choices of a select, always including the current value so
+// that a value unknown to the schema is shown (and flagged), not hidden.
+func (c ctl) options() []string {
+	items := c.Items
+	if c.Kind == editor.Bool {
+		items = []string{"true", "false"}
 	}
-	if f.Static != "" {
-		c.Static = true
-		c.Value = f.Static
-		return c
+	if c.Value != "" && !slices.Contains(items, c.Value) {
+		items = append([]string{c.Value}, items...)
 	}
-	v, _ := s.Value(vw.St.Doc, f)
-	switch f.Kind {
-	case editor.Check:
-		c.Checked = truthy(v)
-	case editor.Label:
-		c.Value = labelText(f, v)
-	default:
-		c.Value = ojson.Display(v)
+	return items
+}
+
+func areaRows(c ctl) string {
+	return strconv.Itoa(min(12, max(3, strings.Count(c.Value, "\n")+1)))
+}
+
+// itemPath is the path of a row of a grid.
+func itemPath(g *editor.Grid, r editor.Row) string { return ojson.Index(g.Path, r.Index) }
+
+// drawerErr is the first error of a row that its table cells do not show.
+func (vw *view) drawerErr(g *editor.Grid, r editor.Row) string {
+	if r.IsDefault() {
+		return ""
 	}
-	return c
+	var shown []string
+	for _, f := range g.Basic {
+		shown = append(shown, g.ErrorKey(r, f))
+	}
+	return vw.Errs.Under(itemPath(g, r), shown...)
+}
+
+// listErr is drawerErr for item i of a nested list.
+func (vw *view) listErr(l *editor.List, item string) string {
+	var shown []string
+	for _, f := range l.Columns {
+		shown = append(shown, ojson.Join(item, f.Path))
+	}
+	return vw.Errs.Under(item, shown...)
+}
+
+func (vw *view) items(path string) []string {
+	v, _ := editor.Value(vw.St.Doc, path)
+	arr, _ := v.([]any)
+	out := make([]string, len(arr))
+	for i := range arr {
+		out[i] = ojson.Index(path, i)
+	}
+	return out
+}
+
+// refState describes how a section relates to external files.
+type refState struct {
+	Section string
+	Ref     editor.Ref
+	Active  bool // the section comes from an external file
+	Offer   bool // the section is empty and could be one
+	Part    bool // path is only a part of the section, managed on another card
+}
+
+func (vw *view) refState(path string) refState {
+	var r refState
+	r.Ref, r.Active = editor.ExternalRef(vw.St.Doc, path)
+	if r.Active {
+		r.Section = r.Ref.Section
+		r.Part = path != r.Section
+		return r
+	}
+	section, can := editor.CanReference(path)
+	r.Section = section
+	if can && section == path {
+		_, inline := editor.Value(vw.St.Doc, section)
+		r.Offer = !inline
+	}
+	return r
 }
 
 func (vw *view) rows(g *editor.Grid) []editor.Row {
@@ -148,7 +263,7 @@ func uniqueDrops(fields []editor.Field) []editor.Field {
 	seen := map[string]bool{}
 	var out []editor.Field
 	for _, f := range fields {
-		if f.Kind != editor.Drop || f.Static != "" || seen[f.Path] {
+		if f.Kind != editor.Drop || seen[f.Path] {
 			continue
 		}
 		seen[f.Path] = true

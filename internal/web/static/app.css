@@ -107,6 +107,8 @@ img { display: inline-block; }
 .search-box input { flex: 1; border: 0; padding: 14px 0; outline: none; min-width: 0; }
 
 .switch-label { display: flex; align-items: center; gap: 8px; padding: 6px 0 8px; cursor: pointer; }
+.switch-label.disabled { opacity: .45; cursor: help; }
+.switch-label.disabled input { cursor: help; }
 .switch { position: relative; width: 34px; height: 14px; flex: none; }
 .switch input { position: absolute; opacity: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; z-index: 1; }
 .switch-track { position: absolute; inset: 0; border-radius: 7px; background: rgba(0,0,0,.38); transition: background .15s; }
@@ -352,6 +354,16 @@ input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--primary)
 .fg-control .field.has-error { border-bottom: 2px solid var(--error); box-shadow: none; }
 .fg-control .field input { padding: 12px; }
 
+.fg-label.has-help { cursor: help; text-decoration: underline dotted var(--text-muted); text-underline-offset: 3px; }
+.fg-group { display: flex; flex-direction: column; gap: 8px; min-width: 0; margin: 8px 0 0; padding: 8px 12px 12px; border: 1px solid var(--divider); border-radius: 4px; }
+.fg-group > legend { padding: 0 6px; color: var(--header-blue); font-size: 14px; font-weight: 500; }
+.sub-table .field { min-width: 90px; }
+.cell-actions { white-space: nowrap; }
+.field select, .field textarea { flex: 1; min-width: 0; padding: 8.5px 10px; border: 0; border-radius: 4px; background: transparent; outline: none; font: inherit; color: inherit; }
+.fg-control .field select, .fg-control .field textarea { padding: 12px; }
+.field textarea { resize: vertical; }
+.field textarea.mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; }
+
 /* ---- picker (searchable add menu) ----------------------------------- */
 .picker { position: relative; }
 .picker-pop {
@@ -386,7 +398,7 @@ input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--primary)
 .side-drawer {
   position: fixed;
   top: 0; right: 0; bottom: 0;
-  width: 30vw;
+  width: 46vw;
   min-width: 380px;
   padding: 20px 20px 80px;
   overflow-y: auto;
@@ -395,8 +407,10 @@ input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--primary)
   box-shadow: 0 8px 10px -5px rgba(0,0,0,.2), 0 16px 24px 2px rgba(0,0,0,.14), 0 6px 30px 5px rgba(0,0,0,.12);
 }
 .side-drawer-title { font-size: 18px; padding: 0 0 24px 24px; }
+.side-drawer-path { padding-top: 4px; color: var(--text-muted); font-size: 12px; word-break: break-all; }
 .side-drawer .field-grid { padding: 0; }
-.side-drawer-actions { position: fixed; right: 24px; bottom: 24px; }
+.side-drawer-actions { position: fixed; right: 24px; bottom: 24px; display: flex; gap: 8px; }
+.side-drawer-actions .btn-outlined { background: #fff; }
 
 /* ---- JSON editor ---------------------------------------------------- */
 .code-editor {

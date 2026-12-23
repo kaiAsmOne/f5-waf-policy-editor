@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<!DOCTYPE html>
+
+<head>
+  
+  <!-- Google Tag Manager -->
+  <script>(function (w, d, s, l, i) { w[l] = w[l] || []; w[l].push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' }); var f = d.getElementsByTagName(s)[0], j = d.createElement(s), dl = l != 'dataLayer' ? '&l=' + l : ''; j.async = true; j.src = 'https://www.googletagmanager.com/gtm.js?id=' + i + dl; f.parentNode.insertBefore(j, f); })(window, document, 'script', 'dataLayer', 'GTM-PPZPQ6');</script>
+  <!-- End Google Tag Manager -->
+  <title>Violations Description</title>
+  
+
+  <meta charset="utf-8">
+  <!-- Twitter Bootstrap viewport setting -->
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <!-- F5 metadata -->
+  <meta name="title" content="Violations Description" />
+  <meta name="product" content="WAF Declarative Policy" />
+  <meta name="version" content="" />
+  <meta name="updated_date" content="2026-07-01 02:49:09" />
+  <meta name="archived" content="Archived documents excluded" />
+  <meta name="doc_type" content="Manual" />
+  <meta name="lifecycle" content="release" />
+  <meta name="WAF Declarative Policy" content="" />
+
+  
+  
+
+  
+  <link href="https://cdn.f5.com/favicon.ico" rel="icon">
+
+</head>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en">
+  <head>
+    <meta http-equiv="X-UA-Compatible" content="IE=Edge" />
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <title>Violations Description &#8212; WAF Declarative Policy</title>
+    <link rel="stylesheet" href="_static/css/bootstrap.min.css" type="text/css" />
+    <link rel="stylesheet" href="_static/pygments.css" type="text/css" />
+    <link rel="stylesheet" type="text/css" href="_static/copybutton.css" />
+    <link rel="stylesheet" type="text/css" href="_static/table_styling.css" />
+    <link rel="stylesheet" type="text/css" href="/assets/css/bootstrap.min.css" />
+    <link rel="stylesheet" type="text/css" href="/assets/css/f5.css" />
+    <link rel="stylesheet" type="text/css" href="/assets/css/f5-theme.css" />
+    <link rel="stylesheet" type="text/css" href="/assets/css/CoveoFullSearch.css" />
+    <link rel="stylesheet" type="text/css" href="_static/css/custom.css" />
+    <link rel="stylesheet" type="text/css" href="https://use.fontawesome.com/21fb8a09c3.css" />
+    <script type="text/javascript" id="documentation_options" data-url_root="./" src="_static/documentation_options.js"></script>
+    <script type="text/javascript" src="_static/jquery.js"></script>
+    <script type="text/javascript" src="_static/underscore.js"></script>
+    <script type="text/javascript" src="_static/doctools.js"></script>
+    <script type="text/javascript" src="_static/language_data.js"></script>
+    <script type="text/javascript" src="_static/clipboard.min.js"></script>
+    <script type="text/javascript" src="_static/copybutton.js"></script>
+    <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/mark.js/8.11.1/jquery.mark.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Evasion Techniques Sub-Violations Description" href="normalization_code_v17_1.html" />
+    <link rel="prev" title="BIG-IP Declarative WAF v17.1 Schema" href="schema_v17_1.html" /> 
+  </head><body>
+<div id="clouddocs-header"></div>
+
+    <div id="sidebar" class="section-nav">
+      <!-- javascript code to maintain the sidebar scroll positon when loaded -->
+      <script type="text/javascript">
+        $(function () {
+          if (localStorage.tempScrollTop) {
+            $('#sidebar').scrollTop(localStorage.tempScrollTop);
+          }
+        });
+        $('#sidebar').on("scroll", function () {
+          localStorage.setItem("tempScrollTop", $('#sidebar').scrollTop());
+        });
+      </script>
+      
+      <!--  version selector ------------------>
+      <div id="version_selector_wrapper">
+      </div>
+      <nav class="nav-sidebartoc">
+
+        
+        
+        <h5>WAF Declarative Policy  </h5>
+        
+        
+
+        <!DOCTYPE html>
+<div id="searchbox" role="search">
+  <form class="search" action="search.html" method="get">
+    <input type="text" class="search" name="q" placeholder=" Search..." />
+    <button type="submit" class="btn btn-info navbar-btn"><i class="fa fa-search"></i></button>
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+<script type="text/javascript">$('#searchbox').show(0);</script>
+        <hr>
+        <span class="nav-sidebartoc">
+          <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="declarative_policy_v16_0_0.html">BIG-IP Declarative WAF v16.0</a></li>
+<li class="toctree-l1"><a class="reference internal" href="v16_1.html">BIG-IP Declarative WAF v16.1</a></li>
+<li class="toctree-l1"><a class="reference internal" href="v17_0.html">BIG-IP Declarative WAF v17.0</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="v17_1.html">BIG-IP Declarative WAF v17.1</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="declarative_policy_v17_1.html">BIG-IP Declarative WAF v17.1 Schema Description</a></li>
+<li class="toctree-l2"><a class="reference internal" href="schema_v17_1.html">BIG-IP Declarative WAF v17.1 Schema</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Violations Description</a></li>
+<li class="toctree-l2"><a class="reference internal" href="normalization_code_v17_1.html">Evasion Techniques Sub-Violations Description</a></li>
+<li class="toctree-l2"><a class="reference internal" href="http_check_code_v17_1.html">HTTP Compliance Sub-Violations Description</a></li>
+<li class="toctree-l2"><a class="reference internal" href="wss_subviolation_code.html">WSS Sub-Violations Description</a></li>
+<li class="toctree-l2"><a class="reference internal" href="server_technology.html">Server Technologies Description</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="v17_5.html">BIG-IP Declarative WAF v17.5</a></li>
+</ul>
+
+        </span><!DOCTYPE html>
+<!-- Use this file to add extra links to the bottom of the ToC sidebar -->
+<hr>
+<span class="nav-sidebartoc">
+  <!-- insert content here -->
+</span>
+      </nav>
+    </div>
+    <div id="right-sidebar">
+      <h7 style="font-weight:normal">On this page:</h7>
+      <nav class="nav-sidebartoc">
+        <span class="nav-sidebartoc">
+          <ul>
+<li><a class="reference internal" href="#">Violations Description</a></li>
+</ul>
+
+        </span>
+      </nav>
+    </div>
+
+
+
+
+
+    
+
+    <div class="main active" id="content" >
+
+      <article class="docs-container site-article-inner">
+        <!DOCTYPE html>
+<nav class="site-breadcrumb-nav site-nav">
+  <ul class="site-breadcrumb-list">
+    <li class="breadcrumb-item"><button type="button" id="sidebarCollapse"
+        class="btn btn-info navbar-btn site-hidden"><i class="fa fa-align-justify"></i></button>&#x20 <a
+        href="/">CloudDocs Home</a> &gt; <a href="index.html">WAF Declarative Policy </a> &gt; Violations Description</li>
+  </ul>
+</nav>
+        
+
+
+        <!--a title="Export PDF" id="export-pdf" class="btn btn btn-link pull-right">View PDF</a-->
+        <button type="button" id="export-pdf" class="btn btn-link right">PDF</button>
+
+
+        
+        
+        <div class="sidebar" id="version-warning" style="display: none;">
+          <p class="first sidebar-title">
+            <span class="icon fa fa-info-circle fa-lg"></span> Version notice:
+          </p>
+          <p class="last" id="currentVersion"></p>
+        </div>
+
+
+        <div role="main">
+          
+  <div class="section" id="violations-description">
+<h1>Violations Description<a class="headerlink" href="#violations-description" title="Permalink to this headline">¶</a></h1>
+<table border="1" class="colwidths-given docutils">
+<colgroup>
+<col width="24%" />
+<col width="29%" />
+<col width="47%" />
+</colgroup>
+<thead valign="bottom">
+<tr class="row-odd"><th class="head">Violation Name</th>
+<th class="head">Title</th>
+<th class="head">Description</th>
+</tr>
+</thead>
+<tbody valign="top">
+<tr class="row-even"><td>VIOL_GRAPHQL_ERROR_RESPONSE</td>
+<td>GraphQL disallowed pattern in response</td>
+<td>The system checks the responses to the GraphQL queries in order to find schema validation failures reported by the backend (as well as other possible error response).</td>
+</tr>
+<tr class="row-odd"><td>VIOL_BROWSER</td>
+<td>Unsupported browser</td>
+<td>The system checks that the browser type and version is compatible with the application supporting the features required for rendering the pages correctly and securely.</td>
+</tr>
+<tr class="row-even"><td>VIOL_GRPC_METHOD</td>
+<td>Illegal gRPC method</td>
+<td>The system checks that the gRPC service method invoked matches one of the methods defined in the IDL file. The violation is triggered if the method does not appear there.</td>
+</tr>
+<tr class="row-odd"><td>VIOL_GRPC_FORMAT</td>
+<td>gRPC data does not comply with format settings</td>
+<td>The system checks that the request contains gRPC content and complies with the various request limits within the defense configuration in the security policy’s gRPC profile. Enforces valid gRPC requests and protects the server from Protocol Buffers parser attacks. This violation is generated when a problem is detected in a gRPC request, generally checking the message according to boundaries such as the message’s size and meta characters in parameter value.</td>
+</tr>
+<tr class="row-even"><td>VIOL_GRPC_MALFORMED</td>
+<td>Malformed gRPC data</td>
+<td>The system checks that the request contains gRPC content that is well-formed. Enforces parsable gRPC requests.</td>
+</tr>
+<tr class="row-odd"><td>VIOL_BOT_CLIENT</td>
+<td>Bot Client Detected</td>
+<td>The system detects automated clients, and classifies them to Bot types.</td>
+</tr>
+<tr class="row-even"><td>VIOL_GRAPHQL_INTROSPECTION_QUERY</td>
+<td>GraphQL introspection query</td>
+<td>The system checks that the GraphQL introspection query is not invoked.</td>
+</tr>
+<tr class="row-odd"><td>VIOL_GRAPHQL_FORMAT</td>
+<td>GraphQL data does not comply with format settings</td>
+<td>The system checks that the request contains GraphQL query that complies with the various document limits within the GraphQL profile configuration in the security policy. This violation is generated when a problem in the GraphQL query is detected, generally checking the message according to boundaries such as the message’s size, maximum depth, and maximum number of batched queries.</td>
+</tr>
+<tr class="row-even"><td>VIOL_GRAPHQL_MALFORMED</td>
+<td>Malformed GraphQL data</td>
+<td>The system checks that the request contains GraphQL data that is well-formed, according to GraphQL spec. Enforces proper GraphQL requests.</td>
+</tr>
+<tr class="row-odd"><td>VIOL_SERVER_SIDE_HOST</td>
+<td>Server-side access to disallowed host</td>
+<td>Attempt to access a disallowed host from the server side by exploiting an address parameter.</td>
+</tr>
+<tr class="row-even"><td>VIOL_FILE_UPLOAD_IN_BODY</td>
+<td>Disallowed file upload content detected in body</td>
+<td>The system checks that the file upload content is not a binary executable file format.</td>
+</tr>
+<tr class="row-odd"><td>VIOL_DATA_INTEGRITY</td>
+<td>DataSafe Data Integrity</td>
+<td>The system checks that transaction data was not modified when travelling between the client and the BIG-IP.</td>
+</tr>
+<tr class="row-even"><td>VIOL_RATING_NEED_EXAMINATION</td>
+<td>Violation Rating Need Examination detected</td>
+<td>The combination of violations could not determine whether the request is a threat or violations are false positives thus requiring more examination.</td>
+</tr>
+<tr class="row-odd"><td>VIOL_RATING_THREAT</td>
+<td>Violation Rating Threat detected</td>
+<td>The combination of violations in this request determined that the request is likely to be a threat.</td>
+</tr>
+<tr class="row-even"><td>VIOL_HEADER_REPEATED</td>
+<td>Illegal repeated header</td>
+<td>Detected multiple occurrences of the same header field name in a single HTTP request.</td>
+</tr>
+<tr class="row-odd"><td>VIOL_MANDATORY_REQUEST_BODY</td>
+<td>Mandatory request body is missing</td>
+<td>The system checks that the body exists in the request</td>
+</tr>
+<tr class="row-even"><td>VIOL_CONVICTION</td>
+<td>Bad Actor Convicted</td>
+<td>The system employs behavioral analysis to detect malicious source IP address and Device IDs.</td>
+</tr>
+<tr class="row-odd"><td>VIOL_HOSTNAME_MISMATCH</td>
+<td>Host name mismatch</td>
+<td>The request included a host name in the request line, which was different than the one in the Host header field.</td>
+</tr>
+<tr class="row-even"><td>VIOL_HOSTNAME</td>
+<td>Illegal host name</td>
+<td>The system checks that the hostname in the request is one of the hostnames configured in the policy.</td>
+</tr>
+<tr class="row-odd"><td>VIOL_LEAKED_CREDENTIALS</td>
+<td>Leaked Credentials Detection</td>
+<td>The system detected a login attempt with leaked credentials</td>
+</tr>
+<tr class="row-even"><td>VIOL_THREAT_ANALYSIS</td>
+<td>Mitigation action determined by Threat Analysis Platform</td>
+<td>Mitigation action determined by Threat Analysis Platform</td>
+</tr>
+<tr class="row-odd"><td>VIOL_BLOCKING_CONDITION</td>
+<td>Blocking Condition Detected</td>
+<td>Detected one of the configured blocking conditions.</td>
+</tr>
+<tr class="row-even"><td>VIOL_MALICIOUS_DEVICE</td>
+<td>Bad Actor Detected</td>
+<td>The system employs behavioral analysis to detect malicious source IP address and Device IDs.</td>
+</tr>
+<tr class="row-odd"><td>VIOL_PARAMETER_LOCATION</td>
+<td>Illegal parameter location</td>
+<td>&#160;</td>
+</tr>
+<tr class="row-even"><td>VIOL_MANDATORY_PARAMETER</td>
+<td>Mandatory parameter is missing</td>
+<td>&#160;</td>
+</tr>
+<tr class="row-odd"><td>VIOL_JSON_SCHEMA</td>
+<td>JSON data does not comply with JSON schema</td>
+<td>The system checks that the incoming request contains JSON data that matches the schema file that is part of a JSON profile configured in the security policy. Enforces proper JSON requests defined by the schema.</td>
+</tr>
+<tr class="row-even"><td>VIOL_PARAMETER_ARRAY_VALUE</td>
+<td>Illegal parameter array value</td>
+<td>&#160;</td>
+</tr>
+<tr class="row-odd"><td>VIOL_THREAT_CAMPAIGN</td>
+<td>Threat Campaign detected</td>
+<td>The system examines the HTTP message for known threat campaigns by matching it against known attack patterns.</td>
+</tr>
+<tr class="row-even"><td>VIOL_BLACKLISTED_IP</td>
+<td>IP is blacklisted</td>
+<td>The violation is issued when a request comes from an IP address that falls in the range of an IP address exception marked for “always blocking”, that is, the deny list of IPs.</td>
+</tr>
+<tr class="row-odd"><td>VIOL_PLAINTEXT_FORMAT</td>
+<td>Plain text data does not comply with format settings</td>
+<td>The system checks that the request contains plain text content which complies with the various request limits within the defense configuration in the security policy’s plain text profile. This violation is generated when a problem is detected in a request or WebSocket message containing plain text, generally checking the message according to boundaries such as the message’s size and meta characters in parameter value.</td>
+</tr>
+<tr class="row-even"><td>VIOL_WEBSOCKET_BINARY_MESSAGE_LENGTH</td>
+<td>Illegal WebSocket binary message length</td>
+<td>The system checks that the length of binary WebSocket messages does not exceed the acceptable length specified in the security policy for the requested URL.</td>
+</tr>
+<tr class="row-odd"><td>VIOL_WEBSOCKET_FRAMES_PER_MESSAGE_COUNT</td>
+<td>Illegal number of frames per message</td>
+<td>The system checks that the number of frames in a fragmented WebSocket message does not exceed the acceptable length specified in the security policy for the requested URL.</td>
+</tr>
+<tr class="row-even"><td>VIOL_WEBSOCKET_EXTENSION</td>
+<td>Illegal WebSocket extension</td>
+<td>The system checks that no WebSocket extensions are negotiated. This is enforced if the respective WebSocket URL in the policy was configured to block extensions.</td>
+</tr>
+<tr class="row-odd"><td>VIOL_WEBSOCKET_BINARY_MESSAGE_NOT_ALLOWED</td>
+<td>Binary content found in text only WebSocket</td>
+<td>The violation is issued if a binary WebSocket message arrived and binary content is not allowed in the policy for the requested URL.</td>
+</tr>
+<tr class="row-even"><td>VIOL_WEBSOCKET_TEXT_MESSAGE_NOT_ALLOWED</td>
+<td>Text content found in binary only WebSocket</td>
+<td>The violation is issued if a textual WebSocket message arrived and textual content (plain text or JSON) is not allowed in the policy for the requested URL.</td>
+</tr>
+<tr class="row-odd"><td>VIOL_CROSS_ORIGIN_REQUEST</td>
+<td>Illegal cross-origin request</td>
+<td>The system checks that HTTP requests from within a Web page (AJAX requests and WebSocket upgrade requests) point towards the same origin as the current page or from a list of allowed origins defined for the current URL in the policy.</td>
+</tr>
+<tr class="row-even"><td>VIOL_WEBSOCKET_TEXT_NULL_VALUE</td>
+<td>Null character found in WebSocket text message</td>
+<td>The violation is issued if a null character is found in a textual message payload.</td>
+</tr>
+<tr class="row-odd"><td>VIOL_WEBSOCKET_FRAME_LENGTH</td>
+<td>Illegal WebSocket frame length</td>
+<td>The system checks that the total WebSocket frame length does not exceed the acceptable length specified in the security policy for the requested URL.</td>
+</tr>
+<tr class="row-even"><td>VIOL_WEBSOCKET_FRAME_MASKING</td>
+<td>Mask not found in client frame</td>
+<td>The system checks that the client message payload is XOR-masked with a given random pattern, the mask itself, as indicated by the RFC. This makes the payload look random preventing cache poisoning.</td>
+</tr>
+<tr class="row-odd"><td>VIOL_WEBSOCKET_FRAMING_PROTOCOL</td>
+<td>Failure in WebSocket framing protocol</td>
+<td>The system checks that the WebSocket frames are well-formed and that the frames pertaining to the same message arrive contiguously, complying with the WebSocket RFC.</td>
+</tr>
+<tr class="row-even"><td>VIOL_WEBSOCKET_BAD_REQUEST</td>
+<td>Bad WebSocket handshake request</td>
+<td>The system checks that the WebSocket opening handshake complies with the WebSocket RFC.</td>
+</tr>
+<tr class="row-odd"><td>VIOL_REDIRECT</td>
+<td>Illegal redirection attempt</td>
+<td>The server tries to redirect the user to a target domain that is not defined in the policy. Web applications use “Location” response header to redirect their users to another resource (page) in the application or in another website.</td>
+</tr>
+<tr class="row-even"><td>VIOL_MANDATORY_HEADER</td>
+<td>Mandatory HTTP header is missing</td>
+<td>The system detects requests that do not include a header configured in the security policy as being mandatory.</td>
+</tr>
+<tr class="row-odd"><td>VIOL_GWT_FORMAT</td>
+<td>GWT data does not comply with format settings</td>
+<td>The system checks that the request data matches the various payload limits  of that GWT profile.</td>
+</tr>
+<tr class="row-even"><td>VIOL_PARAMETER_VALUE_BASE64</td>
+<td>Illegal Base64 value</td>
+<td>The system checks that the value is a valid Base64 string. If the value  is indeed Base64, the system decodes this value and continues with its  security checks.</td>
+</tr>
+<tr class="row-odd"><td>VIOL_MALICIOUS_IP</td>
+<td>Access from malicious IP address</td>
+<td>The IP Intelligence database checks every source IP address against a dynamic denylist, that is continuously being updated.
+It can identify IP addresses associated with high risk, such as anonymous proxies, Tor exits, phishing proxies, botnets, and scanners.</td>
+</tr>
+<tr class="row-even"><td>VIOL_FILE_UPLOAD</td>
+<td>Disallowed file upload content detected</td>
+<td>The system checks that the file upload content is not a binary executable file format.</td>
+</tr>
+<tr class="row-odd"><td>VIOL_GWT_MALFORMED</td>
+<td>Malformed GWT data</td>
+<td>The system checks that the request data matches a GWT request.</td>
+</tr>
+<tr class="row-even"><td>VIOL_HEADER_METACHAR</td>
+<td>Illegal meta character in header</td>
+<td>The system checks that the values of all headers within the request only contain meta characters defined as allowed in the security policy.</td>
+</tr>
+<tr class="row-odd"><td>VIOL_URL_CONTENT_TYPE</td>
+<td>Illegal request content type</td>
+<td>The URL in the security policy has a “Header-Based Content Profiles” setting that disallows the request because the specified HTTP header or the default is set to “Disallow”.</td>
+</tr>
+<tr class="row-even"><td>VIOL_HTTP_RESPONSE_STATUS</td>
+<td>Illegal HTTP status in response</td>
+<td>The server response contains an HTTP status code that is not defined as valid in the security policy.</td>
+</tr>
+<tr class="row-odd"><td>VIOL_ASM_COOKIE_MODIFIED</td>
+<td>Modified ASM cookie</td>
+<td>The system checks that the request contains an ASM cookie that has not been modified or tampered with. Blocks modified requests.</td>
+</tr>
+<tr class="row-even"><td>VIOL_COOKIE_MODIFIED</td>
+<td>Modified domain cookie(s)</td>
+<td>The system checks that the web application cookies within the request have not been tampered, and the system checks that the request includes a web application cookie defined in the security policy.</td>
+</tr>
+<tr class="row-odd"><td>VIOL_COOKIE_MALFORMED</td>
+<td>Cookie not RFC-compliant</td>
+<td><dl class="first last docutils">
+<dt>This violation occurs when HTTP cookies contain at least one of the following components:</dt>
+<dd><ul class="first last simple">
+<li>Quotation marks in the cookie name.</li>
+<li>A space in the cookie name.</li>
+<li>An equal sign (=) in the cookie name.</li>
+</ul>
+</dd>
+<dt>Note: A space between the cookie name and the equal sign (=), and between the equal sign (=) and cookie value is allowed.</dt>
+<dd><ul class="first last simple">
+<li>An equal sign (=) before the cookie name.</li>
+<li>A carriage return (hexadecimal value of 0xd) in the cookie name.</li>
+</ul>
+</dd>
+</dl>
+</td>
+</tr>
+<tr class="row-even"><td>VIOL_JSON_MALFORMED</td>
+<td>Malformed JSON data</td>
+<td>The system checks that the request contains JSON content that is well-formed. Enforces parsable JSON requests.</td>
+</tr>
+<tr class="row-odd"><td>VIOL_FLOW_ENTRY_POINT</td>
+<td>Illegal entry point</td>
+<td><dl class="first last docutils">
+<dt>The system checks the following:</dt>
+<dd><ul class="first last simple">
+<li>The request does not include a main ASM cookie.</li>
+<li>The request is for a URL defined in the security policy, and the security policy is configured to check flows to this URL.</li>
+<li>The URL is not defined as an entry point.</li>
+</ul>
+</dd>
+</dl>
+</td>
+</tr>
+<tr class="row-even"><td>VIOL_SESSION_AWARENESS</td>
+<td>Access from disallowed User/Session/IP/Device ID</td>
+<td>The system detected that the number of violations from the same User/Session/IP/Device ID within the specified time frame is above the configurable limit within session awareness.</td>
+</tr>
+<tr class="row-odd"><td>VIOL_ASM_COOKIE_HIJACKING</td>
+<td>ASM Cookie Hijacking</td>
+<td>The system checks that the request does not contain an ASM cookie that was created in another session. Blocks modified requests. This is done in 2 ways:  1. Verifying that ASM’s session cookies are consistent  2. Verifying that ASM’s session cookies matches the clients Device-ID.</td>
+</tr>
+<tr class="row-even"><td>VIOL_COOKIE_EXPIRED</td>
+<td>Expired timestamp</td>
+<td>The system checks that the timestamp in the HTTP cookie is not old. An old timestamp indicates that a client session has expired. Blocks expired requests. The timestamp is extracted and validated against the current time. If the timestamp is expired and it is not an entry point, the system issues the Expired Timestamp violation.</td>
+</tr>
+<tr class="row-odd"><td>VIOL_PARAMETER_STATIC_VALUE</td>
+<td>Illegal static parameter value</td>
+<td>The system checks that the request contains a static parameter whose value is defined in the security policy. Prevents static parameter change. The ASM can be configured to block parameter values that are not in a predefined list. Parameters can be defined on each of the following levels: file type, URL, and flow. Each parameter can be one of the following types: explicit or wildcard.</td>
+</tr>
+<tr class="row-even"><td>VIOL_PARAMETER_DYNAMIC_VALUE</td>
+<td>Illegal dynamic parameter value</td>
+<td>The ASM ensures that the parameter value which was received is equal to the value which was set by the server.</td>
+</tr>
+<tr class="row-odd"><td>VIOL_PARAMETER_VALUE_LENGTH</td>
+<td>Illegal parameter value length</td>
+<td>The system checks that the request contains a parameter whose value length (in bytes) matches the value length defined in the security policy.</td>
+</tr>
+<tr class="row-even"><td>VIOL_PARAMETER_DATA_TYPE</td>
+<td>Illegal parameter data type</td>
+<td>The system checks that the request contains a parameter whose data type matches the data type defined in the security policy. The data types that this violation applies to are integer, email, and phone.</td>
+</tr>
+<tr class="row-odd"><td>VIOL_PARAMETER_NUMERIC_VALUE</td>
+<td>Illegal parameter numeric value</td>
+<td>The system checks that the incoming request contains a parameter whose value is in the range of decimal or integer values defined in the security policy.</td>
+</tr>
+<tr class="row-even"><td>VIOL_ATTACK_SIGNATURE</td>
+<td>Attack signature detected</td>
+<td>The system examines the HTTP message for known attacks by matching it against known attack patterns.</td>
+</tr>
+<tr class="row-odd"><td>VIOL_FLOW_MANDATORY_PARAMS</td>
+<td>Illegal number of mandatory parameters</td>
+<td>The system checks that the request contains the right number of mandatory parameters on a flow. Note that only flows can contain mandatory parameters.</td>
+</tr>
+<tr class="row-even"><td>VIOL_PARAMETER_VALUE_REGEXP</td>
+<td>Parameter value does not comply with regular expression</td>
+<td>The system checks that the request contains an alphanumeric parameter value that matches the expected pattern specified by the regular-expression field for that parameter. Prevents HTTP requests which do not comply with a defined pattern. The ASM lets you set up a regular expression to block requests where a parameter value does not match the regular expression.</td>
+</tr>
+<tr class="row-odd"><td>VIOL_FILETYPE</td>
+<td>Illegal file type</td>
+<td>The system checks that the requested file type is configured as a valid file type, or not configured as an invalid file type, within the security policy.</td>
+</tr>
+<tr class="row-even"><td>VIOL_URL</td>
+<td>Illegal URL</td>
+<td>The system checks that the requested URL is configured as a valid URL, or not configured as an invalid URL, within the security policy.</td>
+</tr>
+<tr class="row-odd"><td>VIOL_FLOW</td>
+<td>Illegal flow to URL</td>
+<td><p class="first">The ASM can block specific flows between pages.
+The ASM issues this violation when it receives a request under the following conditions:</p>
+<blockquote class="last">
+<div><ul class="simple">
+<li>If the file type and URL are defined: The URL has to be defined as an explicit URL and the security policy should be configured to check flows to this URL.</li>
+<li>If the flow is defined: The request is sent with an illegal method.</li>
+<li>The source URL is defined as being a referrer URL.</li>
+</ul>
+</div></blockquote>
+</td>
+</tr>
+<tr class="row-even"><td>VIOL_METHOD</td>
+<td>Illegal method</td>
+<td>The system checks that the request references an HTTP request method that is found in the security policy. Enforces desired HTTP methods; GET and POST are always allowed.</td>
+</tr>
+<tr class="row-odd"><td>VIOL_DYNAMIC_SESSION</td>
+<td>Illegal session ID in URL</td>
+<td>The system checks that the request contains a session ID value that matches the session ID value which was set by the server to this session.</td>
+</tr>
+<tr class="row-even"><td>VIOL_FLOW_DISALLOWED_INPUT</td>
+<td>Illegal query string or POST data</td>
+<td>The system checks that the request contains a query string or POST data defined in the security policy. Enforces proper HTTP requests. The violation Illegal Query String or POST Data may take place only for a flow.</td>
+</tr>
+<tr class="row-odd"><td>VIOL_PARAMETER</td>
+<td>Illegal parameter</td>
+<td>The system checks that every parameter in the request is defined in the security policy.</td>
+</tr>
+<tr class="row-even"><td>VIOL_PARAMETER_EMPTY_VALUE</td>
+<td>Illegal empty parameter value</td>
+<td>The system checks that the request contains a parameter whose value is not empty when it must contain a value.</td>
+</tr>
+<tr class="row-odd"><td>VIOL_POST_DATA_LENGTH</td>
+<td>Illegal POST data length</td>
+<td>The system checks that the request contains POST data whose length does not exceed the acceptable length specified in the security policy.</td>
+</tr>
+<tr class="row-even"><td>VIOL_PARAMETER_MULTIPART_NULL_VALUE</td>
+<td>Null in multi-part parameter value</td>
+<td><p class="first">The system checks that the multi-part request has a parameter value that does not contain the NULL character (0x00). If a multipart parameter with binary content type contains NULL in its value, the enforcer issues this violation.
+The exceptions to this are:</p>
+<blockquote class="last">
+<div><ul class="simple">
+<li>If that parameter is configured in the policy as “Ignore value”.</li>
+<li>If that parameter is configured in the security policy as “user-input file upload”.</li>
+<li>If the parameter has a content-type that contains the string ‘XML’ and the parameter value contains a valid UTF16 encoded XML document (the encoding is valid). In this case NULL is allowed as it is part of the UTF16 encoding.</li>
+</ul>
+</div></blockquote>
+</td>
+</tr>
+<tr class="row-odd"><td>VIOL_HEADER_LENGTH</td>
+<td>Illegal header length</td>
+<td>The system checks that the request includes a total HTTP header length that does not exceed the length specified in the security policy.</td>
+</tr>
+<tr class="row-even"><td>VIOL_JSON_FORMAT</td>
+<td>JSON data does not comply with format settings</td>
+<td>The system checks that the request contains JSON content and complies with the various request limits within the defense configuration in the security policy’s JSON profile. Enforces valid JSON requests and protects the server from JSON parser attacks. This violation is generated when a problem is detected in a JSON request, generally checking the message according to boundaries such as the message’s size and meta characters in parameter value.</td>
+</tr>
+<tr class="row-odd"><td>VIOL_PARAMETER_REPEATED</td>
+<td>Illegal repeated parameter name</td>
+<td>Detected multiple parameters of the same name in a single HTTP request.</td>
+</tr>
+<tr class="row-even"><td>VIOL_URL_METACHAR</td>
+<td>Illegal meta character in URL</td>
+<td>The system checks that the incoming request includes a URL that contains only meta characters defined as allowed in the security policy. Enforces a desired set of acceptable characters.</td>
+</tr>
+<tr class="row-odd"><td>VIOL_PARAMETER_NAME_METACHAR</td>
+<td>Illegal meta character in parameter name</td>
+<td>The system checks that all parameter names within the incoming request only contain meta characters defined as allowed in the security policy.</td>
+</tr>
+<tr class="row-even"><td>VIOL_PARAMETER_VALUE_METACHAR</td>
+<td>Illegal meta character in value</td>
+<td>The system checks that all parameter values, XML element/attribute values, JSON values, or GraphQL values within the request only contain meta characters defined as allowed in the security policy.     Enforces proper input values.</td>
+</tr>
+<tr class="row-odd"><td>VIOL_XML_SOAP_METHOD</td>
+<td>SOAP method not allowed</td>
+<td>The system checks that the request contains a SOAP method that is permitted by the security policy. Enforces desired SOAP methods. A disallowed SOAP method was detected by the enforcer.</td>
+</tr>
+<tr class="row-even"><td>VIOL_BRUTE_FORCE</td>
+<td>Brute Force: Maximum login attempts are exceeded</td>
+<td>The number of times a user tried to log on to a URL is more than what is allowed by the security policy. This indicates an attempt to access secured parts of the website by guessing user names and passwords</td>
+</tr>
+<tr class="row-odd"><td>VIOL_CSRF_EXPIRED</td>
+<td>CSRF authentication expired</td>
+<td>The ASM enforces an expiration time for the CSRF token, and when this time expires, the ASM issues this violation.</td>
+</tr>
+<tr class="row-even"><td>VIOL_URL_LENGTH</td>
+<td>Illegal URL length</td>
+<td>The system checks that the request is for a URL whose length does not exceed the acceptable length specified in the security policy.</td>
+</tr>
+<tr class="row-odd"><td>VIOL_COOKIE_LENGTH</td>
+<td>Illegal cookie length</td>
+<td>The system checks that the request does not include a cookie header that exceeds the acceptable length specified in the security policy.</td>
+</tr>
+<tr class="row-even"><td>VIOL_REQUEST_LENGTH</td>
+<td>Illegal request length</td>
+<td>The system checks that the request length does not exceed the  acceptable length specified in the security policy per the requested  file type.</td>
+</tr>
+<tr class="row-odd"><td>VIOL_QUERY_STRING_LENGTH</td>
+<td>Illegal query string length</td>
+<td>The system checks that the request contains a query string whose length does not exceed the acceptable length specified in the security policy.</td>
+</tr>
+<tr class="row-even"><td>VIOL_GEOLOCATION</td>
+<td>Access from disallowed Geolocation</td>
+<td>The system checks whether users are accessing the web application from allowed geographical locations, or from disallowed geographical locations, according to the security policy.</td>
+</tr>
+<tr class="row-odd"><td>VIOL_HTTP_PROTOCOL</td>
+<td>HTTP protocol compliance failed</td>
+<td>This category contains a list of validation checks that the system performs on HTTP requests to ensure that the requests are formatted properly.</td>
+</tr>
+<tr class="row-even"><td>VIOL_ENCODING</td>
+<td>Failed to convert character</td>
+<td>The system detects that one of the characters does not comply with the configured language encoding of the web application’s security policy.</td>
+</tr>
+<tr class="row-odd"><td>VIOL_CSRF</td>
+<td>CSRF attack detected</td>
+<td>Avoid Cross-Site Request Forgery (CSRF) by ensuring that the request is legitimate and comes from the web application itself and not from a clicked link or embedded malicious HTML or JavaScript that resides on other web applications. CSRF is sometimes also referred to as XSRF, Session Riding or One-Click attack.</td>
+</tr>
+<tr class="row-even"><td>VIOL_XML_MALFORMED</td>
+<td>Malformed XML data</td>
+<td>The system checks that the request contains XML data that is well-formed, according to W3C standards. Enforces proper XML requests.</td>
+</tr>
+<tr class="row-odd"><td>VIOL_XML_SCHEMA</td>
+<td>XML data does not comply with schema or WSDL document</td>
+<td>The system checks that the incoming request contains XML data that matches the schema file or WSDL document that is part of an XML profile configured in the security policy. Enforces proper XML requests defined by the schema. The data failed validation specified in the validation files (which includes checks for the SOAPAction header).
+The document does not obey the schema that the user compiled for an XML profile configured in the security policy. The schema is enforced according to the W3C schema standards.</td>
+</tr>
+<tr class="row-even"><td>VIOL_XML_FORMAT</td>
+<td>XML data does not comply with format settings</td>
+<td>The system checks that the request contains XML data that complies with the various document limits within the defense configuration in the security policy’s XML profile. Enforces proper XML requests and the data failed format/defense settings such as the maximum document length.
+This violation is generated when a problem in an XML document is detected (for example, an XML bomb), generally checking the message according to boundaries such as the message’s size, maximum depth, and maximum number of children.</td>
+</tr>
+<tr class="row-odd"><td>VIOL_XML_WEB_SERVICES_SECURITY</td>
+<td>Web Services Security failure</td>
+<td>A WS-Enc sub-violation, that was configured as active, has occurred.</td>
+</tr>
+<tr class="row-even"><td>VIOL_EVASION</td>
+<td>Evasion technique detected</td>
+<td>This category contains a list of evasion techniques that attackers use to bypass detection.</td>
+</tr>
+<tr class="row-odd"><td>VIOL_VIRUS</td>
+<td>Virus detected</td>
+<td>Detected an attempt to upload a malicious file.</td>
+</tr>
+<tr class="row-even"><td>VIOL_REQUEST_MAX_LENGTH</td>
+<td>Request length exceeds defined buffer size</td>
+<td>The system checks that the request length is not larger than the  maximum memory buffer size of the ASM. Note that this is a BIG-IP unit  parameter that protects the ASM from consuming too much memory across all  security policies which are active on the device.</td>
+</tr>
+<tr class="row-odd"><td>VIOL_LOGIN_URL_BYPASSED</td>
+<td>Login URL bypassed</td>
+<td>The system checks that users who requested this resource successfully passed the login page.</td>
+</tr>
+<tr class="row-even"><td>VIOL_LOGIN_URL_EXPIRED</td>
+<td>Login URL expired</td>
+<td>The ASM enforces an idle expiry time for a logged in session, and when this time expires, the ASM issues this violation.</td>
+</tr>
+<tr class="row-odd"><td>VIOL_DATA_GUARD</td>
+<td>Data Guard: Information leakage detected</td>
+<td>The system examines responses and searches for sensitive information.</td>
+</tr>
+<tr class="row-even"><td>VIOL_XML_SOAP_ATTACHMENT</td>
+<td>Illegal attachment in SOAP message</td>
+<td>The system checks that the request does not contain a SOAP message with an attachment that is not permitted by the security policy. Multipart SOAP HTTP message was sent and configured as not allowed by the security policy.</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+
+        </div>
+        
+        
+        <div class="row next-prev-btn-row">
+          <div class="col-lg-12">
+            
+            <a href="schema_v17_1.html" title="BIG-IP Declarative WAF v17.1 Schema" accesskey="p"
+              class="btn btn-primary left"><i class="fa fa-arrow-circle-left" aria-hidden="true"></i> Previous</a>
+            
+            
+            <a href="normalization_code_v17_1.html" title="Evasion Techniques Sub-Violations Description" accesskey="n"
+              class="btn btn-primary right">Next <i class="fa fa-arrow-circle-right" aria-hidden="true"></i></a>
+            
+          </div>
+        </div>
+        
+        
+        
+      </article>
+    </div>
+
+  </div>
+
+  
+<div id="clouddocs-footer"></div>
+<!-- Bootstrap core JavaScript
+  ================================================== -->
+<!-- Placed at the end of the document so the pages load faster -->
+
+<script src="_static/js/index.js"></script>
+
+<script src="_static/js/jquery.appear.js"></script>
+<script src="_static/js/printThis.js"></script>
+<script src="/assets/js/bootstrap.min.js"></script>
+<script src="/assets/js/clouddocs.js"></script>
+<script src="/assets/js/CoveoJsSearch.Lazy.min.js"></script>
+  </body>
+</html>

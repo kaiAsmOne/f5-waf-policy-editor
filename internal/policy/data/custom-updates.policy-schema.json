@@ -9,30 +9,79 @@
             ]
           }
         },
-        "whitelist-ips":  {
+        "whitelist-ips": {
           "items": {
             "properties": {
               "ipMask": {
                 "minLength": 1,
-                "pattern": "^([0-9]{1,3}\\.){3}[0-9]{1,3}(\\/([0-9]|[1-2][0-9]|3[0-2]))?$",
+                "pattern": "^(([0-9]{1,3}\\.){3}[0-9]{1,3}(\\/([0-9]|[1-2][0-9]|3[0-2]))?|[0-9A-Fa-f]*:[0-9A-Fa-f:.]*)$",
                 "message": {
                   "minLength": "IP Mask must not be empty",
-                  "pattern": "IP Mask should be specified as IPv4 subnet mask"
+                  "pattern": "IP Mask should be specified as IPv4 or IPv6 subnet mask"
                 }
               }
             }
           }
         },
-        "methods" : {
+        "methods": {
           "items": {
             "properties": {
-              "name" : {
+              "name": {
                 "minLength": 1,
                 "message": {
                   "minLength": "Method must not be empty"
                 }
               }
             }
+          }
+        },
+        "headers": {
+          "items": {
+            "properties": {
+              "autoDetectBinaryValue": {
+                "type": "boolean"
+              }
+            }
+          }
+        }
+      }
+    },
+    "modifications": {
+      "description": "Changes applied on top of the policy when it is imported, for example learning suggestions exported from a BIG-IP.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "action",
+          "entityType"
+        ],
+        "properties": {
+          "action": {
+            "type": "string",
+            "minLength": 1,
+            "description": "What to do with the entity: add-or-update, update-append or delete.",
+            "message": {
+              "minLength": "Action must not be empty"
+            }
+          },
+          "entityType": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Kind of entity to change, for example url, filetype or signature.",
+            "message": {
+              "minLength": "Entity type must not be empty"
+            }
+          },
+          "description": {
+            "type": "string"
+          },
+          "entity": {
+            "type": "object",
+            "description": "Properties that identify the entity, for example its name, method and protocol."
+          },
+          "entityChanges": {
+            "type": "object",
+            "description": "Properties to change on the entity."
           }
         }
       }

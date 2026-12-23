@@ -1,6 +1,7 @@
 package editor
 
 import (
+	"slices"
 	"strings"
 	"testing"
 
@@ -36,19 +37,19 @@ func mustOK(t *testing.T) func(doc any, err error) any {
 	}
 }
 
-func TestMenuIsComplete(t *testing.T) {
-	n := 0
+func TestMenuIsConsistent(t *testing.T) {
+	pages, parts := 0, 0
 	for _, g := range Menu {
-		n += len(g.Pages)
+		pages += len(g.Pages)
+		for _, p := range g.Pages {
+			parts += len(p.Parts)
+		}
 	}
-	if n != 21 {
-		t.Fatalf("expected 21 menu pages, got %d", n)
-	}
-	if len(gridsByID) != 23 || len(settingsByID) != 5 {
-		t.Fatalf("grids=%d settings=%d", len(gridsByID), len(settingsByID))
+	if len(pagesByID) != pages || len(gridsByID)+len(settingsByID) != parts {
+		t.Fatal("two pages or sections share an id")
 	}
 	for id, g := range gridsByID {
-		if len(g.Titles) == 0 || len(g.Basic) == 0 || g.New == nil {
+		if len(g.Titles) == 0 || len(g.Titles) != len(g.Basic) || g.New == nil {
 			t.Errorf("grid %s incomplete", id)
 		}
 	}
@@ -86,7 +87,7 @@ func TestSetRowFieldConversions(t *testing.T) {
 	if got := get(t, doc, "policy.filetypes[0].urlLength"); got != "12" {
 		t.Fatalf("parseInt semantics: %s", got)
 	}
-	doc = mustOK(t)(SetRowField(doc, "filetypes", 0, -1, "allowed", ""))
+	doc = mustOK(t)(SetRowField(doc, "filetypes", 0, -1, "allowed", "")) // a table check box
 	if got := get(t, doc, "policy.filetypes[0].allowed"); got != "false" {
 		t.Fatalf("unchecked box: %s", got)
 	}
@@ -128,8 +129,16 @@ func TestScalarRowEditAndClear(t *testing.T) {
 	}
 }
 
+func TestTemplateIsADropDown(t *testing.T) {
+	name, _ := Value(DefaultPolicy(), "template.name")
+	f, ok := generalSettings.Field("template.name")
+	if name != "POLICY_TEMPLATE_FUNDAMENTAL" || !ok || f.Kind != Select || !slices.Contains(f.Items, "POLICY_TEMPLATE_FUNDAMENTAL") {
+		t.Fatalf("template %v, field %+v", name, f)
+	}
+}
+
 func TestTemplateRows(t *testing.T) {
-	doc := any(DefaultPolicy())
+	doc := mustOK(t)(SetValue(DefaultPolicy(), "template.name", "POLICY_TEMPLATE_NGINX_BASE"))
 	defs := violations.Defaults(doc)
 	if len(defs) == 0 {
 		t.Fatal("expected template violations")
@@ -181,7 +190,8 @@ func TestMoveRow(t *testing.T) {
 
 func TestPreprocessSortsByWildcardOrder(t *testing.T) {
 	out := Preprocess(`{"policy":{"name":"x","urls":[{"name":"b","wildcardOrder":2},{"name":"a","wildcardOrder":1}]},"extra":1}`)
-	if strings.Index(out, `"a"`) > strings.Index(out, `"b"`) || strings.Contains(out, "extra") {
+	// "modifications" and other keys next to "policy" must survive
+	if strings.Index(out, `"a"`) > strings.Index(out, `"b"`) || !strings.Contains(out, "extra") {
 		t.Fatalf("preprocess: %s", out)
 	}
 	if Preprocess("not json") != "not json" {

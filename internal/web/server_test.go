@@ -8,6 +8,8 @@ import (
 	"regexp"
 	"strings"
 	"testing"
+
+	"github.com/f5devcentral/f5-waf-policy-editor/internal/editor"
 )
 
 var policyField = regexp.MustCompile(`(?s)<textarea name="policy" id="state-policy">(.*?)</textarea>`)
@@ -132,12 +134,64 @@ func TestEditorModuleSwitch(t *testing.T) {
 }
 
 func TestEveryPageRenders(t *testing.T) {
-	for _, p := range []string{"summary", "hostnames", "xff", "open-api", "whitelist-ips", "cookie-settings", "violations", "evasions", "http-protocols", "methods", "urls", "parameters", "filetypes", "headers", "response-codes", "signature-sets", "signatures", "server-technologies", "bot-defense", "csrf", "data-guard"} {
-		for _, def := range []string{"false", "true"} {
-			body, _ := postUI(t, url.Values{"action": {"page"}, "value": {p}, "show_default": {def}})
-			if !strings.Contains(body, `class="menu-item selected"`) {
-				t.Errorf("%s: no selected menu item", p)
+	for _, g := range editor.Menu {
+		for _, p := range g.Pages {
+			for _, def := range []string{"false", "true"} {
+				body, _ := postUI(t, url.Values{"action": {"page"}, "value": {p.ID}, "show_default": {def}})
+				if !strings.Contains(body, `class="menu-item selected"`) {
+					t.Errorf("%s: no selected menu item", p.ID)
+				}
 			}
 		}
+	}
+}
+
+func TestNestedEditingInDrawer(t *testing.T) {
+	pol := `{"policy":{"name":"p","template":{"name":"t"},"urls":[{"name":"/a"}]}}`
+	step := func(kv ...string) string {
+		t.Helper()
+		form := url.Values{"policy": {pol}, "page": {"urls"}, "dialog": {"urls[0]"}}
+		for i := 0; i < len(kv); i += 2 {
+			form.Set(kv[i], kv[i+1])
+		}
+		var body string
+		body, pol = postUI(t, form)
+		return body
+	}
+	body := step("action", "dialog", "path", "urls[0]")
+	if !strings.Contains(body, `id="side-drawer"`) || !strings.Contains(body, "Signature Overrides") {
+		t.Fatal("drawer not open")
+	}
+	step("action", "add-item", "path", "urls[0].positionalParameters")
+	step("action", "set-value", "path", "urls[0].positionalParameters[0].parameter.name", "value", "id")
+	body = step("action", "dialog", "path", "urls[0].positionalParameters[0].parameter")
+	if !strings.Contains(body, ">Back<") || !strings.Contains(pol, `"name": "id"`) {
+		t.Fatalf("embedded parameter: %s", pol)
+	}
+	step("action", "remove-item", "path", "urls[0].positionalParameters[0]")
+	if strings.Contains(pol, "positionalParameters") {
+		t.Fatalf("remove: %s", pol)
+	}
+}
+
+func TestDrawerClosesWhenItsItemDisappears(t *testing.T) {
+	body, pol := postUI(t, url.Values{
+		"policy": {`{"policy":{"signatures":[{"signatureId":1},{"signatureId":2}]}}`}, "page": {"signatures"},
+		"dialog": {"signatures[0]"}, "action": {"set-value"}, "path": {"signatures[0].signatureId"}, "value": {""},
+	})
+	if strings.Contains(body, `id="side-drawer"`) || !strings.Contains(pol, `"signatureId": 2`) {
+		t.Fatal("the drawer must not move on to the next item")
+	}
+}
+
+func TestExternalReferenceIsShownAndKept(t *testing.T) {
+	src := `{"policy":{"urls":{"$ref":"https://x/u.json"}}}`
+	body, _ := postUI(t, url.Values{"policy": {src}, "page": {"urls"}, "action": {"restore"}})
+	if !strings.Contains(body, "ref-panel") || strings.Contains(body, "Add URL") {
+		t.Fatal("reference panel expected")
+	}
+	body, pol := postUI(t, url.Values{"policy": {src}, "page": {"urls"}, "action": {"add"}, "grid": {"urls"}})
+	if !strings.Contains(pol, "https://x/u.json") || !strings.Contains(body, "snackbar") {
+		t.Fatalf("reference lost: %s", pol)
 	}
 }
